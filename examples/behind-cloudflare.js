@@ -16,7 +16,7 @@ const ironwall = require('ironwall');
 const wall = ironwall({
   trustProxy: 'cloudflare',                       // believe CF-Connecting-IP, only from Cloudflare's addresses
   requireProxy: true,                             // refuse requests that did not arrive through Cloudflare
-  allowedHosts: ['example.com', '*.example.com'], // refuse other Host values (421)
+  domains: 'example.com, www.example.com',        // refuse other Host values (421), and name the site everywhere else
   originSecret: process.env.ORIGIN_SECRET ? { header: 'x-origin-auth', value: process.env.ORIGIN_SECRET } : undefined
 });
 

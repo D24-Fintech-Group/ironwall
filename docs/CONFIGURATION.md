@@ -142,12 +142,12 @@ ironwall({
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `trustProxy` | `'auto'` | Whose forwarding headers are believed. `'auto'`: requests from Cloudflare's published address ranges are recognised and their `CF-Connecting-IP` is the client; nobody else's header is believed. `false`: nobody at all; the client is always the peer of the TCP connection. `true`: any peer (only when the server cannot be reached directly). `'cloudflare'`, `'loopback'`, `'private'`, or a list of addresses and CIDR ranges: exactly those. |
+| `trustProxy` | `'auto'` | Whose forwarding headers are believed. `'auto'`: Cloudflare's published address ranges, whose `CF-Connecting-IP` is the client, and a peer on your own network (loopback, a private range, a container network), which is a reverse proxy rather than a visitor — its `X-Forwarded-For` or `X-Real-IP` is the client. Nobody else's header is believed. `false`: nobody at all; the client is always the peer of the TCP connection. `true`: any peer (only when the server cannot be reached directly). `'cloudflare'`, `'loopback'`, `'private'`, or a list of addresses and CIDR ranges: exactly those. |
 | `privateAddresses` | `'exempt'` | What to do with client addresses that are private or loopback. `'exempt'`: they are not rate-limited, struck, banned or capped in connections, because such an address is normally a proxy, a load balancer or an internal service, and counting it would hit everybody behind it at once. `'limit'`: treat them like any client (an intranet application whose users really have private addresses). Inspection of the requests is the same either way. |
 | `clientIpHeader` | `'cf-connecting-ip'` with `trustProxy: 'cloudflare'`, otherwise `'x-forwarded-for'` | The header that carries the client address. Read only on connections from a trusted proxy. For `X-Forwarded-For`, the right-most address that is not itself a trusted proxy is used. |
 | `requireProxy` | `false` | Refuse requests that did not arrive through a trusted proxy (`origin.not-via-proxy`). Needs `trustProxy` set to ranges. Connections from the machine itself (loopback) stay allowed, so that local health checks keep working. |
 | `originSecret` | none | `{ header, value }`: a header only your proxy adds. Requests without the exact value are refused (`origin.secret-mismatch`). The value must be at least 16 characters; it is compared in constant time, and the header is removed before your application sees the request. |
-| `allowedHosts` | any | Host names this server answers for: `['example.com', '*.example.com']`. Other `Host` values are refused, and so is a `X-Forwarded-Host` naming a name that is not on the list, which stops host-header poisoning of password-reset links and caches. |
+| `allowedHosts` | the `domains` list and its subdomains, otherwise any | Host names this server answers for: `['example.com', '*.example.com']`. Other `Host` values are refused (421, `protocol.host-not-allowed`), and so is an `X-Forwarded-Host` naming a name that is not on the list, which stops host-header poisoning of password-reset links and caches. A request from your own network that did not come through a proxy and names an address or `localhost` in its `Host` is a health check and is let through. Setting this replaces what `domains` derives. |
 | `allowlist` | `[]` | Addresses and ranges that are never inspected, limited or banned (monitoring, your office). |
 | `blocklist` | `[]` | Addresses and ranges that are always refused. |
 
@@ -162,15 +162,48 @@ ironwall({ trustProxy: ['151.101.0.0/16'], clientIpHeader: 'fastly-client-ip' })
 
 Getting this wrong has consequences in both directions. Trusting too much lets a client choose its
 own address and escape limits and bans. Trusting too little makes every user look like the proxy.
-The defaults lean to the safe side of both: no forwarding header is believed except Cloudflare's
-from Cloudflare's own addresses, and a proxy on a private address is exempt from per-address
-limits instead of sharing one limit among all its users. ironwall logs once when requests arrive
-through a proxy it was not told about. A CDN or load balancer on public addresses other than
-Cloudflare's is the case the defaults cannot help with: name its ranges in `trustProxy`.
+The default believes exactly the two peers that cannot be an internet client pretending to be a
+proxy: Cloudflare's published ranges, and an address on your own network. A CDN or load balancer
+on public addresses other than Cloudflare's is the case the defaults cannot help with: until its
+ranges are named in `trustProxy`, its visitors share one rate limit, and ironwall logs that once.
 `wall.info(req)` shows the address ironwall resolved.
 
-`X-Forwarded-For` is deliberately never believed without configuration, not even from a private
-address: a proxy that does not set the header itself passes on whatever the client wrote.
+Behind a local proxy the client is the entry `X-Forwarded-For` ends with, because that is the one
+the proxy appended: entries a client wrote itself sit to the left of it and are skipped, as are
+further hops of your own and Cloudflare's edge in the middle of a chain. Forging the header
+therefore neither dodges a ban nor puts another address in one. Two cases are worth knowing:
+
+- A proxy that passes the client's `X-Forwarded-For` through without appending to it hands the
+  client its own address. nginx's `$proxy_add_x_forwarded_for` and `$remote_addr` recipes, Caddy,
+  Traefik and the Kubernetes ingress all append or replace; a bare `proxy_pass` with no
+  `proxy_set_header` does not. Use `trustProxy: false` if nothing in front of the server sets it.
+- A CDN in front of that proxy adds a hop ironwall cannot name, and the address closest to the
+  server is then the CDN's edge rather than the visitor. ironwall says so once in the log; name
+  the CDN's ranges in `trustProxy`.
+
+## The names this application answers to
+
+```js
+ironwall({ domains: 'example.com, www.example.com, *.tenants.example.com' });
+ironwall({ domains: ['example.com', 'api.example.com'] });                     // the same, as a list
+```
+
+`domains` is the one thing ironwall cannot work out for itself. Every check that has to know
+which site this is reads it, so it is given once. A whole origin may be pasted in
+(`https://app.example.com/`); the scheme, port and path are dropped.
+
+| What it sets | Effect | Overridden by |
+| --- | --- | --- |
+| `allowedHosts` | each name and its subdomains; any other `Host` or `X-Forwarded-Host` is refused with 421 | `allowedHosts` |
+| `csrf.trustedOrigins` | a form post or `fetch` from another of your own names is same-site, not cross-site | adds to `csrf.trustedOrigins` |
+| `websocket.origins` | a socket opened from another of your own names is accepted | `websocket.origins` |
+| `openRedirect` | becomes `'strict'`: a redirect built from a request value may point at your names and at `allowedRedirectHosts`, nowhere else | `openRedirect` |
+| `allowedRedirectHosts` | your names are redirect targets; add partners, payment and sign-in providers here | adds to `allowedRedirectHosts` |
+| `web.corsOrigins` | an `Access-Control-Allow-Origin` naming another of your names is left alone instead of being stripped as a lookalike | adds to `web.corsOrigins` |
+
+Without it those checks fall back to the request's own `Host`, which still tells cross-origin
+from same-origin but cannot tell a forged `Host` from a real one. `npx ironwall report` lists it
+as an open decision until it is set.
 
 ## Routes
 
@@ -345,8 +378,8 @@ ClaudeBot, CCBot, PerplexityBot, Bytespider, Google-Extended and about forty oth
 
 | Value | Meaning |
 | --- | --- |
-| `'allow'` (default) | They are treated like any other client. |
-| `'limit'` | They get their own rate limit, per crawler name and address: `max` requests per `window`. Over it, 429 with `bot.ai-crawler-limit`. |
+| `'allow'` | They are treated like any other client. |
+| `'limit'` (default) | They get their own rate limit, per crawler name and address: `max` requests per `window`. Over it, 429 with `bot.ai-crawler-limit`. Search crawlers (Googlebot, Bingbot) are not on the list and are not affected. |
 | `'block'` | Every declared crawler is refused (`bot.ai-crawler`). |
 | `{ mode, window, max, allow }` | `window` defaults to `'1m'`, `max` to `30`, `allow` is a list of crawler names that stay welcome. |
 
@@ -715,6 +748,21 @@ wall.protectMongo(client, {
   methods: ['find', 'updateOne']// query methods to wrap; the driver's usual ones are found automatically
 });
 ```
+
+All three — `protectShell`, `protectFs`, `protectOutbound` — are installed when the firewall is
+created, so the calls above are only needed to pass options. `runtime` says which of them the
+firewall installs:
+
+```js
+ironwall({ runtime: false });                                    // none of them
+ironwall({ runtime: { fs: false } });                            // shell and outbound only
+ironwall({ runtime: { outbound: { mode: 'all' } } });            // the options of the protect* call
+```
+
+The database guard is not among them: it needs the client object (`wall.protectDb(client)`).
+Because the wrappers have to be in place before another module takes its own reference to
+`child_process` or `fs`, create the firewall at the top of the server file. A second firewall in
+the same process does not replace what the first installed.
 
 `protectShell` and `protectFs` patch `child_process` and `fs` once; a later call with different
 options replaces the options, so the last call decides. `protectMongo()` without a client looks

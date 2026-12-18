@@ -110,19 +110,24 @@ The client gets an incident reference, never the reason. The reason goes to your
 {"id":"005a576d27ba","time":"2026-12-18T07:26:28.121Z","action":"block","reason":"sqli.quote-bool","status":403,"detail":"score 8","ip":"203.0.113.9","method":"GET","host":"example.com","url":"/?id=1'%20OR%20'1'='1","userAgent":"curl/8.5.0","score":8,"matches":[{"rule":"sqli.quote-bool","score":5,"location":"query","parameter":"id","match":"' or '1'="}]}
 ```
 
-### Three lines that are worth adding today
+### The one line that is worth adding today
 
 ```js
-const wall = ironwall({
-  trustProxy: 'cloudflare',                           // or 'loopback', or your proxy's ranges
-  allowedHosts: ['example.com', '*.example.com'],     // stops host-header poisoning
-  csrf: { trustedOrigins: ['https://app.example.com'] }
-});
+const wall = ironwall({ domains: 'example.com, www.example.com' });
 ```
 
-Without `trustProxy` every visitor behind your proxy looks like one client. Without
-`allowedHosts` a forged `Host` header can poison password-reset links and shared caches. Both are
-reported by `npx ironwall report` until you set them.
+Everything else protects without being configured. This is the one thing ironwall cannot work
+out for itself: which host names are yours. Naming them switches on the checks that need to
+know the site, in one setting — a forged `Host` is refused instead of poisoning password-reset
+links and shared caches, a form post or a socket from anywhere else is cross-site, a redirect
+built from a request value may only point at your own names (add partners with
+`allowedRedirectHosts`), and an `Access-Control-Allow-Origin` naming one of your other names is
+left alone. `npx ironwall report` asks for it until you set it.
+
+Behind a CDN, name it as well, so its visitors are told apart rather than counted as the edge:
+`trustProxy: 'cloudflare'` (or your CDN's ranges). A reverse proxy on your own network — nginx,
+Caddy, Traefik, a container network, an internal load balancer — needs nothing: ironwall reads
+the address it forwards.
 ## Wiring it in
 
 One firewall object carries every integration. Create it once per process and use the form that matches your runtime: `app.use(wall)` for Express and Connect, an adapter for Fastify and Koa, and `wall.attach(server)` for anything that runs on a Node server.
@@ -352,23 +357,26 @@ your server can connect to port 443 directly and skip the CDN. Lock the origin:
 
 ```js
 const wall = ironwall({
+  domains: 'example.com, www.example.com',  // refuse any other Host (421), and the checks that need the site
   trustProxy: 'cloudflare',                 // believe CF-Connecting-IP, but only from Cloudflare's addresses
   requireProxy: true,                       // refuse every request that did not come through Cloudflare
-  allowedHosts: ['example.com', '*.example.com'],
   // optional second lock: a header that only your CDN adds to requests
   originSecret: { header: 'x-origin-auth', value: process.env.ORIGIN_SECRET }
 });
 ```
 
-- `trustProxy` decides whose forwarding headers are believed. Left out, ironwall recognises
-  Cloudflare by its published address ranges and reads the visitor's address from
-  `CF-Connecting-IP`; nobody else's forwarding header is believed, so nobody can fake their address.
-  Any other CDN, load balancer or reverse proxy has to be named: `'loopback'` (nginx on the same
-  machine), `'private'`, or a list of addresses and CIDR ranges.
-- Until a proxy is named, its visitors cannot be told apart. A proxy on a private or loopback
-  address is then not rate-limited or banned at all (the log says so once; everything else still
-  applies). A CDN on public addresses other than Cloudflare's counts as one client with one shared
-  rate limit: name it before going live.
+- `trustProxy` decides whose forwarding headers are believed. Left out, ironwall believes two
+  peers: Cloudflare, recognised by its published address ranges, whose `CF-Connecting-IP` is the
+  visitor; and a peer on your own network — loopback, a private range, a container network —
+  which is a reverse proxy, because a visitor cannot connect from there. Nobody else's
+  forwarding header is believed, so nobody on the internet can fake their address.
+- Behind that local proxy the visitor is the entry its `X-Forwarded-For` ends with: a client
+  that writes the header itself only adds entries to the left of the one the proxy appends, so
+  forging it neither dodges a ban nor puts anybody else in one. Rate limits, strikes and bans
+  all work per visitor, and `X-Forwarded-Proto` from that peer is believed too, so HSTS and
+  `Secure` cookies are applied.
+- A CDN other than Cloudflare still has to be named. Until it is, the address closest to this
+  server is the CDN's edge, and its visitors share one rate limit; the log says so once.
 - `requireProxy` turns the list into a lock. With `attach(server)`, a banned address that
   connects directly is dropped before it can send a request.
 - The Cloudflare ranges are built in as published in December 2026. Pass your own list if they change.
@@ -441,8 +449,8 @@ records matches without refusing them, and `wall.policy.move()` does the same at
 | Method override headers | `X-HTTP-Method-Override` and relatives turning a GET into a DELETE | stripped | `methodOverride` |
 | URL rewrite headers | `X-Original-URL` and `X-Rewrite-URL` reaching a router and bypassing a path check | stripped from every request | `rewriteHeaders` |
 | Body on GET | request smuggling aids | refused | `allowGetBody` |
-| Host checks | password-reset and cache poisoning through a forged `Host` or `X-Forwarded-Host` | malformed hosts refused; an allowlist is opt-in and covers the forwarded host too | `allowedHosts` |
-| Forwarding headers | a forged client address | believed only from trusted peers, removed otherwise; the host-naming ones are removed whenever no proxy is declared | `trustProxy`, `clientIpHeader`, `forwardedHost` |
+| Host checks | password-reset and cache poisoning through a forged `Host` or `X-Forwarded-Host` | malformed hosts refused; `domains` adds the allowlist, which covers the forwarded host too | `domains`, `allowedHosts` |
+| Forwarding headers | a forged client address | believed from Cloudflare, from a declared proxy and from a peer on your own network; removed otherwise. The host-naming ones are removed unless a proxy is declared | `trustProxy`, `clientIpHeader`, `forwardedHost` |
 | Direct-to-origin access | traffic that skips the CDN | off | `requireProxy`, `originSecret` |
 | Framework-internal headers | the Next.js middleware bypass (CVE-2025-29927) and similar | refused | — |
 | Header and cookie counts and sizes | parser exhaustion, header stuffing | 100 headers, 8192 bytes each, 100 cookies | `limits.headers`, `limits.headerValue`, `limits.cookies` |
@@ -483,7 +491,7 @@ WebSocket checks run on the connections you pass to `wall.ws()` or `wall.socketi
 | Scanner detection | known tool user agents, trap paths, script-extension probes | on | `scanner.paths`, `scanner.userAgents`, `scanner.extensions` |
 | Probe floods | 404 and 403 sweeps | 40 not-found and 30 denied per minute | `probeLimit` |
 | Empty user agent | crude clients | allowed | `emptyUserAgent` |
-| AI crawlers | declared model crawlers scraping the site | allowed | `aiCrawlers.mode`, `aiCrawlers.max` |
+| AI crawlers | declared model crawlers scraping the site | 30 per minute per crawler and address | `aiCrawlers.mode`, `aiCrawlers.max` |
 | Address lists | known-bad and known-good sources | empty | `allowlist`, `blocklist` |
 | Connection and HTTP/2 hardening | Slowloris, connection floods, rapid reset (CVE-2023-44487) | 15 s header timeout, 200 connections per address, 100 abnormal stream closes per session | `server` |
 
@@ -766,10 +774,12 @@ from zero.
 
 ### AI crawlers
 
-`aiCrawlers` is `'allow'` by default, so declared AI crawlers are treated like any other client. Set
-it to `'block'`, or to `{ mode: 'limit', max: 30, window: '1m' }` for a rate cap per crawler and
-address. Detection is by user-agent, which anybody can send, so it is a policy control for
-well-behaved crawlers, not a defence.
+`aiCrawlers` is `'limit'` by default: a crawler that declares itself (GPTBot, ClaudeBot,
+Bytespider, Google-Extended and the rest) gets 30 requests a minute per address, which is
+reading rather than harvesting. `'allow'` treats them like any other client, `'block'` refuses
+them. Search crawlers (Googlebot, Bingbot) are not on the list and are never touched. Detection
+is by user-agent, which anybody can send, so it is a policy control for well-behaved crawlers,
+not a defence.
 
 ### What the detection is worth
 
@@ -826,10 +836,14 @@ returns `{ ok: true }` outside one.
 
 ### Shell, file paths and outbound requests
 
+These three are installed with the firewall; `ironwall()` wraps `child_process`, `fs`, `http`,
+`https` and global `fetch` on its own. Call them again only to pass options, and use
+`runtime: false` (or `runtime: { fs: false }`) to leave a sink alone:
+
 ```js
 wall.protectShell({ allow: ['git'] });   // child_process: a request value may not extend a command line
-wall.protectFs();                        // fs: a request value may not steer a path out of its directory
-wall.protectOutbound();                  // http, https and fetch: destinations the request named
+wall.protectFs({ roots: ['/srv/app'] }); // fs: a request value may not steer a path out of its directory
+wall.protectOutbound({ allowHosts: ['metrics.internal'] });  // http, https and fetch: destinations the request named
 
 const file = wall.safePath(uploadDir, req.query.name);  // throws on traversal, absolute paths, null bytes
 const res = await wall.fetch(userUrl, {}, { timeout: 3000, maxBytes: 100000 });
@@ -837,8 +851,9 @@ wall.checkUrl('http://169.254.169.254/latest');
 // { ok: false, reason: 'ssrf.private-address', host: '169.254.169.254', url: URL {} }
 ```
 
-Install the three guards at startup, before the modules that take their own references to
-`child_process` and `fs` are loaded. `protectShell` refuses a request value that becomes shell syntax
+The three are installed when the firewall is created, which is why `ironwall()` belongs at the
+top of the server file, before the modules that take their own references to `child_process`
+and `fs` are loaded. `protectShell` refuses a request value that becomes shell syntax
 or poses as an option; `allow` names programs that are never checked. `protectFs` checks the path
 arguments of the `fs`, `fs.promises` and sync functions; `allow` lists directories never checked, and
 `roots` names the folders the application works in, access outside them being recorded as
@@ -1017,11 +1032,12 @@ Defaults below are the resolved values of a firewall created with no options.
 | --- | --- | --- | --- |
 | `mode` | `block` / `monitor` / `off` | `'block'` | Whether findings refuse requests. |
 | `sensitivity` | `balanced` / `strict` / `paranoid` | `'strict'` | How much evidence a refusal needs. |
+| `domains` | host names, comma-separated or an array | none | The names this application answers to. Sets the Host allowlist (subdomains included), the trusted origins for forms and sockets, and the hosts a redirect built from a request value may point at. |
 | `preset` | preset name | none | Starting point merged under your options. |
-| `trustProxy` | `'auto'`, `true`, `false`, or `'cloudflare'` / `'loopback'` / `'private'` / CIDR strings | `'auto'` | Whose forwarded-for header is believed. `'auto'` believes `CF-Connecting-IP` from Cloudflare's published ranges and nobody else's. `true` believes every client, which lets anyone forge their address. |
+| `trustProxy` | `'auto'`, `true`, `false`, or `'cloudflare'` / `'loopback'` / `'private'` / CIDR strings | `'auto'` | Whose forwarded-for header is believed. `'auto'` believes `CF-Connecting-IP` from Cloudflare's published ranges, and `X-Forwarded-For` from a peer on your own network (a reverse proxy); nobody else's. `true` believes every client, which lets anyone forge their address. |
 | `clientIpHeader` | string | `'x-forwarded-for'` (`'cf-connecting-ip'` when `trustProxy` is `'cloudflare'`) | The header read for the client address behind a trusted proxy. |
 | `requireProxy` | boolean | `false` | Refuses requests that did not arrive through a trusted proxy. Needs `trustProxy` set to ranges. |
-| `allowedHosts` | string[] | `null` (any host) | Host allowlist, applied to `Host` and to `X-Forwarded-Host`, against host-header injection. |
+| `allowedHosts` | string[] | from `domains`, else `null` (any host) | Host allowlist, applied to `Host` and to `X-Forwarded-Host`, against host-header injection. Set it to replace what `domains` derives. |
 | `allowlist` / `blocklist` | addresses or CIDRs | `[]` | Addresses that bypass every check, and addresses always refused. An allowlist entry may be `{ address, owner, expires }`; a bare address is reported as a bypass nobody reviews. |
 | `limits` | object | body `'1mb'`, upload `'25mb'`, url 4096, headers 100, cookies 100, params 500, jsonDepth 32, jsonKeys 10000, files 20, multipartParts 200, inspectMs 250, bodyTimeout `'30s'` | Request shape ceilings. Oversized bodies are answered 413. |
 | `rateLimit` | `{ window, max }` or `false` | `{ window: '1m', max: 300 }` | The global limit per client address. |
@@ -1043,12 +1059,13 @@ Defaults below are the resolved values of a firewall created with no options.
 | `graphql` | object or `false` | paths `/graphql` and `/api/graphql`, maxDepth 12, maxCost 10000, maxBatch 10, introspection `'auto'` | GraphQL document limits. `'auto'` allows introspection outside production. |
 | `websocket` | object or `false` | maxMessageBytes `'1mb'`, 120 messages per `'10s'`, 30 connections per address, `inspect: true` | WebSocket limits, applied through `wall.ws`. |
 | `server` | object or `false` | headersTimeout `'15s'`, maxConnectionsPerIp 200, http2ResetBudget 100 per `'10s'` | Socket-level timeouts and connection ceilings applied to the attached server. |
-| `aiCrawlers` | `allow` / `limit` / `block` or object | `'allow'` | Policy for crawlers that declare themselves. A crawler that lies about its user agent is unaffected either way. |
+| `aiCrawlers` | `allow` / `limit` / `block` or object | `'limit'` (30 per minute) | Policy for crawlers that declare themselves. A crawler that lies about its user agent is unaffected either way. |
 | `privateAddresses` | `exempt` / `limit` | `'exempt'` | Whether private and loopback addresses are rate-limited like clients. |
 | `methodOverride` | `strip` / `allow` / `block` | `'strip'` | Treatment of `X-HTTP-Method-Override`. |
 | `rewriteHeaders` | `strip` / `allow` / `block` | `'strip'` | Treatment of `X-Original-URL`, `X-Rewrite-URL`, `X-Original-URI`, `X-Forwarded-URI`, trusted peer or not. |
 | `forwardedHost` | `strip` / `allow` / `block` | `'strip'` | Treatment of `X-Forwarded-Host` and relatives when no proxy is declared in `trustProxy`. |
-| `openRedirect` | `evasive` / `strict` / `off` | `'evasive'` | How hard redirect targets are checked. Pair `strict` with `allowedRedirectHosts`. |
+| `openRedirect` | `evasive` / `strict` / `off` | `'strict'` with `domains` set, else `'evasive'` | How hard redirect targets built from request values are checked. Name off-site destinations in `allowedRedirectHosts`. |
+| `runtime` | boolean or `{ shell, fs, outbound }` | `true` | The runtime guards installed with the firewall. Each entry takes the options of its `protect*` call, or `false` to leave that sink alone. |
 | `secret` | string of 32+ characters | random per process | Keys challenge tokens, fingerprint salts and signed links. Set it so that several instances agree. |
 | `skip` | pattern | `null` | Paths left uninspected, such as `/healthz`. |
 | `environment` | short lower-case name | `NODE_ENV`, or `'development'` | Names the deployment in reports. `'production'` turns on the production guard even when `NODE_ENV` does not. |

@@ -233,7 +233,32 @@ test('host allowlist', async () => {
     assert.equal(await get('api.shop.example'), 200);
     assert.equal(await get('evil.example'), 421);
     assert.equal(await get('shop.example.evil.example'), 421);
-    assert.equal(await get('127.0.0.1'), 421);
+    // A health check on our own network dialled an address, so its Host is that address and
+    // never a name on the list. It is let through; the same Host through the proxy is not.
+    assert.equal(await get('127.0.0.1'), 200);
+    const viaProxy = (host) => raw(app.port, 'GET / HTTP/1.1\r\nHost: ' + host + '\r\nX-Forwarded-For: 203.0.113.9\r\nUser-Agent: t\r\nConnection: close\r\n\r\n', 400).then((s) => Number(s.slice(9, 12)));
+    assert.equal(await viaProxy('127.0.0.1'), 421, 'a visitor naming an address is not a health check');
+    assert.equal(await viaProxy('evil.example'), 421);
+    assert.equal(await viaProxy('shop.example'), 200);
+  } finally { await app.stop(); }
+});
+
+test('domains: one setting for every check that has to know the site', async () => {
+  const app = await start(Object.assign({ domains: 'shop.example, https://www.shop.example:8443/' }, QUIET));
+  try {
+    const get = (host) => raw(app.port, 'GET / HTTP/1.1\r\nHost: ' + host + '\r\nX-Forwarded-For: 203.0.113.9\r\nUser-Agent: t\r\nConnection: close\r\n\r\n', 400).then((s) => Number(s.slice(9, 12)));
+    assert.equal(await get('shop.example'), 200);
+    assert.equal(await get('www.shop.example'), 200, 'the origin written out in full is the same name');
+    assert.equal(await get('api.shop.example'), 200, 'a subdomain of a name the team gave is theirs');
+    assert.equal(await get('evil.example'), 421, 'any other Host is refused');
+
+    const cfg = app.wall.guard.cfg;
+    assert.deepEqual(cfg.domains, ['shop.example', 'www.shop.example']);
+    assert.equal(cfg.openRedirect, 'strict', 'a redirect built from a request value may now be judged');
+    assert.equal(cfg.allowedRedirectHosts('shop.example'), true);
+    assert.equal(cfg.allowedRedirectHosts('evil.example'), false);
+    assert.equal(cfg.csrf.hostMatch('www.shop.example'), true, 'the site posts to itself under either name');
+    assert.equal(cfg.websocket.originHosts('www.shop.example'), true);
   } finally { await app.stop(); }
 });
 
@@ -467,8 +492,18 @@ test('known scanner paths, attack tools and bots', async () => {
     }
     assert.equal((await request(app.port, { path: '/', headers: { 'user-agent': 'sqlmap/1.8.4#stable (https://sqlmap.org)' } })).status, 403);
     assert.equal((await request(app.port, { path: '/', headers: { 'user-agent': 'Mozilla/5.0 (compatible; Nuclei - Open-source project)' } })).status, 403);
-    assert.equal((await request(app.port, { path: '/', headers: { 'user-agent': 'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)' } })).status, 200, 'AI crawlers are allowed unless configured otherwise');
+    assert.equal((await request(app.port, { path: '/', headers: { 'user-agent': 'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)' } })).status, 200, 'a declared AI crawler reads the site');
+    assert.equal((await request(app.port, { path: '/', headers: { 'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' } })).status, 200, 'a search crawler is not one of them');
     assert.equal((await request(app.port, { path: '/', noUserAgent: true })).status, 200);
+  } finally { await app.stop(); }
+  // Declared AI crawlers are rate-limited by default: they read the site, at a pace a person could keep up with.
+  app = await start(Object.assign({ aiCrawlers: { max: 3 } }, QUIET));
+  try {
+    const crawl = (ua) => request(app.port, { path: '/page', headers: { 'user-agent': ua } }).then((r) => r.status);
+    const gpt = 'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)';
+    assert.deepEqual([await crawl(gpt), await crawl(gpt), await crawl(gpt), await crawl(gpt)], [200, 200, 200, 429]);
+    assert.equal(await crawl('Mozilla/5.0 AppleWebKit/537.36 (compatible; ClaudeBot/1.0)'), 200, 'each crawler has its own budget');
+    assert.equal(await crawl('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15'), 200, 'and a person is not a crawler');
   } finally { await app.stop(); }
   app = await start(Object.assign({ aiCrawlers: 'block', emptyUserAgent: 'block', scanner: { allowPaths: ['/index.php'] } }, QUIET));
   try {

@@ -4,6 +4,64 @@ All notable changes are recorded here. Versions follow [semantic versioning](htt
 A rule that starts refusing requests it used to accept is treated as a breaking change only when
 it affects the `balanced` sensitivity; `strict` and `paranoid` may gain rules in minor versions.
 
+## Unreleased
+
+Protection that was waiting for a line of configuration now runs without it. Three defaults
+changed and one option is new; everything here is about what a firewall created with no options
+does, and none of it refuses traffic an application sends to itself.
+
+### Added
+
+- **`domains`: the one setting ironwall cannot work out for itself.**
+  `ironwall({ domains: 'example.com, www.example.com' })` - a comma-separated string, an array,
+  or whole origins pasted in - is read by every check that has to know which site this is. It
+  sets `allowedHosts` (each name and its subdomains, so a forged `Host` or `X-Forwarded-Host` is
+  refused with 421), adds the names to `csrf.trustedOrigins` and `websocket.origins` (one site
+  served under two names posts to itself and opens sockets to itself), turns `openRedirect` to
+  `'strict'` with the names as `allowedRedirectHosts` (a redirect built from a request value may
+  point at the site and at the hosts the team named, nowhere else), and tells the CORS check
+  that an `Access-Control-Allow-Origin` naming another of your names is not a lookalike. Each of
+  those can still be set on its own, and what is set explicitly wins. Until `domains` is given,
+  the startup report asks for it (`web.domains`).
+- **`runtime`: which runtime guards the firewall installs.** `true` by default, `false` for
+  none, or `{ shell, fs, outbound }` where each entry takes the options of its `protect*` call
+  or `false`.
+
+### Behaviour that changed
+
+- **A reverse proxy on your own network no longer switches off every per-address defence.**
+  `trustProxy: 'auto'` knew Cloudflare and nobody else, so behind nginx, Caddy, Traefik, a
+  container network or an internal load balancer every visitor arrived as `127.0.0.1` or a
+  private address - which is exempt from rate limits, strikes and bans, because counting a proxy
+  as one client would lock everybody out together. The result was an installation with no rate
+  limiting, no probe-flood detection and no bans at all, which is the common deployment. A peer
+  on our own network is now read as what it is: the address it forwards is the visitor's, and
+  every per-address defence applies per visitor. The entry that decides is the one the proxy
+  appended (the right-most address that is not another hop of ours and not Cloudflare's edge),
+  so a client writing its own `X-Forwarded-For` neither dodges a ban nor puts another address in
+  one. `X-Forwarded-Proto` from that peer is believed as well, so HSTS and `Secure` cookies are
+  applied behind a terminating proxy. Nothing changed for a public peer: a forwarding header
+  from the internet is still ignored. `X-Forwarded-Host` is still stripped unless a proxy is
+  named in `trustProxy`, because an unnamed one passes the client's own through.
+  A CDN other than Cloudflare in front of that proxy is the remaining gap, and the log says so.
+- **The runtime guards are installed with the firewall.** `ironwall()` now wraps
+  `child_process`, `fs`, `http`, `https` and global `fetch`, so a request value that reaches a
+  shell, a file path or an outbound destination is checked without `protectShell()`,
+  `protectFs()` and `protectOutbound()` being called by hand. Each still does nothing outside a
+  request, and the checks are the same taint comparisons as before: ordinary file names, command
+  arguments and public destinations are untouched. Measured cost: about 1 µs per `fs` call
+  inside a request and under 1 µs per request. `runtime: false` restores the old behaviour, and
+  `wall.protectDb(client)` is still called by hand because it needs the client object.
+- **Declared AI crawlers are rate-limited rather than ignored.** `aiCrawlers` starts at
+  `'limit'`: 30 requests a minute per crawler name and address (`bot.ai-crawler-limit`, 429).
+  GPTBot, ClaudeBot, Bytespider, Google-Extended and the rest read the site at a pace a person
+  could keep up with; search crawlers such as Googlebot are not on the list and are not touched.
+  `aiCrawlers: 'allow'` is the old behaviour.
+- **A health check is no longer refused by the host list.** A request that did not come through
+  a proxy, from a peer on our own network, naming an address or `localhost` in its `Host`, is
+  the load balancer or the kubelet dialling this process; it passes `allowedHosts` instead of
+  being answered with 421. The same `Host` through a proxy is still refused.
+
 ## 1.2.0 - 2026-12-18
 
 A correctness release. Every item is a guard that was documented, tested and shipped, but that did
