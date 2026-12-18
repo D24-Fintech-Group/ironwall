@@ -9,6 +9,7 @@ const mod = require('../lib/modules/web');
 if (!list.includes(mod)) list.push(mod);
 
 const { start } = require('./helpers/app');
+const { budget } = require('./helpers/timing');
 const { request, raw } = require('./helpers/http');
 
 const QUIET = { log: false };
@@ -91,6 +92,6 @@ test('the envelope checks stay inside the hot path budget', async () => {
     for (let i = 0; i < runs; i++) instance.head(ctx);
     const micros = Number(process.hrtime.bigint() - started) / 1000 / runs;
     assert.equal(instance.head(ctx), null, 'an ordinary request has nothing to say');
-    assert.ok(micros < 20, 'head costs ' + micros.toFixed(2) + ' microseconds, budget is 20');
+    assert.ok(micros < budget(20), 'head costs ' + micros.toFixed(2) + ' microseconds, budget is 20 on the reference machine');
   } finally { wall.close(); }
 });

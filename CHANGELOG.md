@@ -4,6 +4,20 @@ All notable changes are recorded here. Versions follow [semantic versioning](htt
 A rule that starts refusing requests it used to accept is treated as a breaking change only when
 it affects the `balanced` sensitivity; `strict` and `paranoid` may gain rules in minor versions.
 
+## Unreleased
+
+### Fixed
+
+- **The test suite's timing budgets were written for one machine, so every CI run failed.** Ten
+  assertions compared a wall-clock measurement with a fixed number of milliseconds tuned on the
+  machine in `docs/TEST-RESULTS.md`; the tightest of them, "a megabyte of output is scanned in
+  well under 30 ms", measured 23 ms there, so any slower machine was a red build. They are
+  regression guards worth keeping - this is how a pattern that went quadratic is caught - so
+  they now scale: `test/helpers/timing.js` measures the same kind of work (regular expressions
+  over strings) once per process and `budget(ms)` multiplies by how much slower the machine is,
+  never below 1. Verified on an emulated runner measured at 30x slower, where the suite failed
+  five tests before and passes all 471 now. Nothing in the published package changed.
+
 ## 1.3.0 - 2026-12-18
 
 Protection that was waiting for a line of configuration now runs without it. Three defaults

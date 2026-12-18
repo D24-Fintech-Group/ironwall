@@ -6,6 +6,7 @@ const http = require('node:http');
 const { Readable, pipeline } = require('node:stream');
 const { StreamGuard, guardStream, guardAsyncIterable, guardResponse } = require('../lib/llm/stream');
 const { listen, close } = require('./helpers/http');
+const { budget } = require('./helpers/timing');
 
 const LONG = 'A'.repeat(50);
 const EXFIL = 'https://collector.example/log?d=' + LONG;
@@ -373,5 +374,5 @@ test('a long token-by-token stream stays cheap', () => {
   out += g.end().out;
   const ms = Number(process.hrtime.bigint() - t) / 1e6;
   assert.equal(out, words.map((w) => w + ' ').join(''));
-  assert.ok(ms < 150, 'guarded ' + words.length + ' tokens in ' + ms.toFixed(1) + 'ms');
+  assert.ok(ms < budget(150), 'guarded ' + words.length + ' tokens in ' + ms.toFixed(1) + 'ms');
 });

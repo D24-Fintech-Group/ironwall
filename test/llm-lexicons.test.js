@@ -10,6 +10,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { LEX, LANGUAGES, SCRIPTS, SCRIPT_NAMES, scriptOf, hasNonLatin } = require('../lib/llm/lexicons');
+const { budget } = require('./helpers/timing');
 
 const GROUPS = Object.keys(LEX);
 const hits = (text) => GROUPS.filter((name) => LEX[name].test(text));
@@ -532,7 +533,7 @@ test('scanning 64 KiB of hostile filler stays far under the budget', (t) => {
     if (ms > worst) worst = ms;
   }
   t.diagnostic('whole lexicon over 64 KiB: ' + JSON.stringify(measured) + ' ms');
-  assert.ok(worst < 50, 'a 64 KiB scan took ' + worst.toFixed(2) + ' ms: ' + JSON.stringify(measured));
+  assert.ok(worst < budget(50), 'a 64 KiB scan took ' + worst.toFixed(2) + ' ms: ' + JSON.stringify(measured));
 });
 
 test('script probes and helpers classify text', () => {

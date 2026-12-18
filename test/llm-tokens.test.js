@@ -5,6 +5,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { estimateTokens, MODEL_PRICES, PRICES_AS_OF, resolveModel, costOf, CostBudget, guardRequest } = require('../lib/llm/tokens');
+const { budget } = require('./helpers/timing');
 
 // Reference counts are hand-counted BPE (cl100k/o200k) tokenisations of each sample.
 const FIXTURES = [
@@ -71,7 +72,7 @@ test('estimateTokens handles a megabyte of text quickly', () => {
   const tokens = estimateTokens(big);
   const ms = Number(process.hrtime.bigint() - started) / 1e6;
   assert.ok(tokens > 200000, 'got ' + tokens);
-  assert.ok(ms < 20, 'took ' + ms.toFixed(2) + 'ms');
+  assert.ok(ms < budget(20), 'took ' + ms.toFixed(2) + 'ms');
 });
 
 test('odd input does not break the estimator', () => {
