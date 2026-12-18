@@ -776,7 +776,21 @@ declare namespace ironwall {
 
     graphql?: false | Partial<GraphqlOptions>;
     llm?: false | LlmOptions;
-    uploads?: false | { blockExtensions?: string[]; strictMultipart?: boolean; allowCompressed?: boolean };
+    uploads?: false | {
+      blockExtensions?: string[];
+      strictMultipart?: boolean;
+      allowCompressed?: boolean;
+      /** Judge the bytes of an uploaded file, not only its name and declared type. Default true. */
+      scanContent?: boolean;
+      /** How much of each file is read, from the start and from the end. Default '32kb'. */
+      scanBytes?: Bytes;
+      /** File parts of one request held for inspection at a time. Default 4. */
+      maxScannedFiles?: number;
+      /** Entries an archive may declare before it is refused. Default 2048. */
+      maxArchiveEntries?: number;
+      /** Uncompressed / compressed ratio above which an archive is a bomb. Default 200. */
+      archiveBombRatio?: number;
+    };
     websocket?: false | {
       origins?: string[] | null;
       requireOrigin?: boolean;

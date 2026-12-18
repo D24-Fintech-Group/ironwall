@@ -465,7 +465,7 @@ application legitimately sends has to be allowed for by raising the limit.
 | Protection | What it stops | Default | Setting |
 | --- | --- | --- | --- |
 | Multipart strictness | parser-differential uploads: bare line breaks, nested parts, duplicate dispositions, preamble and epilogue tricks, malformed filenames | strict | `uploads.strictMultipart`, `limits.multipartParts` |
-| Upload content checks | executable extensions, double extensions, type mismatches, polyglots, script in images and SVG, PDF scripts and launch actions, archive path escape and archive bombs | on; a default extension blocklist (`php`, `jsp`, `exe`, `sh`, ...) | `uploads.blockExtensions`, `uploads.allowCompressed`, `limits.files` |
+| Upload content checks | executable extensions and double extensions by name; and, from the bytes themselves, programs and server-side scripts under any name, polyglots, script in images and SVG, PDF scripts and launch actions, archive path escape and archive bombs. Bytes that are simply not the format the name claims are recorded, not refused. | on; a default extension blocklist (`php`, `jsp`, `exe`, `sh`, ...) and a 32 KB window of each file | `uploads.blockExtensions`, `uploads.scanContent`, `uploads.scanBytes`, `uploads.allowCompressed`, `limits.files` |
 | GraphQL limits | deep, wide, aliased, batched and introspecting queries | depth 12, 30 aliases, 2000 fields, 50 directives, batch 10, cost 10000, introspection `auto` | `graphql` |
 | Mass assignment | request keys your route must never accept | off | per-route `denyKeys` |
 | CSRF | state-changing requests started by another site | on: `Sec-Fetch-Site`, then `Origin`, then `Referer`; only browsers send those headers | `csrf.mode`, `csrf.trustedOrigins`, `csrf.referer` |

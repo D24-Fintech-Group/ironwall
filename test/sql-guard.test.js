@@ -70,6 +70,11 @@ test('request values that change the structure of the query are caught', () => {
   assert.equal(inj('SELECT * FROM users ORDER BY ' + '(CASE WHEN 1=1 THEN id ELSE name END)', ['(CASE WHEN 1=1 THEN id ELSE name END)']), true);
   assert.equal(inj('SELECT * FROM users ORDER BY name; DELETE FROM users', ['name; DELETE FROM users']), true);
   assert.equal(inj("SELECT * FROM t WHERE c = 'a' /* x */ OR 1=1", ['*/ OR 1=1']), true, 'a value that closes a comment');
+  // Two characters are enough: the rest of the WHERE clause - the tenant, the owner, "deleted" -
+  // is commented away, and the pattern rules score this below their threshold.
+  assert.equal(inj('SELECT * FROM posts WHERE id = 1# AND owner_id = 42', ['1#'], 'mysql'), true, 'a two-character comment payload');
+  assert.equal(inj('SELECT * FROM posts WHERE id = 1-- AND owner_id = 42', ['1--']), true, 'the standard spelling of it');
+  assert.equal(inj("SELECT * FROM t WHERE name = 'ok' AND id = 12", ['ok', '12']), false, 'short ordinary values are still data');
   assert.equal(inj("SELECT * FROM t WHERE c = 'a' OR true", ['a\' OR true']), true);
   assert.equal(inj('SELECT * FROM t WHERE c = 1 or admin', ['1 or admin']), true);
   // matching ignores case and surrounding white space, as applications trim and lower-case
