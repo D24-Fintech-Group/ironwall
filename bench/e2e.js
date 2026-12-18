@@ -113,6 +113,8 @@ if (process.argv[2] === '--server') {
       api: { bulk: { rows: 1000000000 } },
       agentguard: { downloads: { files: 1000000 }, exports: { max: 1000000 } },
       learn: { persist: false },
+      // The comparison is with a server that has no firewall, so only the request filter is in it.
+      runtime: false,
       llm: { routes: ['/chat'] }
     });
     wall.attach(server);

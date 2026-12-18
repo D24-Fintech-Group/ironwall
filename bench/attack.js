@@ -77,6 +77,9 @@ if (args[0] === '--server') {
     // told from a legitimate one, and the host-poisoning payloads would be unanswerable.
     allowedHosts: ['127.0.0.1', 'localhost'],
     learn: { persist: false },
+    // The request filter on its own: this benchmark measures what the filter sees of an attack,
+    // and the application under test hands no request value to a shell, a file or a socket.
+    runtime: false,
     llm: { routes: ['/chat'] }
   });
   const server = http.createServer((req, res) => {

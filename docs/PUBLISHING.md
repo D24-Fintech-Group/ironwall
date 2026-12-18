@@ -103,14 +103,24 @@ One-time setup:
    authentication and disallow tokens. From then on only you (interactively) and that workflow
    can publish.
 
-Each release:
+Each release. `main` is protected, so the commits go up on a branch and arrive through a pull
+request; the tag may be pushed straight away, because nothing is published until the GitHub
+release exists.
 
 ```sh
 # 1. describe the release in CHANGELOG.md under a new "## x.y.z" heading
-npm version patch            # or minor, or major: updates package.json, commits, tags vX.Y.Z
-git push --follow-tags
-gh release create v1.0.1 --title v1.0.1 --notes "See CHANGELOG.md"
+npm version minor --no-git-tag-version   # or patch, or major: package.json and package-lock.json
+git switch -c release/1.3.0
+git commit -am "ironwall 1.3.0: <the one line of the release>"
+git tag -a v1.3.0 -m "ironwall 1.3.0"
+git push --follow-tags -u origin release/1.3.0
+gh pr create --fill && gh pr merge --merge        # or merge it in the web interface
+gh release create v1.3.0 --title v1.3.0 --notes "See CHANGELOG.md"
 ```
+
+`npm version minor` on its own commits and tags in one step, which a protected `main` refuses:
+the two-step form above is the same thing with the branch in between. The tag has to name the
+commit the release is built from, so tag the branch commit, not the merge.
 
 Publishing the GitHub release starts `.github/workflows/publish.yml`. It checks that the tag
 matches `package.json`, runs the tests and the type check, and publishes. Trusted publishing needs

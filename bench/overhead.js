@@ -23,11 +23,14 @@ const SECONDS = Number(process.argv[2] || 4);
 // Everything that counts requests, rows or sign-ins per client is off, and nothing is learned to
 // disk: the whole load comes from one address, which every quota in the package is built to stop.
 // What is measured here is the work a request costs, not the quotas.
+// `runtime: false` keeps this the request filter on its own: the runtime guards come with a
+// firewall now, and what they cost belongs to the operation they wrap (an fs call, a command,
+// an outbound request), not to a request that makes none.
 const BENCH_OPTIONS = {
   log: false, rateLimit: false, authLimit: false, probeLimit: false,
   api: { bulk: { rows: 1000000000 }, enumeration: { windowMs: 1000 } },
   agentguard: { downloads: { files: 1000000 }, exports: { max: 1000000 } },
-  learn: { persist: false }
+  learn: { persist: false }, runtime: false
 };
 const BROWSER_HEADERS = {
   host: 'shop.example.com',

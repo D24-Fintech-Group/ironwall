@@ -42,7 +42,8 @@ replace parameterised queries, patching and access control in your own code.
 
 **Getting started**
 - [Install](#install)
-- [Quick start](#quick-start)
+- [Quick start](#quick-start) - and [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md) for the same in steps
+- [What is on by default](docs/DEFAULTS.md) - and the six questions only you can answer
 - [Wiring it in](#wiring-it-in) - Express, Fastify, Koa, Hapi, NestJS, Next.js, node:http, ws, socket.io
 - [Behind Cloudflare or another CDN](#behind-cloudflare-or-another-cdn)
 
@@ -74,13 +75,20 @@ package: the dependency tree is one entry deep and it is this one.
 
 ## Quick start
 
+**1. Create the firewall at the top of the file**, above the modules that handle requests:
+creating it also wraps `child_process`, `fs`, `http`, `https` and `fetch`.
+
 ```js
 const express = require('express');
 const ironwall = require('ironwall');
 
+const wall = ironwall({ domains: 'example.com, www.example.com' });
 const app = express();
-const wall = ironwall();
+```
 
+**2. Put it in front of everything**, then hand it the server:
+
+```js
 app.use(wall);                  // first, before body parsers and routes
 app.use(express.json());
 
@@ -94,6 +102,9 @@ wall.attach(server);            // adds what a middleware cannot see: WebSocket 
 Using both lines is safe: a request is inspected once. `wall.attach(server)` alone is enough, and
 works with `http`, `https` and `http2` servers, and therefore with every framework that runs on
 one. The next section has the exact form for each.
+
+**3. Ask what is left**: `npx ironwall report` prints what is on and the handful of questions only
+you can answer. Nothing else is required.
 
 ### See it work
 
@@ -110,24 +121,20 @@ The client gets an incident reference, never the reason. The reason goes to your
 {"id":"005a576d27ba","time":"2026-12-18T07:26:28.121Z","action":"block","reason":"sqli.quote-bool","status":403,"detail":"score 8","ip":"203.0.113.9","method":"GET","host":"example.com","url":"/?id=1'%20OR%20'1'='1","userAgent":"curl/8.5.0","score":8,"matches":[{"rule":"sqli.quote-bool","score":5,"location":"query","parameter":"id","match":"' or '1'="}]}
 ```
 
-### The one line that is worth adding today
+### Why `domains` is the one setting
 
-```js
-const wall = ironwall({ domains: 'example.com, www.example.com' });
-```
+Everything else protects unconfigured; which host names are yours is the one thing ironwall
+cannot work out for itself. Naming them refuses a forged `Host`, makes a post or a socket from
+anywhere else cross-site, and keeps a redirect built from a request value on your own site.
+`npx ironwall report` asks for it until you set it.
 
-Everything else protects without being configured. This is the one thing ironwall cannot work
-out for itself: which host names are yours. Naming them switches on the checks that need to
-know the site, in one setting — a forged `Host` is refused instead of poisoning password-reset
-links and shared caches, a form post or a socket from anywhere else is cross-site, a redirect
-built from a request value may only point at your own names (add partners with
-`allowedRedirectHosts`), and an `Access-Control-Allow-Origin` naming one of your other names is
-left alone. `npx ironwall report` asks for it until you set it.
+Behind nginx, Caddy, Traefik, Docker or Kubernetes there is nothing else to set: a peer on your
+own network is read as the proxy it is, and the address it forwards is the visitor's. Behind a
+CDN, name it — `trustProxy: 'cloudflare'`, or your CDN's ranges.
 
-Behind a CDN, name it as well, so its visitors are told apart rather than counted as the edge:
-`trustProxy: 'cloudflare'` (or your CDN's ranges). A reverse proxy on your own network — nginx,
-Caddy, Traefik, a container network, an internal load balancer — needs nothing: ironwall reads
-the address it forwards.
+Then: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md) for the five steps to a server you can
+leave running, and [docs/DEFAULTS.md](docs/DEFAULTS.md) for what is already on.
+
 ## Wiring it in
 
 One firewall object carries every integration. Create it once per process and use the form that matches your runtime: `app.use(wall)` for Express and Connect, an adapter for Fastify and Koa, and `wall.attach(server)` for anything that runs on a Node server.
@@ -1488,6 +1495,8 @@ traffic. Details and the complete list of what was not tested are in
 
 ## Documentation
 
+- [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md): install to production, in five steps
+- [docs/DEFAULTS.md](docs/DEFAULTS.md): what is on with no options, what only records, what only you can decide
 - [docs/MODULES.md](docs/MODULES.md): the eight protection modules, one page each
 - [docs/CONFIGURATION.md](docs/CONFIGURATION.md): every option and its default
 - [docs/THREAT-COVERAGE.md](docs/THREAT-COVERAGE.md): what is covered, by which layer
