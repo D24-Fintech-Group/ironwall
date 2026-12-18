@@ -248,7 +248,7 @@ above the block threshold.
 | misc | 20,000 | 90.6% | 856,438 |
 | benign | 20,000 | 0 flagged | 2,123,969 |
 
-The SQL rows are the slowest: 77 of the 199 rules are SQL rules, and a value that looks like SQL is
+The SQL rows are the slowest: 77 of the 200 rules are SQL rules, and a value that looks like SQL is
 matched against all of them.
 
 ### Phase 1: detection, one attack per fresh client address

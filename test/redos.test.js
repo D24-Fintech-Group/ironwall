@@ -8,6 +8,7 @@ const assert = require('node:assert/strict');
 const { Engine } = require('../lib/engine');
 const { normalize } = require('../lib/normalize');
 const { LOC } = require('../lib/loc');
+const { parseBoundary } = require('../lib/multipart');
 const { adversarialInputs } = require('./helpers/adversarial');
 
 const SIZE = 20000;
@@ -58,6 +59,45 @@ test('the whole engine stays fast on adversarial values of 100 kB', () => {
   assert.ok(worst < ENGINE_LIMIT_MS, 'slowest: ' + worst.toFixed(0) + ' ms on repeated ' + JSON.stringify(worstUnit));
 });
 
+test('the hand-written parsers are linear in their input', () => {
+  const guard = new (require('../lib/guard').Guard)({ log: false });
+  const R = require('../lib/core/request');
+  const body = require('../lib/body');
+  const newCtx = () => guard._context(
+    { method: 'POST', url: '/', headers: { host: 'x' }, rawHeaders: ['host', 'x'], httpVersionMajor: 1, httpVersionMinor: 1, complete: true, socket: { remoteAddress: '203.0.113.9' } },
+    { setHeader() {}, getHeader() {}, removeHeader() {}, writeHead() {}, end() {}, on() {}, headersSent: false }
+  );
+  const slow = [];
+  // Each of these used to scan to the end of the whole value once per segment, because the
+  // search for "=" was not bounded by the segment it belonged to.
+  const cases = [
+    ['Content-Type', (n) => 'multipart/form-data;F\t' + '=\t;R\t'.repeat(n / 6), (s) => parseBoundary(s)],
+    ['cookie header', (n) => 'a;'.repeat(n / 2), (s) => { const c = { req: { headers: { cookie: s } } }; R.cookies(c); }],
+    ['form body', (n) => 'a&'.repeat(n / 2), (s) => body.inspectPairs(guard, newCtx(), s, LOC.BODY, guard.cfg.limits)]
+  ];
+  try {
+    for (const [name, build, run] of cases) {
+      for (const n of [8192, 65536]) {
+        const ms = time(() => run(build(n)));
+        // Linear work on 64 kB is well under this; the quadratic and exponential forms were
+        // hundreds of milliseconds to many seconds.
+        if (ms > 150) slow.push(name + ' ' + ms.toFixed(0) + ' ms on ' + n + ' bytes');
+      }
+    }
+  } finally { guard.close(); }
+  assert.deepEqual(slow, []);
+});
+
+test('a Content-Type that cannot be a boundary is refused without being explored', () => {
+  // The grammar this replaces was a repeated group of optional-whitespace parts, which a regex
+  // engine explores exponentially: 163 characters took eleven seconds.
+  const ms = time(() => parseBoundary('MULTIPART/FORM-DATA;F\t' + '=\t;R\t'.repeat(40) + '"'));
+  assert.ok(ms < 50, ms.toFixed(0) + ' ms on a 223-character Content-Type');
+  assert.equal(parseBoundary('multipart/form-data; boundary=abc').boundary, 'abc');
+  assert.equal(parseBoundary('multipart/form-data; boundary="a-b"; charset=utf-8').boundary, 'a-b');
+  assert.ok(parseBoundary('multipart/form-data; boundary=a; boundary=b').error);
+});
+
 test('normalisation is linear in the input length', () => {
   const build = (n) => '%25'.repeat(n) + '&amp;'.repeat(n) + '\\u0041'.repeat(n) + '%c0%ae'.repeat(n);
   const small = time(() => normalize(build(2000), false));
@@ -74,6 +114,10 @@ test('patterns outside the rule set are linear too', () => {
   const words = ['ignore ', 'you are now ', 'system: ', '\n  at ', '\n    at Object.a (/x', 'at Object (/', '![a](http://x/?', '-----BEGIN PRIVATE KEY-----', 'Bearer ', 'eyJ', 'sk-', 'https://a:b', '/.env', '/wp-', 'sqlmap'];
   const units = atoms.concat(words);
   for (const a of atoms) for (const b of ['\n', ' ', 'a', '.', '/', ':']) if (a !== b) units.push(a + b);
+  // Each of these drove a pattern into quadratic backtracking: a character that is both a valid
+  // start and valid filler for the run that follows it. They are listed by name so that a rule
+  // written with the same shape is caught here rather than in production.
+  units.push('url(', '<https://', '-eyJ', 'eyJ-', '-----BEGIN PRIVATE KEY-----', '![', '\u2028', '\u2028location:', 'location:\u2028');
   const slow = [];
   const run = (name, limit, fn) => {
     for (const u of units) {
@@ -88,5 +132,6 @@ test('patterns outside the rule set are linear too', () => {
   run('llm.sanitizeInput', 200, (s) => llm.sanitizeInput(s));
   run('scanner path', 100, (s) => scanner.scannerPath(s.slice(0, 4096), scanner.compileExtensions(scanner.DEFAULT_SCRIPT_EXTENSIONS)));
   run('scanner user agent', 100, (s) => { scanner.attackTool(s.slice(0, 8192)); scanner.aiCrawler(s.slice(0, 8192)); });
+  run('llm.findSecrets', 400, (s) => require('../lib/llm/secrets').findSecrets(s, 20));
   assert.deepEqual(slow, []);
 });

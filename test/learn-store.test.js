@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { LearnStore, STORE_FILE, seal, unseal, routeMatcher, isProse } = require('../lib/core/learn');
+const { LearnStore, STORE_FILE, KEY_FILE, seal, unseal, routeMatcher, isProse } = require('../lib/core/learn');
 
 const MINUTE = 60000;
 const DAY = 86400000;
@@ -176,7 +176,7 @@ test('persistence: what was learned comes back, the write is atomic and the file
   const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
   assert.equal(parsed.ironwall, 'learn');
   assert.equal(parsed.schema, 1);
-  assert.deepEqual(fs.readdirSync(dir), [STORE_FILE], 'no temporary file is left behind');
+  assert.deepEqual(fs.readdirSync(dir).sort(), [KEY_FILE, STORE_FILE].sort(), 'the store and the key it signs with, no temporary file left behind');
   a.store.close();
 
   const b = make({ dir });
@@ -214,17 +214,22 @@ test('persistence: at most one write every 30 seconds, and never from an observa
   store.close();
 });
 
-test('persistence: a damaged, foreign or newer file is ignored with a warning, never a crash', (t) => {
+test('persistence: a damaged, foreign, unsigned or newer file is ignored with a warning, never a crash', (t) => {
+  // The hostile one is signed, because an unsigned file never gets as far as being read: it is
+  // what a store written by this deployment would look like if its content had been tampered with.
+  const secret = Buffer.from('a-deployment-secret-of-at-least-32-chars');
+  const hostile = JSON.stringify({ routes: 'x', rules: [[1, 2], ['a.b', { move: { state: 'off' } }]], known: [{}], totals: 7, kv: [[1]], history: [null], marks: 5 });
   const cases = [
-    ['damaged', '{"ironwall":"learn","schema":1,"mac":"00', /not valid JSON/],
-    ['foreign', JSON.stringify({ name: 'some-other-tool', version: '1.0.0' }), /not written by ironwall/],
-    ['newer', JSON.stringify({ ironwall: 'learn', schema: 99, mac: '', data: {} }), /schema version is 99/],
-    ['hostile', seal('learn', JSON.stringify({ routes: 'x', rules: [[1, 2], ['a.b', { move: { state: 'off' } }]], known: [{}], totals: 7, kv: [[1]], history: [null], marks: 5 }), null), null]
+    ['damaged', '{"ironwall":"learn","schema":1,"mac":"00', /not valid JSON/, null],
+    ['foreign', JSON.stringify({ name: 'some-other-tool', version: '1.0.0' }), /not written by ironwall/, null],
+    ['newer', JSON.stringify({ ironwall: 'learn', schema: 99, mac: '', data: {} }), /schema version is 99/, null],
+    ['unsigned', seal('learn', '{"routes":[]}', null), /signature does not match/, null],
+    ['hostile', seal('learn', hostile, secret), null, secret]
   ];
-  for (const [name, content, expected] of cases) {
+  for (const [name, content, expected, key] of cases) {
     const dir = tmpdir();
     fs.writeFileSync(path.join(dir, STORE_FILE), content);
-    const { store, warnings } = make({ dir });
+    const { store, warnings } = make(key === null ? { dir } : { dir, secret: key });
     if (expected !== null) {
       assert.equal(store.loaded, false, name);
       assert.equal(warnings.length, 1, name);
@@ -275,10 +280,30 @@ test('persistence: with a deployment secret the file is signed, and a changed or
   assert.equal(other.store.loaded, false, 'a file from another deployment');
 
   assert.throws(() => unseal('learn', seal('learn', '{}', null), secret), /signature does not match/);
+  assert.throws(() => unseal('learn', seal('learn', '{}', secret), null), /no key to verify it with/);
   assert.deepEqual(unseal('learn', seal('learn', '{"a":1}', secret), secret), { a: 1 });
-  // the command line only shows what is there, so it reads without the secret
+  // the command line has to be given the secret too: a file it cannot verify is a file that
+  // says which rules are enforced, written by whoever reached the directory last
   fs.writeFileSync(file, good);
-  assert.equal(new LearnStore({ dir, readOnly: true }).loaded, true);
+  assert.equal(new LearnStore({ dir, readOnly: true }).loaded, false);
+  assert.equal(new LearnStore({ dir, readOnly: true, secret }).loaded, true);
+});
+
+test('persistence: without a deployment secret the store signs with a key of its own, and refuses what is not signed with it', (t) => {
+  const dir = tmpdir();
+  const a = make({ dir });
+  hit(a.store, a.clock, 'c', 'GET /a');
+  a.store.flush();
+  a.store.close();
+  const keyFile = path.join(dir, KEY_FILE);
+  assert.equal(fs.statSync(keyFile).mode & 0o777, 0o600, 'nobody else reads the key');
+  assert.equal(fs.readFileSync(keyFile).length >= 32, true);
+  assert.equal(make({ dir }).store.loaded, true, 'the key is kept, so the next run reads what was learned');
+  // what the audited attack writes: a file in the directory that demotes a rule
+  fs.writeFileSync(path.join(dir, STORE_FILE), seal('learn', '{"routes":[],"rules":[["a.b",{"move":{"state":"learn"}}]]}', null));
+  const planted = make({ dir });
+  assert.equal(planted.store.loaded, false);
+  assert.match(planted.warnings[0], /signature does not match/);
 });
 
 test('routeMatcher matches exactly the learned route, with its identifier placeholders', () => {

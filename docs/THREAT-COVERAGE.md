@@ -19,7 +19,7 @@ updating it; `npx ironwall doctor` and `npm audit` tell you when.
 | Layer | Sees | Typical use |
 | --- | --- | --- |
 | Protocol checks | request line, headers, framing | smuggling, host attacks, malformed requests |
-| Pattern rules (199; 169 at `balanced`, 177 at `strict`) | every value of a request, after decoding | injection payloads |
+| Pattern rules (200; 170 at `balanced`, 178 at `strict`) | every value of a request, after decoding | injection payloads |
 | Body inspectors | JSON, forms, multipart, GraphQL | structure attacks, uploads |
 | Abuse controls | request counts, response statuses | brute force, scanning, floods |
 | Response hardening | status, headers, cookies, error bodies | browser-side attacks, leaks |

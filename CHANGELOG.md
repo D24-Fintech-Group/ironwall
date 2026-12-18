@@ -62,6 +62,203 @@ it affects the `balanced` sensitivity; `strict` and `paranoid` may gain rules in
 - A 5xx body whose headers have already been sent (a handler that calls `res.writeHead()` before
   `res.end(err.stack)`) cannot be rewritten; the leak is now reported as `leak.error-detail`
   instead of being skipped silently, and the case is written down in `docs/LIMITATIONS.md`.
+## 1.1.0 - 2026-12-18
+
+A security release. Every item below was found by auditing this package against the threat model
+it is written for, reproduced against the code, and fixed. A firewall that can be hung, bypassed
+or made to ban the people it protects is worse than no firewall, because the team believes they
+are covered; the denial-of-service and bypass entries are therefore treated as the serious ones.
+
+Upgrade without reading further if you are on 1.0.0. Three changes can be felt, and they are
+listed under **Behaviour that changed** at the end.
+
+### Denial of service
+
+- **A 163-byte `Content-Type` header could hang the process.** The `multipart/form-data`
+  parameter grammar was a repeated group of optional-whitespace parts, which a regular-expression
+  engine explores exponentially: 163 characters took eleven seconds of CPU, and a kilobyte never
+  returned. The header is now parsed in one left-to-right pass with no backtracking, accepting
+  exactly the same headers as before (`lib/multipart.js`).
+- **A rule could be driven quadratic by a character that is both a match start and filler.**
+  `crlf.unicode-fold` used `\s*` after a class of non-Latin-1 characters; U+2028, U+2029 and
+  U+1680 are both, and they survive normalisation. A JSON key of `"location:" + "\u2028" * 32000`
+  cost 700 ms per 32 kB window (`lib/rules/web.js`).
+- **Three key/value parsers scanned the whole value once per pair.** The search for `=` was not
+  bounded by the pair it belonged to, so a body of `a&a&a&…` cost `params × body length`: about
+  1 kB gzipped expanded to 1 MB and 5·10⁸ character scans on the event loop. Same shape in the
+  cookie header parser and in the request-cookie map (`lib/body.js`, `lib/guard.js`,
+  `lib/core/request.js`).
+- **Nine more patterns were quadratic on a long run.** Every `X+$` anchored at the end of a long
+  string restarts the run at each position; they are now single backward passes (`trimEnd`,
+  `trimEndToAlnum` in `lib/util.js`), and the number pattern in the SQL guard no longer has two
+  overlapping digit runs. Four patterns in the model-output and secret scanners (`url(`,
+  `<https://`, JWT, PEM blocks) accepted the character that starts the next match as filler;
+  a 1 MiB `url(` flood went from 990 ms to 2.4 ms and a `-eyJ` flood from 975 ms to 1 ms.
+- **`limits.inspectMs` was never armed outside one inspector.** The scanner's time budget was set
+  only in `inspectBuffer`, so the whole head path and the whole multipart path ran with no
+  cut-off: 25 MB of text through full normalisation and the rule set, synchronously. The budget is
+  now armed where the request context is created and re-armed per multipart chunk.
+- **A stale deadline silently truncated later scans.** Two early returns in `inspectBuffer` left
+  `engine.deadline` set and in the past for the rest of the process, after which every value over
+  32 768 characters was abandoned at its first window with nothing reported.
+- **A refused HTTP/2 request whose body was still arriving was never torn down.** The linger-and-
+  close that stops an endless upload was restricted to HTTP/1, so on HTTP/2 the client could keep
+  streaming into a request that had already been answered. The stream is now cancelled, not the
+  connection, because the connection carries other requests.
+- **Unbounded work and memory.** `StreamGuard` retained model-stream events that carried no text
+  until the stream ended; the SQL guard rebuilt and re-tokenised the whole query per occurrence
+  (about 320 MB of transient strings for a 400 kB bulk insert); GraphQL variables expanded an
+  entire array onto the work list before the size limit was read; the privilege-field scan and
+  `looksGraphql` recursed on nested arrays with no depth cap, which a 12 000-deep body turned
+  into a stack overflow and, with `failOpen`, a skipped check.
+
+### Bypasses
+
+- **A rule in `learn` or `off` state ended the whole head inspection.** The first finding returned
+  from `_inspectHead` whether or not it refused the request, so everything after it was skipped -
+  cookie scanning, the JWT and Basic-auth scans, **CSRF**, and GraphQL-over-GET. With any rule
+  tuned down to `learn`, a cross-site POST carrying that rule's trigger in a header of the
+  attacker's choosing reached the application with CSRF never consulted.
+- **Model output was analysed before invisible characters were removed, and sanitised after.**
+  `<\u200bimg src=x onerror=alert(1)>` produced no active-content finding and
+  `sanitizeOutput` returned `<img src=x onerror=alert(1)>` - the strip reassembled what the scan
+  had not seen. Analysis now runs on the normalised text.
+- **One U+1F3F4 hid any number of tag characters.** The subdivision-flag carve-out accepted an
+  unbounded run of any tag character, so a flag-prefixed payload of 76 hidden characters produced
+  no finding and survived `sanitizeInput` byte-identical. The pattern now matches what a real flag
+  is: one to six region characters and a terminator.
+- **A document too large to scan was reported safe.** `scanDocument` ignored `truncated`, so up to
+  1 MiB of unscanned text reached the model through `safeContext`.
+- **`spawn('/bin/sh', ['-c', …])` was never checked for command injection.** Shell analysis was
+  gated on `options.shell`; naming the shell as the program is the other half of the idiom. `sh`,
+  `bash`, `zsh`, `ksh`, `dash`, `ash`, `csh`, `tcsh`, `fish`, `busybox`, `cmd`, `powershell` and
+  `pwsh` are now recognised wherever the command flag appears in the argument list.
+- **The fetch SSRF guard resolved the name, approved it, and let `fetch` resolve it again.** A
+  name with a short TTL that alternates between a public address and `169.254.169.254` passed the
+  check and reached the cloud metadata service. The connection now goes to exactly the address
+  that was checked, with the host name kept for SNI and certificate validation.
+- **An upload could hide past the inspection window.** An SVG padded past `headBytes` with a
+  comment was cleared as inert. Markup larger than the window is now refused.
+- **A `post` filter gave up on the first match.** Four rules re-examine their match; a benign
+  decoy earlier in the value disabled the rule for the whole value. They now keep looking.
+- **`%U003C` was detected and then not decoded** - the pattern was case-sensitive while the test
+  for it was not, so `%U003Cscript%U003E` passed through unchanged.
+- **The path guard skipped any value over 4 096 characters**, and `./` costs an attacker nothing.
+- **Numeric boolean injection** missed `1||2>1`, `1&&2>1`, `1 or(2)>1` and `between` forms.
+- **A command name written in pieces defeated every `cmdi.*` rule.** `; c""url http://…`,
+  `; c'u'rl …`, `; \c\u\r\l …` and a backslash-newline inside the name all start the same
+  program, and none of them contains the string the rules look for. Values are now read a second
+  time with the quoting that splits a shell word closed up - the shell's equivalent of the
+  reading that already handles `UNI/**/ON` - and only when the value also carries a shell
+  separator, so an ordinary value costs nothing. All five forms now score what the plain form
+  scores.
+- **A route escaped its organisation policy by naming one extra method.** An organisation route
+  governed a project route only when the project's methods were a subset of its own, so
+  `GET,POST /admin` inherited nothing from `POST /admin` and its `tier` was not compared at all.
+  Overlap now decides, and `tier` is compared against the deployment default when no
+  organisation route covers the route.
+- **A value still decoding after four rounds was indistinguishable from an ordinary one.**
+  `%2525252525253c` leaves `%253c` where the rules can see it and `<` where a consumer that
+  keeps decoding can. There is now a flag for it and a rule, `enc.still-encoded`, scored 2 -
+  evidence rather than a verdict, because an application that double-escapes its own output by
+  mistake produces the same thing. The rule set is 200 rules; 170 at `balanced`, 178 at `strict`.
+- **64 kB of padding hid a NoSQL operator.** The check for "did this operator name arrive with
+  the request" searched the request values joined into one capped string, and values indexed
+  after the cap were simply not in it. It is now a set of the `$name` tokens found in every
+  value, which leaves nothing out and makes each lookup a membership test instead of a scan.
+- **Two configuration holes.** `limits: false` left every bound `undefined`, which switched off the
+  body size limit, the JSON depth limit, the parameter count and the inspection budget at once; it
+  is now refused. A route that listed every configured method escaped the production guard that
+  refuses a setting leaving the whole application uninspected. Per-route and conversation numeric
+  options were not type-checked, so `threshold: '1e9'` silently disabled a guard on that route.
+
+### Attribution and abuse counting
+
+- **Quotas and abuse counters were keyed on values the client chooses.** API quotas keyed on the
+  `Authorization` header alone, and credential-stuffing, sign-up and campaign counters keyed on a
+  hash of `User-Agent` and friends: one extra byte per request gave every attempt a fresh bucket,
+  so the thresholds were never reached. The address is now part of the key.
+- **An attacker-chosen `User-Agent` could switch off limiting and banning** for a request from any
+  address classified as infrastructure, and the report then advised allowlisting that address.
+- **A passed challenge was an unlimited free pass** for the whole rule family for ten minutes, per
+  address, and did not escalate.
+- **Learning could be poisoned remotely.** A rule in `guard` state could be demoted to `learn`
+  permanently by three anonymous clients, because "this client looks legitimate" needed only one
+  earlier request that got a 200.
+- **The learning store was unauthenticated without a configured secret**, so anything able to
+  write into `.ironwall/` could demote rules.
+- **A third party could get a visitor banned.** A verdict decided by the *response* - an open
+  redirect - struck the sender, and the taint test matched the literal `https`, which appears in
+  every absolute `Location`. An image tag on any page banned its visitors from the protected site.
+  Response-side verdicts no longer strike, and the taint test needs a meaningful candidate.
+- **CGNAT addresses (`100.64.0.0/10`) were exempt** from rate limits, strikes, bans and the
+  connection cap. They carry real clients; they are no longer treated as infrastructure.
+- **The audit record's correlation id was whatever the client sent.** These records are
+  hash-chained so that an operator can rely on them, and an id taken from `X-Request-Id` let a
+  client stamp every record of theirs with one value, or with somebody else's. An inbound id is
+  now believed only from a proxy named in `trustProxy`, which is the only place it means
+  anything; otherwise one is minted.
+
+### Correctness of the safe APIs
+
+- **`safe.shellArg(value, 'win32')` produced a command injection.** It quoted for the program's own
+  argument parser, which escapes a quote with a backslash - but `cmd.exe` reads the line first and
+  knows no backslash escape, so `x"&calc.exe` closed the quoting and ran `calc.exe`. The argument
+  is now quoted for both readers in turn.
+- **Credentials were written to the log in cleartext** whenever the value held a character the
+  redaction pattern excluded: `password=a#bcdefgh`, a password with a space, a JSON value with a
+  backslash, a value over 400 characters, and credentials in a URL authority were all missed
+  entirely, because a pattern that does not match leaves the text untouched.
+- **`redact()` put the match offset into the output** for assigned secrets, replacing the closing
+  quote with digits and producing invalid JSON on the enforcing response path; the placeholder
+  suppression next to it had never run. Unquoted assignments (`API_KEY=…`, `password: …`) were not
+  detected at all.
+- **A request path could repaint an operator's terminal.** `ironwall decisions` printed stored
+  route names without stripping escape sequences.
+- **Lookup tables that an attacker or caller can name** no longer carry `Object.prototype`:
+  `costOf({ model: '__proto__' })` reported a known price of `NaN` and charged nothing against the
+  spend limit, and an unknown SQL dialect named `constructor` skipped its own guard.
+- Non-global patterns were used to strip: the second bidirectional-control character survived
+  `safeName()`, and all but the first escape survived an error message.
+- A streamed 5xx body was buffered whole before its size was checked; the leak guard now reads a
+  bounded prefix.
+- `safe.run()` refused `windowsVerbatimArguments: true` but not any other truthy value, which Node
+  coerces the same way.
+- The CORS layer completed a credentialed cross-origin read the application had withheld, and
+  treated every tenant of a shared host (`*.vercel.app`, `*.github.io`, `*.pages.dev`) as its own
+  subdomain. It also dropped every `Vary` value after the first, which a shared cache in front
+  turns into one user's response served to another.
+- The `TE: chunked` smuggling check was skipped, not bounded, for values over 200 characters.
+- The CSRF double-submit token was bound to nothing, so a token fetched by anyone verified for
+  anyone; it is now bound to the credential the request carries. `Origin` comparison ignored the
+  scheme. Cookie attributes past the 24th were invisible to the prefix check.
+- The file guard did not wrap `realpath`, `glob`, `mkdtemp` or `statfs`; the shell guard did not
+  wrap `fork`.
+- TLS connections had no handshake timeout, leaving Node's 120 seconds.
+
+### Packaging
+
+- The learned model ships as `lib/llm/model.json`, a readable table of numbers, instead of a
+  130 kB single-line JavaScript file holding a base64 blob. Nothing about the model changed; it is
+  the same weights, written so that a person and a supply-chain scanner can both read them.
+- `npm run prepublishOnly` now refuses to publish source that reads as generated: a line over
+  4 000 characters, an average line over 200, or an encoded blob.
+
+### Behaviour that changed
+
+- `limits: false` throws at start-up instead of silently removing every limit. Raise the
+  individual limits instead.
+- `routes[i].rateLimit.max` and the per-route and conversation `threshold`/`maxStrings`/`maxKeys`
+  options are type-checked; a string or a negative number now throws instead of being ignored.
+- CSRF tokens issued by 1.0.0 do not verify under 1.1.0, because they are now bound to the
+  session. Forms reload and reissue; nothing needs to be done.
+- An SVG or HTML upload larger than `uploads.headBytes` is refused rather than accepted.
+- Clients in `100.64.0.0/10` are now rate-limited and bannable like any other.
+- A project route whose methods overlap an organisation route now inherits from it and is
+  compared against it. A configuration that relied on adding a method to escape a policy will
+  now be refused at start-up, which is the point.
+- `X-Request-Id` from an untrusted peer no longer becomes the record's `correlationId`. Set
+  `trustProxy` to your proxy's ranges to keep end-to-end correlation.
 
 ## 1.0.0 - 2026-12-18
 

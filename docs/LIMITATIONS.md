@@ -81,15 +81,25 @@ benchmark and the rules were written by the same person (see "What was not verif
   installed drivers; only the built-in SQLite path of that search was exercised. Passing your
   client or pool explicitly, `wall.protectDb(pool)`, is the tested route. Query builders and ORMs
   that end in one of the wrapped methods are covered; drivers with their own wire-level API are not.
-- **Shell guard.** Assumes POSIX shell quoting. On Windows `cmd.exe` the analysis is not valid.
+- **Shell guard.** Quoting is analysed in three dialects: POSIX, `cmd.exe` and PowerShell. The
+  dialect is taken from the program - `sh -c`, `bash -lc`, `cmd /c`, `powershell -Command` and
+  their variants are recognised as a shell whether the shell is named as the program or passed as
+  `options.shell`. A `-EncodedCommand` payload is base64, so a request fragment is only visible
+  there if the application concatenated it before encoding.
 - **Outbound guard.** Watches `http`, `https` and the global `fetch`. Raw sockets, database
-  drivers and other protocols are not watched. For the global `fetch`, the destination is checked by
-  resolving the name once, and the request then resolves it again; a DNS answer that changes in
-  between is not caught. `wall.fetch()` connects to the checked address and does not have that gap.
-  An input that is only a bare host name without a scheme or a dot (`internal`) is not treated as a
-  destination. The egress allowlist has the same reach: `http`, `https`, `fetch`.
+  drivers, `require('undici').request`, `node:http2` and other protocols are not watched, and
+  neither is a client that copied `http.request` into a variable before `protectOutbound()` ran.
+  A destination named by the request is resolved once and the connection is made to that address,
+  so a DNS answer that changes in between does not move it; the host name is still what the
+  certificate is checked against. A pinned request goes out over `http`/`https` rather than
+  through the runtime's own `fetch`, so `fetch`-only options (`cache`, `integrity`, `keepalive`,
+  `credentials`) do not apply to it, and a request with a streamed body is refused rather than
+  sent unpinned. An input that is only a bare host name without a scheme or a dot (`internal`) is
+  not treated as a destination. The egress allowlist has the same reach: `http`, `https`, `fetch`.
 - **File guard.** Checks the path as written. With `safePath(base, path, { realpath: true })`
-  symbolic links are resolved too; the automatic guard does not do that.
+  symbolic links are resolved too; the automatic guard does not do that. `realpath: true` resolves
+  and validates, then hands back the path you passed in, so a symbolic link planted between that
+  check and your `open` is not caught: open the resolved path if that matters to you.
 - A refused operation throws an `IronwallError` (its `code` is `IRONWALL_BLOCKED`) into your code.
   If your code does not catch it, ironwall answers the request with 403 and keeps the process alive
   in these cases: a rejected promise (an `async` handler), a synchronous throw in the request
@@ -176,6 +186,15 @@ This is the weakest part of the package, and the part most likely to be trusted 
 - The error-detail guard replaces a leaking 5xx body only while the headers can still change. A
   handler that calls `res.writeHead()` before `res.end(err.stack)` has already sent them, so the
   body is reported (`leak.error-detail`) and not rewritten.
+- Binary bodies (images, archives, protobuf, MessagePack) are not decoded. File contents are not
+  scanned for malware.
+- Only the first `uploads.headBytes` of a file part (32 kB by default) and, for an archive, the
+  last `uploads.tailBytes` are read; the cost of an upload is bounded whatever its size. Markup -
+  SVG and HTML - is the one family a browser reads to the end, so a markup file longer than the
+  window is refused (`upload.unscannable`) rather than reported clean: an SVG padded past 32 kB
+  with a comment would otherwise carry a script through. Raise `headBytes` if you accept larger
+  markup. For images, media, fonts and data files the window is a window: a polyglot or a
+  server-side script past it is not seen.
 - A body that another middleware started reading before ironwall ran cannot be inspected. Register
   ironwall first. If it runs after a body parser it inspects the parsed `req.body` instead.
 - Text in character sets other than UTF-8, ASCII and Latin-1 is refused rather than read.

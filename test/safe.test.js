@@ -16,7 +16,36 @@ test('a shell argument comes back as one argument, whatever is in it', () => {
   assert.equal(safe.shellArg('a; rm -rf /'), "'a; rm -rf /'");
   assert.equal(safe.shellArg(''), "''");
   assert.throws(() => safe.shellArg('a\0b'), /null/i, 'a null byte would truncate the argument');
-  assert.match(safe.shellArg('a b', 'win32'), /^"a b"$/);
+});
+
+test('a Windows argument survives cmd.exe before the program reads it', () => {
+  // cmd.exe reads the line first and knows no backslash escape: it only counts quotes. The
+  // quotes therefore reach it as "^"", so it never considers itself inside a quoted run, and
+  // every character it treats as syntax is behind a caret. What the program finally parses is
+  // the text between the carets.
+  const uncaret = (s) => s.replace(/\^(.)/g, '$1');
+  // CommandLineToArgvW: 2n backslashes then a quote is n backslashes and a delimiter;
+  // 2n+1 is n backslashes and a literal quote.
+  const argv = (line) => {
+    let out = '';
+    let slashes = 0;
+    let quoted = false;
+    for (const c of line) {
+      if (c === '\\') { slashes++; continue; }
+      if (c === '"') { out += '\\'.repeat(slashes >> 1); if (slashes % 2 === 1) out += '"'; else quoted = !quoted; slashes = 0; continue; }
+      out += '\\'.repeat(slashes) + c; slashes = 0;
+    }
+    return out + '\\'.repeat(slashes >> 1);
+  };
+  for (const value of ['a b', 'plain', '', 'x"&calc.exe', 'a\\', 'a\\\\"b', 'a|b', 'a>b', 'a&&b', 'a^b', '(a)', '"']) {
+    const quoted = safe.shellArg(value, 'win32');
+    const line = uncaret(quoted);
+    assert.equal(argv(line), value, JSON.stringify(value) + ' came back changed');
+    // Nothing cmd.exe acts on is left bare: every one of its metacharacters is behind a caret.
+    assert.ok(!/(^|[^^])[&|<>()"]/.test(quoted), JSON.stringify(value) + ' leaves cmd syntax exposed: ' + quoted);
+  }
+  assert.throws(() => safe.shellArg('a%PATH%b', 'win32'), /%/, 'cmd expands %VAR% inside quotes and "^" does not stop it');
+  assert.throws(() => safe.shellArg('a!b!', 'win32'), /!/, 'delayed expansion has the same problem');
 });
 
 test('a path segment can never become a path', () => {

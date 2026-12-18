@@ -191,8 +191,12 @@ rule once it has enough evidence, or demotes one that was seen stopping real cli
 
 **Default.** Routes, tiers, trusted origins and rule modes are learned in memory and, outside
 tests, written to `.ironwall/` in the working directory. Nothing is sent anywhere. A rule is
-promoted after enough clean requests over enough time; a rule that stopped something which looked
-legitimate on three distinct clients is held or moved down, with an event and a warning.
+promoted after enough clean requests over enough time; a rule that stopped three distinct
+**signed-in** accounts, or that an operator reports through `ironwall decisions`, is held or moved
+down, with an event and a warning. Evidence from an anonymous request does not count: anyone can
+make one, and a rule that any three visitors can switch off is not a rule. The store is signed
+with the deployment secret, or, when there is none, with a key of its own kept beside it in
+`.ironwall/key`; a file that is not signed with that key is ignored with a warning.
 
 **Configure.**
 
