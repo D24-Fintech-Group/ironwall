@@ -1,6 +1,8 @@
 # ironwall
 
 [![npm](https://img.shields.io/npm/v/ironwall.svg)](https://www.npmjs.com/package/ironwall)
+[![node](https://img.shields.io/node/v/ironwall.svg)](https://nodejs.org)
+[![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A request firewall and a set of runtime guards for Node.js, in one package with no dependencies.
