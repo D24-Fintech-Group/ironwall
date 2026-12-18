@@ -74,7 +74,7 @@ and anything that needs knowledge of the application only learns.
 | State | What happens to the request |
 | --- | --- |
 | `block` | refused with the configured status |
-| `guard` | answered 429 with a `Retry-After`; the same client passes after the wait, or `stepUp` decides |
+| `guard` | answered 429 with a `Retry-After`; after the wait the same client gets a handful of passes, then waits twice as long, or `stepUp` decides |
 | `learn` | recorded and reported; the request goes on |
 | `off` | the rule does not run |
 

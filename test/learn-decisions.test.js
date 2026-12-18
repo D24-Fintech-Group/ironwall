@@ -336,10 +336,11 @@ test('one command reverses a move: ironwall decisions --demote / --promote reach
   assert.equal(ctx.wall.policy.state('demo.blocked'), 'block');
   assert.equal((await ctx.send(2, { headers: { 'x-trip': 'blocked' } })).status, 403);
   assert.equal(decisionsCmd.run(['--demote', 'not a rule'], io(cwd)), 2);
-  // a request file nobody signed is not taken by a deployment that signs its files
-  fs.writeFileSync(path.join(dir, QUEUE_FILE), '{"ironwall":"requests","schema":1,"mac":"x","data":[{"action":"demote","rule":"demo.blocked","to":"off"}]}');
+  // a request file nobody signed: whatever reached the directory, it did not come from the operator
+  fs.writeFileSync(path.join(dir, QUEUE_FILE), '{"ironwall":"requests","schema":1,"mac":"' + '0'.repeat(64) + '","data":[{"action":"demote","rule":"demo.blocked","to":"learn"}]}');
   ctx.inst.sweep();
-  assert.equal(ctx.wall.policy.state('demo.blocked'), 'guard', 'unsigned deployments take the request, but never to "off"');
+  assert.equal(ctx.wall.policy.state('demo.blocked'), 'block', 'a file signed with nothing moves no rule');
+  assert.equal(fs.existsSync(path.join(dir, QUEUE_FILE)), false, 'and it is taken away either way');
 });
 
 test('a deployment with its own secret ignores queued requests that are not signed with it', async (t) => {

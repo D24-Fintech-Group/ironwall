@@ -155,6 +155,15 @@ test('a double-submit token is minted, carried in a cookie and echoed back', () 
   const expired = issueToken(policy({ token: tokenSection({ ttlMs: -1000 }) })).token;
   assert.equal(verifyToken(c, req({ cookie: 'ironwall.csrf=' + expired, 'x-csrf-token': expired })).id, 'csrf.token-invalid');
   assert.equal(verifyToken(c, req({ cookie: 'ironwall.csrf=', 'x-csrf-token': '' })).id, 'csrf.token-missing');
+
+  // The signature covers the credential the token was minted for, so a party that can write a
+  // cookie on a sibling subdomain gains nothing by putting its own token in the victim's jar.
+  const mine = issueToken(c, req({ cookie: 'sessionid=mine-session-value' })).token;
+  assert.equal(verifyToken(c, req({ cookie: 'sessionid=mine-session-value; ironwall.csrf=' + mine, 'x-csrf-token': mine })), null);
+  assert.equal(verifyToken(c, req({ cookie: 'sessionid=victim-session-value; ironwall.csrf=' + mine, 'x-csrf-token': mine })).id, 'csrf.token-invalid', 'minted for one session, useless for another');
+  const anon = issueToken(c).token;
+  assert.equal(verifyToken(c, req({ cookie: 'ironwall.csrf=' + anon, 'x-csrf-token': anon })), null, 'a first visit carries no credential and still gets a usable token');
+  assert.equal(verifyToken(c, req({ cookie: 'sessionid=mine-session-value; ironwall.csrf=' + anon, 'x-csrf-token': anon })).id, 'csrf.token-invalid', 'and it stops working once the user signs in');
 });
 
 test('token mode asks for the token, and takes it instead of browser metadata', () => {

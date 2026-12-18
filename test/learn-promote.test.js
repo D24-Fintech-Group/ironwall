@@ -188,20 +188,17 @@ test('a learning rule that would have stopped a signed-in user is held, and beco
   assert.deepEqual(wall.learn.proposal().routes['GET /page'], { rules: { modes: { 'demo.strong': 'learn' } } });
 });
 
-test('a learning rule that would have stopped a client answering normally before and after is held too', async (t) => {
+test('a learning rule is held by a client the application signed in, never by one that was merely answered normally', async (t) => {
   const { wall, clock, send, rule } = await start(t, { learn: { promoteAfter: '1d', promoteRequests: 5 } });
   await send(1);
   await send(1, { trip: 'strong' });
-  assert.equal(rule('demo.strong').legit, 0, 'not yet: nothing is known about what it does next');
   await send(1);
-  assert.equal(rule('demo.strong').legit, 1, 'answered normally before and after');
-  // a client that opens with the finding, or that also trips a sure rule, does not look legitimate
-  await send(2, { trip: 'confirmed' });
-  await send(2);
-  await send(3);
-  await send(3, { trip: 'confirmed' });
-  await send(3, { trip: 'blocked' });
-  await send(3);
+  assert.equal(rule('demo.strong').legit, 0, 'a 200 before and after is something anybody can send');
+  await send(1, { trip: 'strong', user: 'ada' });
+  assert.equal(rule('demo.strong').legit, 1, 'the application says who this one is');
+  // a client that also trips a sure rule does not look legitimate, signed in or not
+  await send(3, { trip: 'blocked', user: 'grace' });
+  await send(3, { trip: 'confirmed', user: 'grace' });
   assert.equal(rule('demo.confirmed').legit, 0);
   clock.t += 2 * DAY;
   for (let i = 0; i < 8; i++) await send(4, { user: 'grace' });
@@ -297,7 +294,7 @@ test('demotion: a guard rule that three signed-in clients got past and used the 
   assert.equal(wall.policy.state('demo.guarded'), 'guard');
 });
 
-test('demotion: a client that waits out the guard and is then answered normally is a witness; one that opens with the finding is not', async (t) => {
+test('demotion: a client the application signed in is a witness; an anonymous one that waits the guard out is not', async (t) => {
   const { wall, send, rule } = await start(t, { learn: { demoteAfter: 1 } });
   // an anonymous client the application has never answered: waiting does not make it legitimate
   assert.equal((await send(9, { trip: 'guarded' })).status, 429);
@@ -305,17 +302,24 @@ test('demotion: a client that waits out the guard and is then answered normally 
   assert.equal((await send(9, { trip: 'guarded' })).status, 200);
   assert.equal(wall.policy.state('demo.guarded'), 'guard');
   assert.equal(rule('demo.guarded').witnesses, 0);
-  // a client that used the application before, is stopped, waits and goes on
+  // one that used the application before and then waits the guard out is still evidence anybody
+  // can send: a 200 on an anonymous request costs one request, and three of them would retire the rule
   assert.equal((await send(1)).status, 200);
   assert.equal((await send(1, { trip: 'guarded' })).status, 429, 'the attack shape is stopped');
   for (const entry of wall.guard.challenge.waits.values()) entry.notBefore = 0;
   assert.equal((await send(1, { trip: 'guarded' })).status, 200, 'after the wait the client is through');
+  assert.equal(wall.policy.state('demo.guarded'), 'guard', 'nothing the request itself carries counts');
+  assert.equal(rule('demo.guarded').witnesses, 0);
+  // the same from a client the application signed in
+  assert.equal((await send(2, { trip: 'guarded', user: 'ada' })).status, 429);
+  for (const entry of wall.guard.challenge.waits.values()) entry.notBefore = 0;
+  assert.equal((await send(2, { trip: 'guarded', user: 'ada' })).status, 200);
   assert.equal(wall.policy.state('demo.guarded'), 'learn');
 });
 
 test('demotion: confirmed attack payloads are exempt until the operator reports them; other block rules come down on reports', async (t) => {
   const { wall, send, store, clock, rule } = await start(t);
-  for (const n of ['a', 'b', 'c', 'd']) assert.equal(store.witness('demo.payload', 'client-' + n, clock.t, 'guard-pass'), false);
+  for (const n of ['a', 'b', 'c', 'd']) assert.equal(store.witness('demo.payload', 'u:client-' + n, clock.t, 'guard-pass'), false);
   assert.equal(wall.policy.state('demo.payload'), 'block', 'no automatic evidence weakens a confirmed payload rule');
   assert.equal(wall.learn.reportFalsePositive('demo.blocked').demoted, false);
   assert.equal(wall.learn.reportFalsePositive('demo.blocked').demoted, false);

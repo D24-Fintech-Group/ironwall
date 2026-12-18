@@ -104,7 +104,9 @@ function ironwall(options) {
   wall.csrfToken = (req, res) => {
     const c = guard.cfg.csrf;
     if (c === null || c.token === null) throw new Error('ironwall: csrfToken() needs csrf.token (or csrf.mode "token") in the options');
-    const issued = csrf().issueToken(c);
+    // The request carries the credential the token is bound to; without it the token would
+    // verify for any other session.
+    const issued = csrf().issueToken(c, req);
     if (res !== undefined && res !== null && typeof res.setHeader === 'function') {
       const prev = res.getHeader('set-cookie');
       const list = prev === undefined ? [] : (Array.isArray(prev) ? prev.slice() : [String(prev)]);
