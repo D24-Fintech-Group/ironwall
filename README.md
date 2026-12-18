@@ -1180,15 +1180,15 @@ non-zero when the build should fail, so both work as CI steps.
 `check` is the one you will reach for most:
 
 ```sh
-npx ironwall check "1 OR 1=1--"
+npx ironwall check "../../etc/passwd"
 ```
 
 ```text
-BLOCKED  score 14 (blocks at 4 with sensitivity "strict")
-  sqli.tautology  +5  "or 1=1"
-  sqli.num-bool  +4  "1 or 1=1--"
-  ...
-  sqli.comment-end  +2  "1--"
+BLOCKED  score 17 (blocks at 4 with sensitivity "strict")
+  trav.dotdot-chain  +5  "/../etc"
+  trav.dotdot-double  +4  "../../"
+  trav.dotdot  +3  "../"
+  lfi.system-file  +5  "/etc/passwd"
 ```
 
 Add `--sensitivity balanced` or `--sensitivity paranoid` to see the same value judged at

@@ -4,7 +4,12 @@ All notable changes are recorded here. Versions follow [semantic versioning](htt
 A rule that starts refusing requests it used to accept is treated as a breaking change only when
 it affects the `balanced` sensitivity; `strict` and `paranoid` may gain rules in minor versions.
 
-## Unreleased
+## 1.2.0 - 2026-12-18
+
+A correctness release. Every item is a guard that was documented, tested and shipped, but that did
+not run - or ran where it was only meant to watch. Nothing here is a new protection: it is the
+protection the README already described, reaching requests for the first time. Two of them change
+what a default installation accepts, and both are listed under **Behaviour that changed**.
 
 ### Fixed
 
@@ -62,6 +67,22 @@ it affects the `balanced` sensitivity; `strict` and `paranoid` may gain rules in
 - A 5xx body whose headers have already been sent (a handler that calls `res.writeHead()` before
   `res.end(err.stack)`) cannot be rewritten; the leak is now reported as `leak.error-detail`
   instead of being skipped silently, and the case is written down in `docs/LIMITATIONS.md`.
+
+### Added
+
+- `uploads.scanContent` (on), `uploads.scanBytes` (`'32kb'`), `uploads.maxScannedFiles` (4),
+  `uploads.maxArchiveEntries` and `uploads.archiveBombRatio` tune the file-content inspection that
+  this release connects. Set `uploads.scanContent: false` to keep 1.1.0's name-only judgement.
+
+### Behaviour that changed
+
+- Uploads are judged by their bytes, not only by their name and declared type. An image carrying
+  PHP, an SVG carrying `<script>`, a PDF with a launch action and an archive that unpacks outside
+  its folder are refused where 1.1.0 accepted them. Bytes that are merely not the format the name
+  claims are recorded (`upload.type-mismatch`), never refused.
+- `web.corsSubdomains` defaults to off. An application that relied on sibling subdomains being
+  allowed automatically must now name them in `web.corsOrigins`.
+
 ## 1.1.0 - 2026-12-18
 
 A security release. Every item below was found by auditing this package against the threat model
