@@ -388,7 +388,7 @@ shows how, together with the other things no middleware can do.
 
 ironwall inspects a request before your handler sees it: the request line and headers, then the
 URL, the query string, the cookies, the body and anything inside a multipart or GraphQL payload.
-Every value is decoded and matched against 199 built-in rules, and every structural property is
+Every value is decoded and matched against 200 built-in rules, and every structural property is
 checked against a limit. On the way out it hardens the response: security headers, cookie flags,
 cache correctness, redirect targets and error bodies. Inside your process a set of runtime guards
 watch the query, command, path or URL your code is about to use, so an injection the patterns
@@ -396,8 +396,8 @@ missed is still refused at the operation. Eight protection modules sit on top of
 covering one area (sign-in abuse, API shapes, automated attackers, observability, and so on).
 
 Pattern rules are grouped by category: sqli 77, xss 22, cmdi 20, ssti 15, ssrf 12, deser 9,
-lfi 6, trav 6, code 6, proto 6, nosql 5, crlf 5, jndi 4, enc 2, ldap 2, xpath 1, xxe 1. Of the
-199, 169 run at every sensitivity, 8 more at `strict` (the default) and 22 more at `paranoid`.
+lfi 6, trav 6, code 6, proto 6, nosql 5, crlf 5, jndi 4, enc 3, ldap 2, xpath 1, xxe 1. Of the
+200, 170 run at every sensitivity, 8 more at `strict` (the default) and 22 more at `paranoid`.
 Pattern matching is a heuristic: it catches the common forms of a payload, and text that looks
 like an attack but is not will sometimes be refused. See
 [docs/THREAT-COVERAGE.md](docs/THREAT-COVERAGE.md) for the class-by-class verdict.
@@ -936,9 +936,9 @@ when it has passed, the process refuses to start again.
 
 | `sensitivity` | Rules loaded | Blocks at a cumulative score of | False positives |
 | --- | --- | --- | --- |
-| `balanced` | 169 (level 1 only) | 5 | Lowest. Confirmed attack payloads only. Evasive variants of a known attack can score below the threshold and pass. |
-| `strict` (default) | 177 (adds 8 level-2 rules) | 4 | Low. Shell metacharacters and SQL fragments in free text can score, so a route that legitimately carries code or queries needs a per-route exception. |
-| `paranoid` | 199 (adds 22 level-3 rules) | 3 | Noticeable. Ordinary prose, file paths, URLs and rich text can reach the threshold. Use it on a route, not on a whole site, unless you have read a week of its traffic in `monitor`. |
+| `balanced` | 170 (level 1 only) | 5 | Lowest. Confirmed attack payloads only. Evasive variants of a known attack can score below the threshold and pass. |
+| `strict` (default) | 178 (adds 8 level-2 rules) | 4 | Low. Shell metacharacters and SQL fragments in free text can score, so a route that legitimately carries code or queries needs a per-route exception. |
+| `paranoid` | 200 (adds 22 level-3 rules) | 3 | Noticeable. Ordinary prose, file paths, URLs and rich text can reach the threshold. Use it on a route, not on a whole site, unless you have read a week of its traffic in `monitor`. |
 
 Two findings whose scores add up to twice the block score refuse the request even when
 neither reaches the threshold alone.

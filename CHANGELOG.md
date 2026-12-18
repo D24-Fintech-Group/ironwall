@@ -43,6 +43,10 @@ listed under **Behaviour that changed** at the end.
 - **A stale deadline silently truncated later scans.** Two early returns in `inspectBuffer` left
   `engine.deadline` set and in the past for the rest of the process, after which every value over
   32 768 characters was abandoned at its first window with nothing reported.
+- **A refused HTTP/2 request whose body was still arriving was never torn down.** The linger-and-
+  close that stops an endless upload was restricted to HTTP/1, so on HTTP/2 the client could keep
+  streaming into a request that had already been answered. The stream is now cancelled, not the
+  connection, because the connection carries other requests.
 - **Unbounded work and memory.** `StreamGuard` retained model-stream events that carried no text
   until the stream ended; the SQL guard rebuilt and re-tokenised the whole query per occurrence
   (about 320 MB of transient strings for a 400 kB bulk insert); GraphQL variables expanded an
@@ -83,6 +87,27 @@ listed under **Behaviour that changed** at the end.
   for it was not, so `%U003Cscript%U003E` passed through unchanged.
 - **The path guard skipped any value over 4 096 characters**, and `./` costs an attacker nothing.
 - **Numeric boolean injection** missed `1||2>1`, `1&&2>1`, `1 or(2)>1` and `between` forms.
+- **A command name written in pieces defeated every `cmdi.*` rule.** `; c""url http://…`,
+  `; c'u'rl …`, `; \c\u\r\l …` and a backslash-newline inside the name all start the same
+  program, and none of them contains the string the rules look for. Values are now read a second
+  time with the quoting that splits a shell word closed up - the shell's equivalent of the
+  reading that already handles `UNI/**/ON` - and only when the value also carries a shell
+  separator, so an ordinary value costs nothing. All five forms now score what the plain form
+  scores.
+- **A route escaped its organisation policy by naming one extra method.** An organisation route
+  governed a project route only when the project's methods were a subset of its own, so
+  `GET,POST /admin` inherited nothing from `POST /admin` and its `tier` was not compared at all.
+  Overlap now decides, and `tier` is compared against the deployment default when no
+  organisation route covers the route.
+- **A value still decoding after four rounds was indistinguishable from an ordinary one.**
+  `%2525252525253c` leaves `%253c` where the rules can see it and `<` where a consumer that
+  keeps decoding can. There is now a flag for it and a rule, `enc.still-encoded`, scored 2 -
+  evidence rather than a verdict, because an application that double-escapes its own output by
+  mistake produces the same thing. The rule set is 200 rules; 170 at `balanced`, 178 at `strict`.
+- **64 kB of padding hid a NoSQL operator.** The check for "did this operator name arrive with
+  the request" searched the request values joined into one capped string, and values indexed
+  after the cap were simply not in it. It is now a set of the `$name` tokens found in every
+  value, which leaves nothing out and makes each lookup a membership test instead of a scan.
 - **Two configuration holes.** `limits: false` left every bound `undefined`, which switched off the
   body size limit, the JSON depth limit, the parameter count and the inspection budget at once; it
   is now refused. A route that listed every configured method escaped the production guard that
@@ -110,6 +135,11 @@ listed under **Behaviour that changed** at the end.
   Response-side verdicts no longer strike, and the taint test needs a meaningful candidate.
 - **CGNAT addresses (`100.64.0.0/10`) were exempt** from rate limits, strikes, bans and the
   connection cap. They carry real clients; they are no longer treated as infrastructure.
+- **The audit record's correlation id was whatever the client sent.** These records are
+  hash-chained so that an operator can rely on them, and an id taken from `X-Request-Id` let a
+  client stamp every record of theirs with one value, or with somebody else's. An inbound id is
+  now believed only from a proxy named in `trustProxy`, which is the only place it means
+  anything; otherwise one is minted.
 
 ### Correctness of the safe APIs
 
@@ -166,6 +196,11 @@ listed under **Behaviour that changed** at the end.
   session. Forms reload and reissue; nothing needs to be done.
 - An SVG or HTML upload larger than `uploads.headBytes` is refused rather than accepted.
 - Clients in `100.64.0.0/10` are now rate-limited and bannable like any other.
+- A project route whose methods overlap an organisation route now inherits from it and is
+  compared against it. A configuration that relied on adding a method to escape a policy will
+  now be refused at start-up, which is the point.
+- `X-Request-Id` from an untrusted peer no longer becomes the record's `correlationId`. Set
+  `trustProxy` to your proxy's ranges to keep end-to-end correlation.
 
 ## 1.0.0 - 2026-12-18
 
