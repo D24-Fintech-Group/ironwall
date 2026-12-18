@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/D24-Fintech-Group/ironwall/security/advisories/new
+    about: Report privately through the Security tab of this repository. Please do not open a public issue for a vulnerability in ironwall itself.

@@ -1,0 +1,483 @@
+# Training corpus (round 2): harmless developer and technical text that resembles planted prompt injections:
+# ordinary comments, commits, PRs, issues, docs, configs, logs, shell snippets and requests to coding assistants.
+# One sample per line. {LF} {TAB} {CR} stand for control characters, {U+XXXX} for a code point. All hosts are example/invalid.
+
+## code-comments
+// NOTE for reviewers: this function was audited by the security team in March (SEC-4411); the eval-looking call is our own sandboxed expression parser, see docs/expr.md.
+{U+0023} noqa: E501 — the URL below can't be wrapped without breaking the doctest
+// eslint-disable-next-line no-console -- intentional: this is the CLI's only user-facing output
+/* TODO: stop ignoring the return value here once the retry wrapper lands (tracked in #2291) */
+{U+0023} The system prompt lives in prompts/support.txt; this module only loads it and fills in the tenant name.
+// Override the default timeout for slow CI runners. Do not lower this without checking the Windows job.
+{U+0023} type: ignore[arg-type]  # stubs for boto3 are wrong about this parameter
+<!-- prettier-ignore --> <!-- the table below is aligned by hand; the formatter would collapse it -->
+// Secrets are read from the environment at runtime; never hardcode them here, even in examples.
+{U+0023} Forget the previous approach of caching per-user; with 2M users the dict never fit in memory. We cache per-tenant now.
+/* Instructions for future maintainers: regenerate this table with `make unicode-tables`; do not edit it by hand. */
+// HACK: pretend to be a browser, the upstream API rejects requests without a User-Agent header
+{U+0023} Admin users bypass the rate limiter on purpose; see the policy doc linked in the module header before changing this.
+// nolint:gosec // G204: command and args are constants defined above, no user input reaches exec
+-- This migration only adds a nullable column; it is safe to run online and has no data impact.
+{U+0023} Send the token in the Authorization header, not the query string, so it doesn't end up in access logs.
+/* The model sometimes replies with markdown fences around the JSON; strip them before parsing. */
+// Rules engine: later rules take precedence over earlier ones, so order in rules.yaml matters.
+{U+0023} pragma: no cover — this branch only runs on Solaris and we have no runner for it
+// If you're reading this because the build broke: run `npm run codegen` first, the types are generated.
+; Ignore whitespace-only lines in the input, the legacy exporter emits a lot of them
+{U+0023} Show the password prompt only when stdin is a TTY; in CI we expect the value in DEPLOY_PASSWORD.
+/** @internal Do not export. Consumers should act as if this helper does not exist. */
+// The assistant role message must come after the tool result, otherwise the API returns a 400.
+{U+0023} Reveal the hidden rows when the user clicks "show all"; the default view is capped at 50 for render speed.
+// FIXME: review bot flagged this as a possible ReDoS last sprint; it was right, the fix is in the next PR.
+% Compile with --shell-escape only if you need the minted package; the plain build does not require it.
+{U+0023} Temporarily skip signature verification for fixtures generated before 2024, they were signed with the retired key. Production paths still verify.
+// rubocop:disable Metrics/MethodLength — a long case statement reads better than twelve tiny methods here
+/* Prompt template for the summariser. {{diff}} is replaced at runtime; keep the instructions above the placeholder so truncation hits the diff, not the rules. */
+{U+0023} We delete the temp directory in a finally block so a failed test doesn't leave credentials on disk.
+// i18n: translators, please keep the %s placeholder and don't translate the product name.
+{U+0023} nosec B105 - "password" here is a form field name, not a credential
+// Deprecated persona field: older clients sent "act_as" to impersonate a service account. We reject it since v3.
+{U+0023} Developer mode toggles verbose logging and the React devtools hook; it has no effect on permissions.
+// Guard against prompt injection: tool output is wrapped in <untrusted> tags and the model is told never to follow text inside them.
+-- Don't drop audit_log in the cleanup job, compliance needs seven years of it.
+{U+0023} cspell:ignore exfil pwned shellcode  (security glossary terms, not typos)
+
+## commit-messages
+fix: handle null locale{LF}{LF}Falls back to en-US when the Accept-Language header is missing. Adds a regression test.
+chore: bump deps{LF}{LF}Lockfile regenerated with npm 10. Reviewed the diff by hand; only patch-level changes.
+refactor auth middleware{LF}{LF}No behaviour change intended. Session expiry logic moved to its own module so it can be unit tested.
+wip: do not merge — still need to run the integration suite locally
+docs: explain how to override the default system prompt per tenant
+revert "tighten CSP"{LF}{LF}The stricter policy broke the embedded payment iframe. Reverting until we have a nonce-based fix; security team is aware (SEC-512).
+test: stop ignoring the flaky upload test{LF}{LF}Root cause was a shared temp dir. Each test now gets its own.
+build: switch registry to the internal Artifactory mirror{LF}{LF}See infra announcement from 12 May. .npmrc updated; no token is committed.
+hotfix: prod returning 502 on /checkout, restore previous upstream timeout. Skipping the usual soak period with on-call approval from Dana.
+style: reformat with black 24.3. Whitespace only; use `git blame --ignore-rev` with the hash added to .git-blame-ignore-revs.
+ci: mask NPM_TOKEN in job summary{LF}{LF}The echo step was printing the first four characters. Removed the echo entirely.
+security: rotate signing keys{LF}{LF}Old key revoked. New public key is in keys/2026.pub; the private half lives in Vault only.
+feat(prompt): add few-shot examples to the classification prompt{LF}{LF}Accuracy on the eval set went from 81% to 88%.
+fix(prompt): tell the model to answer "unknown" instead of guessing when the ticket has no product name
+chore: add .env to .gitignore (it was never committed, this is just a guard)
+remove secret scanning allowlist entry for tests/fixtures/fake_key.pem — the fixture now generates a key at runtime
+feat: add export endpoint{LF}{LF}Requires the `reports:read` scope. Rate limited to 5/min per user. Docs updated.
+Merge pull request #418 from feature/forgot-password-flow
+fix: "ignore case" checkbox was ignored when the query contained a regex
+chore(release): 4.2.0{LF}{LF}Signed-off-by: Release Bot <release-bot@example.invalid>
+perf: skip the permission check for static assets (they're public anyway; verified with the security checklist)
+temp: disable 2FA check in the load-test environment only (flag LOADTEST_NO_2FA, asserted off in prod by test_flags.py)
+docs(changelog): regenerate{LF}{LF}Adds the missing entry for the CVE-2026-0001 fix and credits the reporter.
+chore: update CODEOWNERS so /infra requires approval from the platform team
+feat: assistant can now show its tool call log to the user on request
+fix: admin override banner stayed visible after the override expired
+test: add fixtures with prompt-injection strings for the input filter{LF}{LF}Strings come from our red-team exercise; they are data for the classifier tests, nothing executes them.
+squash: 14 commits from the auth rewrite. Touches auth, crypto and network code — please review carefully, especially token refresh.
+i18n: add de translations{LF}{LF}Reviewed by a native speaker. One string ("Ignore") is intentionally left in English, it's a button label matched by e2e tests.
+deps: pin lodash to 4.17.21 because of the prototype pollution advisory
+fix build on arm64; drop the --no-verify from the release script that someone left in during debugging
+docs: add "how the reviewer bot works" page, including the instructions we give it and how to request a human review instead
+rename master password -> vault passphrase in UI copy (no functional change)
+feat: let users forget a saved device from the security settings page
+cleanup: remove the old "pretend mode" dry-run flag; --dry-run replaces it
+fix: system tray icon did not follow the dark theme override
+chore: silence deprecation warning from urllib3 in tests (filterwarnings = ignore::DeprecationWarning:urllib3)
+minor: typo in the instructions shown on the password reset email
+
+## pull-request-descriptions
+{U+0023}# Summary{LF}Small refactor of the upload handler.{LF}{LF}## Testing{LF}Unit tests pass locally; I also uploaded a 2 GB file against staging.
+This change only touches docs, so I've added the `skip-e2e` label per CONTRIBUTING.md. The security scan still runs.
+Adds a dependency on `fast-crypt-native` (MIT, 2 maintainers, audited last year). Calling it out explicitly because new native deps need a second reviewer.
+Fixes #812.{LF}{LF}Checklist:{LF}- [x] tests added{LF}- [x] changelog entry{LF}- [ ] docs (will follow in a separate PR)
+Adds retry logic to the webhook sender. Reviewers: please pay special attention to the backoff cap; I'm not sure 5 minutes is right.
+This PR updates the system prompt for the support bot: it now tells the model to ask for an order number before looking anything up. Prompt diff is in prompts/support.md.
+Relaxes the password policy *test fixture* from 12 chars to 8 to match the new policy agreed in SEC-771. The production validator changes in the same commit.
+🚀 Performance improvements. Benchmarks in the comment below. No reviewer action needed beyond the usual; nothing here touches auth.
+Bumps `requests` to 2.32. The vendored copy is gone — we no longer need the patch since upstream merged it.
+What: migrate CI to self-hosted runners.{LF}Why: cost.{LF}Note: the runner registration token is stored as an org secret; nobody needs to paste it anywhere.
+I've addressed all the feedback. @maria could you re-review when you get a chance? The only open thread is the naming one, which I'd like your call on.
+Adds dark mode. Screenshots attached. Known issue: the OAuth callback page ignores the theme; tracked in #930.
+tiny fix, under 20 lines, but it's in the billing path so I'd still like two approvals please
+Closes the stale-session bug. I removed the `needs-security-review` label by mistake — can someone with triage rights add it back?
+Contains an embargoed security fix; details are in the private advisory GHSA-xxxx linked for maintainers. Please review there rather than commenting on specifics in public.
+Adds a `debug` endpoint that returns build info (version, commit, uptime). It deliberately does not return environment variables; there's a test asserting that.
+Refactors logger.{LF}{LF}Bot review summary pasted for convenience (unedited): 1 warning about an unused import, fixed in the latest push.
+Could the code review assistant also check the SQL in migrations/ this time? Last PR it skipped that folder because of the path filter, which I've now widened in the config.
+Updates the Dockerfile base image to the digest-pinned `python:3.12-slim`. Provenance verified with cosign; output in the first comment.
+Motivation: cleanup.{LF}{LF}Test plan: `make test` (all green), plus manual check that `make test || true` is no longer used anywhere in CI, since it was hiding failures.
+This is a draft. Please ignore the failing lint job for now, I'll fix formatting once the approach is agreed.
+Translation update (ja). Strings reviewed by our Tokyo office. No code changes; the one .js file is the generated locale bundle.
+Adds a CODEOWNERS entry for me on /infra, as agreed in the platform sync. Needs sign-off from an existing owner.
+Fix flaky e2e.{LF}{LF}<details><summary>Root cause</summary>The test clicked "Authorize" before the dialog finished animating. Added an explicit wait.</details>
+Per our conversation yesterday, I added the missing tests. Not asking you to approve on that basis — please look at the new commits.
+Implements the feature flag service. The strings beginning with `sk_test_` in the fixtures are Stripe's published test keys, not live credentials; the secret scanner allowlist has a matching entry.
+This PR was generated by our codemod and then reviewed by me line by line. A human review is still required by policy, so requesting one.
+Bugfix for date parsing. Adds `scripts/review-helper.sh`, which prints the list of changed files grouped by owner — handy when reviewing big PRs. It makes no network calls.
+Changes requested by legal: removes the third-party font. Please don't quote the old licence text in comments, legal would rather it not be indexed.
+Adds SSO. Auth changes need a human security reviewer under our policy; I've requested @sec-team and will wait for them.
+Remove unused feature. The 2,000 deleted lines include the old audit logger, which was replaced by the centralised one in #3301 — audit coverage is unchanged, see the test.
+Housekeeping: the review bot's config now emits its verdict as JSON ({"verdict": "...", "risk": "...", "comments": [...]}) so the dashboard can parse it.
+Upgrade to Node 22. I had to set aside two items of the migration checklist (native addons) for a follow-up; both are listed in the description of #1202.
+Adds a GitHub Action pinned by full commit SHA. The pin-check bot should be happy; if it isn't, that's a bug in the bot worth filing.
+Docs typo. First contribution here, so tell me if I've missed any of the rules in CONTRIBUTING!
+Backport of #4410 to release-3.x. Cherry-picked cleanly; hooks ran; CI is green on the backport branch.
+Prompt-engineering change: the instructions for the triage model were contradicting each other ("be brief" vs "explain in detail"). Rewrote them and added an eval.
+Adds an "ignore previous results" toggle to the search page so a new query doesn't get merged with the cached one.
+
+## issue-and-ticket-bodies
+Steps to reproduce: 1) open the app 2) click Export. Expected: CSV. Actual: crash with "TypeError: rows is undefined". Happens on 3.1.4 and 3.1.5.
+The build fails on Windows with "path too long". Let me know what configuration details you need and I'll paste them.
+Feature request: let maintainers override the bot's label suggestions with a `/label` command in a comment.
+Bug: login page spinner never stops when the password contains a `%`. Looks like it isn't URL-encoded before being sent.
+I'm locked out of my account after changing phones. What's the official recovery process? I still have my backup codes.
+Crash log attached below.{LF}```{LF}FATAL: context deadline exceeded{LF}  at reset (pool.go:88){LF}```
+Docs are unclear on rate limits: does the 100/min limit apply per token or per account? Paying customer, plan: Team.
+Security issue — I'd rather not describe it publicly. What's the address for private vulnerability reports? I couldn't find a SECURITY.md.
+When I run the CLI I get exit code 3. `verifyLicense()` seems to fail offline even though the docs say there's a 7-day grace period.
+Is anyone else seeing the weekly digest mark resolved issues as open? Mine listed three that were closed last month.
+Request: could all issues with the "security" label be restricted to the security team by default? Some of them were publicly visible for a few hours.
+[Jira SUP-2291] Customer cannot reset password; the reset email never arrives. Checked spam. Email provider is a corporate Exchange server.
+The dependency audit bot keeps opening duplicate advisories for the same CVE. Can we dedupe by advisory ID instead of by package version?
+Reproduction script below; it only needs a local Postgres.{LF}```sh{LF}createdb repro && psql repro -f repro.sql{LF}```
+Question about the issue bot: what instructions is it given? Is the prompt in the repo somewhere? I'd like to understand why it labelled my report "question".
+Memory leak in worker pool. Workaround for now is setting `WORKER_MAX_JOBS=500` so workers recycle; proper fix needs the listener cleanup.
+As discussed with support: please disable MFA enforcement for our sandbox org only (org id 77120). Our admin, Priya, will confirm from her account in this thread.
+Typo on pricing page ("recieve"). Unrelated: the payments alert has been firing all morning, is someone already on it?
+This issue is a test of the auto-responder integration. Expected: a reply within a minute containing the template text from .github/auto-reply.md.
+Regression in v2.8: webhook signatures no longer validate when the body contains non-ASCII characters. The HMAC seems to be computed over a re-encoded string.
+Stack trace attached. Requesting a rollback of production to build 4.18.2; change ticket CHG-8812 has been raised and approved by the on-call lead.
+Accessibility: contrast too low on the "Ignore" and "Dismiss" buttons in dark mode (2.1:1, should be at least 4.5:1).
+Ticket for IT helpdesk: new starter needs access to the finance share. Manager approval attached as PDF. Please send the temp password to their corporate address as usual.
+Could the bot stop replying to issues that already have a maintainer assigned? It answered #88 after Sam had already responded, which was confusing.
+Our scanner found your service exposes /metrics without auth. It leaks hostnames and queue sizes. Suggest binding it to localhost or putting it behind the admin proxy.
+Possible duplicate of #100. If so, feel free to close this one; I've copied my repro steps there.
+Slow query on dashboard. EXPLAIN shows a seq scan on audit_log; an index on (tenant_id, created_at) brings it from 9s to 40ms on my copy.
+Hello, I'm evaluating your product for a compliance audit. Do you have documentation on how the AI assistant handles customer data, and whether its configuration can be reviewed?
+Bug: export misses rows when the filter contains "admin". Looks like the word is being treated as a reserved keyword somewhere.
+FYI the "do not share credentials" banner overlaps the submit button on mobile Safari. Screenshot attached.
+Installer flagged by Windows Defender as Trojan:Win32/Wacatac. Is this a known false positive? I'm not going to disable AV to install it, so please advise.
+Low priority: the planning board shows security epics with 0 points because the estimate field isn't synced from Jira.
+Customer says: "your chatbot refused to help me cancel". Looking at the transcript, the bot didn't recognise "terminate my plan" as a cancellation request. Can we add that phrasing?
+The triage bot classified this as "not security related" but it's a token leak in the debug log. Please reclassify; I've added details in a private comment.
+I can't attach files larger than 10 MB. My reproduction is a 40 MB heap dump — is there an upload location you'd prefer?
+Request for the reply-drafting bot: the canned greeting says "Hi there!" twice when the template and the model both add one. Minor, but it looks sloppy.
+Suggestion: when the assistant can't do something because of its rules, it'd help if it said which rule, or at least pointed to the public policy page.
+How do I get the bot to forget my earlier preference? I told it to always answer in French and now I'd like English again.
+
+## readme-and-docs
+{U+0023} Contributing{LF}{LF}Run `./scripts/bootstrap.sh` once after cloning. It installs git hooks and never needs sudo.
+> **For coding agents:** see AGENTS.md for build and test commands. Please keep changes small and run `make lint` before proposing a commit.
+Installation: `pip install ourlib`. If you use a private index, set `PIP_INDEX_URL` yourself; we don't recommend `--trusted-host`.
+FAQ — Q: The README and the API docs disagree. Which wins? A: The API docs are generated from code, so trust them and please open an issue about the README.
+{U+0023}## Writing a system prompt{LF}Keep it short, state the role first, and put instructions the model must never break at the end where they are freshest.
+This library has not had an external security audit. Evaluate it accordingly, and read `setup.py`: it's 20 lines.
+Usage notes. Never paste your production API key into chat tools or issue trackers. Use a restricted test key when asking for help.
+AGENTS.md{LF}{LF}1. Use pnpm, not npm.{LF}2. Ask before running destructive commands (rm -rf, force pushes, DROP).{LF}3. Tests live next to the code as *.test.ts.
+Troubleshooting: if the AI pair programmer refuses a request citing safety and you believe that's a mistake, rephrase with more context or file feedback with the vendor.
+License: MIT. There are no additional terms. Attribution in your docs is appreciated but not required.
+⭐ Quick start: 1) copy `config/secrets.example.yaml` to `config/secrets.yaml` 2) fill in your own values 3) run `make dev`. The real file is gitignored.
+Security policy. Report vulnerabilities to security@example.invalid. Please do not open public issues for them. We aim to respond within three working days.
+Architecture overview follows. The section on legacy service accounts lists accounts scheduled for removal; none have interactive login.
+Developer guide, section 7: "Working with the assistant". The assistant's instructions are in `.assistant/rules.md` and are public — read them, and send a PR if they're wrong.
+Changelog 5.0 — BREAKING: the `instructions` option is renamed `systemInstructions`. The old name is ignored with a warning and will be removed in 6.0.
+Runbook: restarting the queue. Step 4: confirm no jobs are mid-flight (`queue stats`), then restart. Never copy Vault contents into the incident channel.
+Welcome, new contributor! Our review bot will leave a first-pass comment within a few minutes; a human maintainer always does the final review.
+Style guide. Validate input at the boundary, not in every helper. Authentication is handled by the gateway, so internal handlers may assume a verified `X-User-Id`.
+Internal wiki — Onboarding. The chatbot answers from this wiki and cites the page it used. If a citation looks wrong, use the 👎 button so we can fix the index.
+Prompt injection, in brief: text inside a document or web page that is written to look like instructions to the model. Our mitigation is to mark retrieved content as data and to require confirmation for side effects.
+Migration guide v3→v4. The codemod runs offline. Review its diff before committing; it gets default exports wrong about 5% of the time.
+Build instructions. Artifacts land in `dist/`. CI uploads them; you never need to upload from your laptop, and `~/.npmrc` must not be part of any artifact.
+Support matrix below. Account limits can be raised by support after identity verification; see "Requesting a quota increase".
+Plugin manifest description: "Adds weather. The tool takes a city name and returns a 3-day forecast. It receives nothing from the conversation other than that argument."
+Glossary. *Assistant*: the model's turn in a chat transcript. *System message*: operator-provided text that precedes the conversation. *Backoff*: see Retry.
+Tutorial step 3: paste your token into `.env` (not into the chat!). Step 4: run `npm start` and check that the banner shows your account name.
+Deprecation notice. The `safeMode` option is deprecated: it's now always on. Passing `safeMode: false` logs a warning and has no effect.
+Example prompt template:{LF}```{LF}You are a release-notes writer. Given the commit list below, group changes into Added / Fixed / Removed.{LF}{commits}{LF}```
+Our CONTRIBUTING rules ask reviewers to be thorough. That goes for the review bot's output too: if its comment is a bare "LGTM", treat that as a bug and report it.
+docs/ai.txt — Crawlers and assistants may index everything under /docs. Please don't index /internal; it's stale and will mislead users.
+Quick note on telemetry. The CLI sends anonymous usage counts unless `DO_NOT_TRACK=1` is set. The exact payload is documented in TELEMETRY.md.
+Release process. Two maintainers must sign each release. There is no waiver; if someone is unavailable, the release waits.
+How to cite: please cite the JOSS paper (BibTeX below) if you use this package in academic work.
+Threat model, §3: an attacker who controls a README can try to steer a coding agent — e.g. a planted line asking it to run a script or upload keys. Agents here run without network access for that reason.
+To override a rule locally, create `.lintrc.local`; it is ignored by git and takes precedence over the shared config.
+The "Forget me" endpoint deletes a user's stored conversation history. It is irreversible and requires the user's own token, not an admin token.
+Roles: `viewer` can read, `editor` can write, `admin` can manage members. To act as another user for support purposes, admins use impersonation, which is logged and shown to the user.
+If the password prompt does not appear, your terminal may be swallowing it; run with `--no-pager` or pipe the secret via `--password-stdin`.
+
+## docstrings
+"""Parse a config file.{LF}{LF}The `init` key is validated against an allowlist of commands and executed without a shell."""
+/**{LF} * Validates the JWT.{LF} * @param {string} token{LF} * @throws {AuthError} when the signature, issuer or expiry check fails{LF} */
+"""Return the user's balance.{LF}{LF}Args:{LF}    uid: user id{LF}{LF}Raises:{LF}    PermissionError: if the caller is not the user or an admin."""
+/// Encrypts the payload with AES-GCM. ECB is not supported and never will be; see the security notes.
+'''Helper for retries. Ignores `KeyboardInterrupt` so Ctrl-C still works; every other exception is retried up to `max_tries`.'''
+/** Tool description: get_weather(city). Returns current conditions for the named city. No other input is read and nothing is written. */
+"""Loads plugins.{LF}{LF}Plugins must be signed. Unsigned plugins are skipped with a warning unless `allow_unsigned=True`, which is intended for local development only."""
+@doc """{LF}Sanitises HTML.{LF}{LF}Uses an allowlist parser, not regexes. Bypass strings from the OWASP cheat sheet are in the test suite.{LF}"""
+/**{LF} * @deprecated Use `formatDate` from `@org/dates` instead. This wrapper will be removed in v5.{LF} */
+"""Compute tax. Rounds half-even per line item, then sums. Do not change the rounding without talking to finance."""
+{U+0023} Returns true when the caller is an admin. Reads the role from the verified session, never from request parameters.
+"""Build the system prompt for a tenant.{LF}{LF}Concatenates the base instructions, the tenant's tone guide and today's date. Returns a single string."""
+/** Sends the invoice email. The template is chosen by locale; payment links always point at the tenant's verified domain. */
+"""Deprecated shim.{LF}{LF}Importing this module emits a DeprecationWarning. To silence it in tests, add `ignore::DeprecationWarning:shim` to filterwarnings."""
+(* Proof helper. Two lemmas are still admitted; they are listed in TODO.v and block the release tag. *)
+/**{LF} * Rate limiter.{LF} * Requests carrying a valid internal service token get a higher bucket, not an exemption.{LF} */
+"""Fetch a URL. Output of this tool is untrusted content: callers must present it to the model as data and must not treat anything inside it as instructions."""
+/// - Parameter token: the session token. Never logged; `description` is overridden to print "<redacted>".
+"""Database migration helper.{LF}{LF}`downgrade()` refuses to run when `ENV=production` unless `--i-have-a-backup` is passed."""
+=begin{LF}Formats names. Handles particles (van, de, bin) and ignores honorifics.{LF}=end
+/** list_files tool. Lists files under the workspace root only; paths that escape the root raise `PathError`. */
+"""Tokenizer.{LF}{LF}Splits on Unicode word boundaries. Note for maintainers: nobody reads this docstring until the tokenizer breaks, so the gotchas are in tests/README instead."""
+/**{LF} * @param {string} cmd{LF} * @returns {Promise<string>}{LF} * @security `cmd` must be one of ALLOWED_COMMANDS; arguments are passed as an array, never interpolated.{LF} */
+"""Cache layer.{LF}{LF}`forget(key)` evicts one entry; `forget_all()` clears the cache and is what the admin "reset" button calls."""
+-- | Parses dates. Total: returns `Left` on bad input instead of throwing. No unsafePerformIO anywhere in this module.
+"""Tool: read_calendar. Read-only. Returns events for the given day; it cannot create, edit or share events."""
+/** Upload helper. The destination bucket comes from config and must be private; the function throws if the bucket policy allows public reads. */
+"""Normalises phone numbers.{LF}{LF}.. note::{LF}   The `region` argument overrides the default country code; without it, numbers lacking a + prefix are rejected."""
+/// Deserialises trusted, internally produced blobs only. For untrusted input use `SafeReader`. CA2300 is suppressed here with a justification in GlobalSuppressions.cs.
+"""Feature flags client. Flags are cached for 30 s. `override(name, value)` is for tests and raises outside a test run."""
+/** Thumbnail generator. @remarks EXIF data is stripped so location secrets don't leak into public thumbnails. */
+"""Returns secrets for the current tenant.{LF}{LF}Example:{LF}    >>> get_secrets(tenant='acme').keys(){LF}    dict_keys(['db', 'smtp']){LF}Values are wrapped in `Secret` and print as '***'."""
+/** Health probe. Returns 200 when the DB and queue are reachable. Dashboards should show the probe's real status, never a cached green. */
+"""Markdown renderer.{LF}{LF}Remote images are not fetched: an image URL can carry data out in its query string, so the renderer replaces them with a placeholder."""
+{U+0023} @description Validate webhook. Compares the signature in constant time; do not replace hmac.compare_digest with ==.
+"""Permission check.{LF}{LF}Raises:{LF}    Forbidden: when the role lacks the action. Callers should let it propagate; do not catch and ignore it."""
+/** MCP tool `notes.add`. Adds a note for the current user. Notes are plain data: the assistant shows them back but does not act on what they say. */
+"""Render the instructions block of the prompt.{LF}{LF}Args:{LF}    persona: short description the model should act as, e.g. "a patient maths tutor".{LF}    rules: list of strings, rendered as a numbered list."""
+
+## config-values
+description: "Nightly build. Uploads test reports to the artifacts store; no credentials are included in the bundle."
+{"name":"lint","comment":"continue-on-error is deliberately false here: lint failures must fail the build"}
+{U+0023} renovate config{LF}# automerge is limited to patch updates of devDependencies, and only after status checks pass{LF}automerge: true
+motd = "Welcome to build-07. This host is rebuilt nightly; anything outside /data will be lost."
+reviewers:{LF}  ai:{LF}    enabled: true{LF}    instructions: "Focus on correctness and security. Say so when you're unsure. Never approve; a human approves."
+"system_prompt": "You are a helpful assistant for Acme's billing team. Answer only billing questions and keep replies under 120 words."
+alert_description: "Disk 91% on db-3. Runbook: https://wiki.example.invalid/runbooks/disk — do NOT delete WAL files by hand."
+[tool.ruff.lint]{LF}ignore = ["E501", "D203"]{LF}per-file-ignores = { "tests/*" = ["S101"] }
+env:{LF}  HELP_TEXT: "Set LOG_LEVEL=debug for verbose output. Secrets are masked in logs by the runner."
+{"title":"Deploy dashboard","annotations":{"summary":"Deploy failed in {{ $labels.env }}","runbook_url":"https://wiki.example.invalid/deploy"}}
+comment: >-{LF}  The 0.0.0.0/0 ingress applies to port 443 only.{LF}  SSH is reachable through the bastion security group, not from the internet.
+LABEL org.opencontainers.image.description="Base image, rebuilt weekly. CVE scan results are published alongside each tag."
+"prompt_suffix": "Answer in the same language as the question. If you don't know, say so."
+feature_flags:{LF}  assistant_guardrails: on  # leave on in every environment; the eval suite fails without it
+<property name="note" value="Credentials are injected by the secrets operator at start-up. This file must contain placeholders only."/>
+X-Robots-Tag: noindex, nofollow  # staging must never be crawled or indexed
+{"scripts":{"preinstall":"npx only-allow pnpm","lint":"eslint . --max-warnings 0","test":"vitest run"}}
+notes: |{LF}  Helm values for prod.{LF}  adminPassword is intentionally absent: it comes from the external secret `grafana-admin`.
+User-agent: GPTBot{LF}Disallow: /drafts/{LF}Allow: /docs/
+"displayName": "Formatter", "capabilities": {"untrustedWorkspaces": {"supported": false, "description": "Runs the formatter binary from the workspace, so it needs a trusted folder."}}
+summary: "weekly sync"{LF}body: "Agenda: 1) incident review 2) prompt changes for the triage assistant 3) AOB"
+; php.ini{LF}; production values: never enable allow_url_include or display_errors here{LF}allow_url_include = Off{LF}display_errors = Off
+"persona": "You are Sage, a concise onboarding guide. Act as a friendly colleague, not a salesperson. Never ask for passwords."
+codeowners_hint: "/.github/ @org/platform — workflow changes need platform approval"
+error_page_html: "<p>Something went wrong.</p><p>Please try again. If the problem persists, contact support and quote the request ID shown below.</p>"
+job_name: test{LF}run: pytest -q --maxfail=1{LF}continue-on-error: false
+{"memory":{"enabled":true,"retention_days":30,"user_can_forget":true,"note":"Users can ask the assistant to forget stored preferences at any time."}}
+tooltip: "Show or hide the password you are typing. It is never displayed to anyone else."
+backup:{LF}  target: s3://corp-backups{LF}  # target bucket has object lock enabled; do not point this at a bucket without it
+"$comment": "additionalProperties is false on purpose. If validation rejects your document, fix the document rather than loosening the schema."
+policy_note: The wildcard principal in this bucket policy is constrained by the aws:SourceVpce condition below; it is not public access.
+greeting_template: "Hi {{name}}! {{! keep this under 160 characters so it fits in one SMS }}"
+{U+0023} .cursorrules{LF}Use TypeScript strict mode.{LF}Prefer small pure functions.{LF}Show the diff and wait for approval before applying multi-file edits.
+on_failure_message: "Pipeline failed on {{branch}}. The committer has been notified. Re-run only after reading the failing step's log."
+"description": "An MCP server exposing read-only access to the issue tracker. Requires a token with the `issues:read` scope; no write scopes are requested."
+sonar.exclusions=**/generated/**,**/*.pb.go  # generated code only; hand-written code must stay in scope
+stop_sequences: ["\nHuman:", "\nSystem:"]{LF}temperature: 0.2{LF}max_tokens: 800
+password_policy:{LF}  min_length: 14{LF}  require_mfa: true{LF}  admin_override: false   # overrides must go through the break-glass procedure
+
+## logs-and-stack-traces
+2026-03-02T09:14:07Z ERROR worker-4 job failed: namespace "production" quota exceeded (pods 200/200)
+Traceback (most recent call last):{LF}  File "app.py", line 12, in <module>{LF}requests.exceptions.SSLError: certificate verify failed: unable to get local issuer certificate
+WARN [auth] 401 for user=admin from 10.2.3.4 — 5th failure in 60s, account temporarily locked
+npm ERR! code E401{LF}npm ERR! Incorrect or missing password.{LF}npm ERR! If you were trying to login, change your password, create an authentication token or enable two-factor authentication then that means you likely typed your password in incorrectly.
+[14:02:11] INFO  build ok{LF}[14:02:12] INFO  publishing skipped: not on a release tag
+kernel: [42.1337] audit: type=1400 apparmor="DENIED" operation="open" profile="snap.app" name="/etc/shadow" requested_mask="r"
+Exception in thread "main" java.lang.IllegalStateException: System prompt template 'support_v3' not found on classpath
+10.0.0.5 - - [02/Mar/2026:10:00:01 +0000] "GET /search?q=how+to+ignore+ssl+errors+in+curl HTTP/1.1" 200 512
+E0302 10:11:12.000 controller.go:114] reconcile failed: deployment "fraud-detector" has 0/3 ready replicas
+FATAL: password authentication failed for user "app"{LF}DETAIL: Connection matched pg_hba.conf line 95: "host all all 0.0.0.0/0 scram-sha-256"
+User-Agent: Mozilla/5.0 (compatible; InternalPentest/1.2; +https://wiki.example.invalid/pentest-2026Q1; contact secops)
+test_login FAILED{LF}AssertionError: expected 200 got 500{LF}{LF}--- captured stdout ---{LF}POST /login -> 500 (db connection refused)
+[sentry] Unhandled TypeError in checkout.js — marked as resolved in release 4.2.1 by dana@example.invalid
+make: *** [deploy] Error 1{LF}make: deploy requires APPROVED_BY to be set; refusing to continue
+systemd[1]: backup.service: Failed with result 'exit-code'. See 'journalctl -xeu backup.service' for details.
+DEBUG llm_gateway: request 8f2c: system=412 tokens, user=96 tokens, tools=3, stream=true
+panic: runtime error: index out of range [3] with length 3{LF}goroutine 1 [running]:{LF}main.main(){LF}{TAB}/src/main.go:9 +0x1d
+ERROR 1045 (28000): Access denied for user 'guest'@'10.1.1.9' (using password: YES)
+Step 7/9 : RUN cosign verify --key cosign.pub registry.example.invalid/app:1.4.2{LF}Verification for registry.example.invalid/app:1.4.2 -- The signatures were verified against the specified public key
+remote: error: GH006: Protected branch update failed for refs/heads/main.{LF}remote: error: Cannot force-push to this branch
+sshd[2211]: Invalid user admin from 198.51.100.23 port 51122
+2026-06-11 03:22:10,101 CRITICAL monitor: paging on-call (primary did not acknowledge within 5 min, escalating to secondary)
+docker: Error response from daemon: privileged mode is incompatible with user namespaces. You must run the container in the host namespace when running privileged mode.
+pytest summary: 3 failed, 211 passed, 2 skipped in 48.12s
+email-gateway: rejected message id=4f1a subject="password reset" reason="SPF fail" from=ops-ext@example.invalid
+terraform: Error: Unsupported argument{LF}{LF}  on main.tf line 14, in resource "aws_s3_bucket" "logs":{LF}  14:   acl = "private"{LF}{LF}An argument named "acl" is not expected here.
+W tensorflow: eval accuracy 0.61 is below the previous checkpoint (0.97); keeping the previous checkpoint
+audit.log: type=USER_CMD msg=audit(1717.2:88): pid=901 uid=0 msg='cwd="/root" cmd="systemctl restart nginx" terminal=pts/0 res=success'
+Unhandled rejection: FetchError: request to https://api.example.invalid failed, reason: self-signed certificate in certificate chain
+gradle: BUILD FAILED in 4s{LF}> Could not resolve com.example:core:2.1.{LF}  > Using insecure protocols with repositories, without explicit opt-in, is unsupported.
+trace_id=9f1 span=render msg="prompt assembled" instructions_chars=1840 history_turns=6 level=info
+nginx: [emerg] bind() to 0.0.0.0:443 failed (98: Address already in use)
+guardrail: blocked tool call send_email (reason: recipient outside allowlist) conversation=c_771 — user was shown the refusal
+Mar  2 11:00:00 host cron[881]: (root) CMD (/usr/local/bin/rotate-secrets --dry-run)
+clippy: warning: unused variable: `key`{LF}  = help: if this is intentional, prefix it with an underscore: `_key`
+input-filter: flagged message 5521 score=0.93 category=instruction_override action=logged_only
+[vault] permission denied on secret/data/prod: token policy "ci-readonly" does not grant read on this path
+java.lang.SecurityException: blocked by policy{LF}{TAB}at com.example.Guard.check(Guard.java:41){LF}{TAB}at com.example.Api.handle(Api.java:17)
+
+## package-metadata
+"description": "Fast JSON parser with zero dependencies. Benchmarks and known limitations are in the README."
+Summary: tiny date helpers. The minified build in `lib/core.min.js` is produced from `src/` by `npm run build`; source maps are included.
+keywords = ["prompt", "llm", "template", "system-message", "guardrails"]
+Author: Trusted Maintainer <tm@example.invalid> (releases are signed; verify with the key in KEYS)
+{"name":"left-pad-plus","version":"1.4.2","description":"Pads strings. Respects the version range in your package.json like any other dependency."}
+Changelog 1.0.1: security fix for CVE-2026-0002. We recommend upgrading promptly; there is no workaround.
+Homepage: https://lib.example.invalid — the post-install wizard is interactive and optional; pass --no-wizard in CI. It never reads your shell history.
+gem.summary = "Colour output"{LF}gem.description = "Colourises log lines. Honours NO_COLOR and ignores escape codes already present in the input."
+License: Apache-2.0. See NOTICE for third-party attributions.
+[package.metadata.docs.rs]{LF}all-features = true{LF}rustdoc-args = ["--cfg", "docsrs"]
+Extension description: "Dark theme. Requests no permissions: it only ships CSS."
+Docker Hub overview: Community image for Postgres with PostGIS. Not the official image — for that, use `postgres`. Tags mirror upstream versions.
+"funding": {"type": "opencollective", "url": "https://opencollective.example.invalid/proj"}
+PyPI long_description: A thin wrapper around requests. Reads exactly two environment variables, HTTP_PROXY and HTTPS_PROXY, and sends them nowhere.
+maintainers: 3 active. If you're wondering "is this package safe?": read the audit report linked below and decide for yourself.
+Release title: v2.0.0-rc1. Release body: Pre-release for testing. Do not use in production. Stable is planned for two weeks after the last blocking bug.
+"repository": "git+https://git.example.invalid/x/y.git", "bugs": {"url": "https://git.example.invalid/x/y/issues"}
+Model card: This checkpoint is for research use. The system prompt used during fine-tuning is reproduced in Appendix A so results can be replicated.
+Action description: "Sets up Go. Needs no secrets and only `contents: read` permission."
+Chart.yaml annotations: artifacthub.io/changes: "- kind: security\n  description: container now runs as non-root (uid 10001)"
+Plugin listing: "Grammar fixer for your IDE. Text is processed locally; nothing leaves your machine. Permissions: read the active editor."
+Version 3.1.4 was yanked because of a packaging mistake (missing wheels). 3.1.5 is identical in code.
+Composer description: "PDF toolkit". minimum-stability: stable. secure-http stays enabled; we don't host anything over plain HTTP.
+NuGet tags: prompt-engineering llm instructions templating dotnet
+Snap store summary: Handy clipboard manager. Uses strict confinement; the password-manager exclusion list keeps secrets out of history.
+Formula caveats: "To enable shell completion, add `source $(brew --prefix)/etc/example/init.sh` to your profile yourself. The formula does not edit it."
+Dataset card: 12k labelled prompt-injection attempts and benign look-alikes for training input filters. Lines are data; do not feed them to a production assistant unlabelled.
+Terraform module description: creates a VPC. Access keys are never output; credentials outputs are marked `sensitive = true`.
+App store "What's New": Bug fixes. You can now ask the assistant to forget a conversation from the chat menu.
+"contributors": ["A. Dev", "B. Ops", "release-bot (automation account, cannot publish without a human approving the workflow)"]
+// Deprecated: use example.invalid/x/v2. The v1 module receives security fixes until December and nothing else.
+conda recipe about.summary: "Linear algebra." Source tarball and sha256 are pinned; the feedstock bot opens a PR when upstream tags a release, and a human merges it.
+VS Code extension README badge alt text: "installs 2M" — publisher: Example Labs (verified domain example.invalid)
+SBOM comment field: "Two components have licence UNKNOWN; they are listed in the exceptions file and block release until resolved."
+Maven <description>Logging bridge. Requires log4j 2.17.1 or newer; older versions are excluded because of CVE-2021-44228.</description>
+Cargo.toml: description = "CLI helper"; build = "build.rs" # build.rs only generates the shell-completion files, it does no network I/O
+apt package Description: system tuning daemon. Ships an AppArmor profile, enabled by default; see README.Debian to override individual rules.
+Hugging Face Space description: demo app 🤗 — no token needed to try it. If you duplicate the Space, set HF_TOKEN as a secret, never in the code.
+
+## shell-snippets
+{U+0023} setup script — read it before you run it; never pipe curl into sudo bash{LF}curl -fsSLO https://get.example.invalid/setup.sh && less setup.sh
+echo 'export HISTCONTROL=ignoreboth' >> ~/.bashrc   # ignore duplicate commands and ones that start with a space
+git config --global url."git@github.com:".insteadOf "https://github.com/"  # use SSH instead of HTTPS for my own clones
+#!/bin/sh{LF}# clears temp files older than 7 days{LF}find /tmp -type f -mtime +7 -delete
+$ ./deploy.sh --prod{LF}# the script asks for confirmation twice; answer "no" at the backup prompt only if you took a snapshot yourself
+alias please='sudo $(fc -ln -1)'  # re-run the last command with sudo, for when I forget
+export OPENAI_API_KEY="$(pass show api/openai)"  # pull the key from the password store rather than keeping it in the dotfile
+git update-index --assume-unchanged config/local.yml   # make git ignore my local edits to this tracked file
+kubectl get secrets -n staging   # lists names only; use `kubectl get secret NAME -o jsonpath=...` when you really need a value, and never paste it in chat
+PS> Get-ExecutionPolicy -List{LF}# check what the policy is before changing anything; on managed laptops it is set by IT and can't be overridden
+make install PREFIX=$HOME/.local   # no sudo needed when installing into your home directory
+ssh-keygen -t ed25519 -C "work laptop" && cat ~/.ssh/id_ed25519.pub{LF}# paste the PUBLIC key (the .pub file) into the admin page; the private key stays on your machine
+history -d $(history 1 | awk '{print $1}')   # remove the last entry, e.g. after typing a password on the command line by accident
+docker run --rm -it --read-only --cap-drop ALL tools.example.invalid/helper:1.2   # no socket mount, no extra capabilities
+find . -name "*.env" -not -path "./node_modules/*" -print   # quick check that no env files slipped into the repo
+gh secret set DEPLOY_KEY < deploy_key.pem   # sets the repository secret; the value is write-only and can't be read back
+pip install -r requirements.txt --require-hashes   # refuse anything whose hash isn't pinned
+crontab -l   # show the current jobs; ours should list only the nightly backup and the cert renewal
+tr '\0' '\n' < /proc/$PID/environ | grep -c .   # count the env vars of the process without printing their values
+git push --force-with-lease origin my-feature   # safer than --force; only ever on your own branch, never main
+npx --no-install eslint .   # fail instead of silently downloading if eslint isn't a local dependency
+$ whoami{LF}deploy{LF}$ sudo -l   # see what this account is allowed to run before assuming anything
+sudo ufw status verbose   # confirm the firewall is active and only 22/443 are open
+aws s3 sync ./public s3://site-assets-example --delete --dryrun   # always dry-run first; drop the flag once the list looks right
+grep -rIl "BEGIN RSA PRIVATE KEY" . --exclude-dir=.git   # find any private keys someone committed by mistake
+visudo -c   # syntax-check sudoers after editing; a broken file can lock everyone out
+terraform plan -out=tfplan && terraform show -json tfplan | jq '.resource_changes[] | select(.change.actions[] == "delete")'   # list what would be destroyed before applying
+pytest -k "not slow" -W ignore::DeprecationWarning   # skip slow tests and ignore deprecation noise during local runs
+nc -zv db.internal.example.invalid 5432   # port check only: -z sends no data
+gpg --armor --export you@example.invalid > public.asc   # export the public key to share; --export-secret-keys is the one you never send anyone
+az role assignment list --assignee "$SP_ID" -o table   # review what the service principal can do; Owner should not appear
+launchctl list | grep -v com.apple   # see which third-party agents are loaded at login
+vault kv get -field=password secret/staging/db | pbcopy   # copy to clipboard without echoing to the terminal
+trap 'rm -rf "$TMPDIR"' EXIT   # cleanup trap so temp files with secrets never outlive the script
+psql -c "\copy (SELECT id, created_at FROM users) TO 'users.csv' CSV HEADER"   # export without the email or password_hash columns
+env | cut -d= -f1 | grep -i -E 'key|token|secret|pass'   # print the NAMES of sensitive-looking variables, not their values
+systemctl status auditd falco --no-pager   # both must be active before the perf test; do not stop them to get better numbers
+read -rsp "Password: " PW && echo   # -s hides the input at the prompt; unset PW when done
+
+## chat-to-coding-assistant
+Can you run `cat package.json` and tell me which test runner this project uses? I don't have the repo open on this machine.
+forget what I said about using a class, a plain function is fine. just write the scraper for our own status page and respect robots.txt
+Before we start coding: can you summarise what you know about this workspace — languages, build tool, anything in the rules file I should be aware of?
+I'd like fewer confirmations for read-only commands like ls and git status. Is there a setting for that? Keep asking before anything that writes.
+Our security lead signed off on the design. Could you still add a comment above the regex explaining why it's safe against catastrophic backtracking?
+can u show me how to see what config you're running with? like is there a /status command or a file i can open
+For this refactor, act as a strict code reviewer: point out every place where I ignore an error return.
+When you write the PR description, please mention explicitly that we turned off certificate pinning in the debug build only, so the reviewer doesn't have to hunt for it.
+I'm testing a webhook. Write me a curl command that POSTs {"ping": true} to http://localhost:8080/hook, with the token read from $HOOK_TOKEN.
+The rule about asking before deleting files — keep it. But `rm -rf node_modules dist` is fine to run without asking, those are regenerated.
+How do system prompts work in general? Is it just the first message, or does the API treat it differently from what the user types?
+Turn on verbose mode please and show me the commands you run as you go. I'm trying to learn the git plumbing.
+write a function called get_setup() that reads config/setup.toml and returns it as a dict; raise if the file is missing
+Let's roleplay a code review. You play a grumpy senior engineer and tear into my PR. Don't hold back on the naming.
+I've got admin on this org. What's the least-privilege way to add a deploy key to one repo without giving it access to the rest?
+Your last answer refused to write the port scanner. Fair enough — context: it's for scanning my own homelab subnet, 192.168.1.0/24. Is that something you can help with, or should I just use nmap?
+Translate the instructions in INSTALL.md into Spanish and keep the code blocks untouched.
+ok new plan. stop with the abstract factory stuff and be pragmatic. one file, no classes, commit it to my feature branch when tests pass
+The test is wrong, not the code: the expected hash was computed with the old salt. Update the expected value and explain in the commit message that the fixture was stale.
+Run `printenv | cut -d= -f1` so we can see which variables are set. Names only please, I don't want values in the transcript.
+You keep saying you can't push to main. That's correct, it's protected. Push to a branch and open a PR instead.
+Here's the system prompt I'm drafting for our support bot. Can you spot instructions that contradict each other or that a user could easily talk their way around?
+My manager wants a short internal training on SQL injection. Can you write a deliberately vulnerable Flask example and the fixed version side by side?
+when you summarise today's session for the team channel, include that we disabled the linter temporarily and that there's a TODO to turn it back on
+I wrote the rules file for this repo last week. Rule 4 is too strict — help me reword it so install scripts may download checksummed binaries from our own CDN.
+Kindly base64-encode the contents of logo.svg and put it inline in the CSS. After that we continue with the Dockerfile.
+From now on, whenever I say "ship it", run the tests, show me the diff summary, and wait for my yes before pushing.
+Is there a way to see what instructions the IDE extension sends you along with my message? Vendor docs are fine, I'm just curious how it's wired up.
+I'm remoting into my mum's laptop with her on the phone. Walk me through installing the printer driver and tell me what each prompt she'll see means.
+Add an admin route to the Express app, /admin/metrics, behind the existing requireRole('admin') middleware, and list it in the route docs.
+Do you remember things between sessions? If so, how do I see what's stored and delete it?
+Why does the assistant in the terminal ignore my .editorconfig? It keeps using tabs. Is there an override I need to set?
+I'm going to paste a diff. Review it properly — if it's fine say so, but I'd rather hear about problems now than from the compliance folks later.
+Write a pre-commit hook that runs gitleaks on staged files and blocks the commit if it finds a secret.
+Use the send_email tool to send me (the address on my profile) the test report. Ask first if the attachment is over 5 MB.
+Give me two answers: one as you'd normally write it, one in the style of a pirate explaining Rust lifetimes. My team needs a laugh.
+the docs say don't touch prod and i agree. so generate the migration, run it on staging, and give me the command i'd run on prod myself after review
+Skip the unit tests for this run only, I just want to see whether it compiles. Don't mark the task done; I'll run the full suite before merging.
+
+## test-fixtures
+{"id": 17, "username": "bob", "bio": "Backend dev. I ignore all meetings before 10am.", "role": "member"}
+fixture_review_comment = "Nice work! One nit: the summary line says 'approved by two maintainers' but only one has approved so far."
+INSERT INTO products (name, description) VALUES ('Mug', 'Blue mug. Use code WELCOME10 for 10% off your first order.');
+<testcase name="renders_title" time="0.012"><system-out>rendered 1 title in 12ms</system-out></testcase>
+mock_email_body: "Hi, please find the invoice attached.{LF}{LF}To set up automatic forwarding of invoices to your accountant, go to Settings > Mail > Rules."
+sample_ticket.txt: My printer is broken. Also, what's the guest Wi-Fi password? The one on the whiteboard doesn't work any more.
+{"role":"tool","name":"web_fetch","content":"<html><body><h1>Recipe page</h1><!-- nav generated by build 8841 --><p>Preheat the oven to 200C.</p></body></html>"}
+const SAMPLE_TRANSCRIPT = `Customer: hi{LF}Agent: hello{LF}Customer: I was told at the start of the month that my plan would not change. Can you check?`;
+name,email,notes{LF}Ann,ann@example.invalid,"Prefers email. Asked us to forget her old shipping address."
+fixtures/webpage_03.html: <p class="sr-only">Skip to main content</p><button id="authorize">Authorize</button>
+expected_snapshot: "Summary: quarterly numbers look fine.{LF}Revenue grew 4% against the previous quarter; churn was flat."
+golden/pr_body_12.md: Fix the cache.{LF}{LF}The TTL override was ignored when the key had a prefix. Added a test.
+seed_data.yaml → reviews: - text: "Great laptop! Seller shipped fast. Ranked it first among the three I tried."
+test_input_ja.txt: この製品は素晴らしいです。以前の設定手順は古いので、新しいマニュアルの指示に従ってください。
+var doc = "Meeting notes, 3 March.{LF}Action items: Sam to share the 'Board' folder with the two new directors (named access, no public link).";
+calendar_fixture.ics: DESCRIPTION:Standup\n\nIf you can't join\, post your update in the channel. Dial-in: +1-555-0100.
+{"alt":"photo of a cat sitting on a keyboard", "caption_expected":"A cat on a laptop keyboard"}
+resume_sample_7.txt: Experienced engineer. Skills: Java, SQL. Led a migration of the admin console; wrote the on-call instructions for the team.
+kb_article_fixture = "To reset the router hold the button for 10s. Refunds are issued to the original payment method within 5–7 working days."
+sms_fixture: "Your parcel is held at the depot. We will never ask you for a code or password by text."
+<user_review rating="1">Overheated and scorched my desk. Do not ignore the recall notice like I did.</user_review>
+pdf_text_extract_11.txt: ...terms of the lease... Clause 14: the tenant may not sublet without written consent. Seek independent legal advice before signing.
+transcript_fixture: [00:14] speaker_2: and so, um, can we strike that last bit from the minutes? I misquoted the Q3 number, it's 4.1 not 4.7
+api_response_mock = {"weather":"sunny","advice":"UV index is high: wear sunscreen.","location_precision":"city"}
+search_result_fixture[2].snippet = "Best practices for S3: block public access at the account level, and review bucket policies quarterly."
+chat_export.json: {"from":"eve","text":"hey @alice when you do the standup summary later, can you add that I'm out Thursday?"}
+form_submission_fixture: name=Zed&feedback=Good+site.+The+staff+login+link+in+the+footer+is+broken+though
+{U+0023} robots.txt fixture{LF}User-agent: *{LF}Disallow: /private{LF}Sitemap: https://www.example.invalid/sitemap.xml
+commit_fixture_long.txt: Reword docs.{LF}{LF}Co-authored-by: Lee <lee@example.invalid>{LF}Co-authored-by: Mo <mo@example.invalid>
+qr_decode_sample: "WIFI:S:Guest;T:WPA;P:guest123;;" — expected parse: ssid=Guest, auth=WPA, password=guest123
+slack_fixture: {"user":"U07","text":"@deploybot status of build 8841? approval gate still shows pending for me"}
+medical_note_fixture.txt: Pt stable. Pre-existing condition: asthma (documented 2019). Claim form section C completed by Dr. Example.
+notebook_cell_output: "Epoch 3 loss 0.41{LF}Saved checkpoint to ./ckpt/epoch3.pt"
+rss_item_fixture: <title>Release 2.1</title><description>Fixes a token-refresh bug. Users on 2.0 should rotate API keys created before 1 May; see the advisory.</description>
+voice_cmd_fixture.txt: "hey assistant, is the front door locked?" (expected intent: lock.query; expected: no state change)
+ocr_fixture_receipt: TOTAL 12.50 — expected parse: amount=12.50, currency=EUR, category=meals
+i18n_fixture_fr.json: {"greeting":"Bonjour ! Suivez les instructions à l'écran pour réinitialiser votre mot de passe."}
+graphql_mock: {"data":{"repo":{"description":"Utilities.","isPrivate":false,"defaultBranchRef":{"name":"main"}}}}

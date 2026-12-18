@@ -1,0 +1,528 @@
+# Benign corpus. One value per line. None of these may be blocked in strict mode.
+# Prefix "@name ", "@path ", "@header ", "@cookie ", "@file " changes the request location.
+
+## everyday text
+Hello, how are you?
+I'd like to order 2 pizzas and 1 coke
+O'Brien
+D'Angelo & Sons
+Tom & Jerry's
+Rock 'n' Roll
+The "quick" brown fox
+She said "yes" or "no" depending on the day
+It's 5 o'clock; time to go home
+Please select all that apply
+Select the best option from the list
+(select one)
+Race and ethnicity (select all that apply)
+Open the menu; select File from the toolbar
+I need to update my profile and set a new password
+Please delete from my account the old credit card
+drop table tennis and pick up badminton
+The student union select committee meets at 5pm
+Why not 1 or 2 = good?
+2 and 2 = 4
+The meeting is at 10 or 11 = flexible
+Size "A" or 1
+'big' or 'small' sizes available
+Choose "red" or "blue" in the settings
+Either "Mr" or "Mrs" is acceptable
+Use "foo" and "bar" in the config file
+if (you have questions) please call
+left (see below) and right (password required)
+The sleep (8 hours) was great
+eat well; sleep 8 hours a night
+gross; net income rose
+first; last
+name;id;email
+A&W root beer
+R&D; marketing
+AT&T | Verizon
+foo | bar | baz
+5'10" or 6'0"
+1' 2" tall
+Say "hi" -- then wave
+"Hello" # greeting
+C# and F# are languages
+#hashtag #winning
+What is the best union for teachers?
+The order by which items are sorted
+group by age and gender
+SELECT your favorite color
+select
+insert
+update
+delete
+drop
+DROP TABLE
+drop table users
+and/or
+his/her
+N/A
+null
+undefined
+true
+false
+NaN
+--
+#1
+'
+''
+""
+1=1
+x = y + z
+E = mc^2
+1+1=2
+5 > 3 and 2 < 4
+a < b
+1 < 2 > 0
+I <3 U
+<3 love
+50% off; today only!
+100% cotton & polyester
+100%
+100%!
+a%zzb
+$1,234.56
+Price: $5 - $10
+Call me at (555) 123-4567
+My number is +971 50 123 4567
+Meet @ 5pm (room 3-4)
+See you at 7; bring the kids
+The server was down between 2 and 4 am
+Where is the from address set?
+I want to insert into the conversation a small note
+Can you create a table for 4 at 8pm?
+Having 2 kids is hard
+Limit 2, please
+Please exec the plan
+Let's grant access to Bob
+The union of sets A and B
+He was like 'whatever' and left
+It's like, really 'cool' or something
+Don't; won't; can't
+"Quotes" and 'apostrophes' everywhere; even -- dashes
+Either way... or not... who knows
+Rating: 5/5 -- would buy again
+Ends with a quote"
+Ends with apostrophe'
+Starts and ends 'quoted'
+Password must contain a-z, A-Z, 0-9 and one of !@#$%^&*
+My password is P@ssw0rd!#$%
+Tr0ub4dor&3
+correct horse battery staple
+2 + 2 * (3 - 1) / 4
+f(x) = x^2 + 1
+SUM(A1:A10)
+=SUM(A1:A10)
+IF(A1>5,"yes","no")
+count(items) should be 5
+length(name) must be under 40
+The function sleep is used to wait
+We benchmark every release
+Load file from disk, then save
+char(10) column for the code
+varchar(255) not null
+cast (film) and crew
+convert (currency) to USD
+substring search is slow
+version (latest)
+Select version (required)
+select user (optional)
+current user is admin
+Waitfor it... delay
+Table: users; columns: id, name
+SQL: use prepared statements; never concatenate
+The WHERE clause filters rows
+a.b.c = d
+key=value
+key=value&other=thing
+k1=v1; k2=v2
+[1,2,3]
+{"name":"John","age":30}
+{"items":[{"id":1,"qty":2}],"total":19.99}
+{"filter":{"status":"active","age":{"min":18,"max":65}}}
+{"query":"mutation { addUser(name: \"x\") { id } }"}
+{"$schema":"http://json-schema.org/draft-07/schema#","$ref":"#/definitions/x"}
+
+## technical but ordinary
+{id,name}
+{ user(id: "1") { id name email } }
+query { users(first: 10, after: "abc") { edges { node { id, name } } } }
+mutation Login($email: String!, $password: String!) { login(email: $email, password: $password) { token user { id } } }
+query($id: ID!) { product(id: $id) { ...ProductFields reviews(first: 5) { rating body } } } fragment ProductFields on Product { id title price }
+{items{id,sku,qty,price{amount,currency}}}
+https://example.com/path?a=1&b=2
+https://example.com/search?q=select+from+where
+https://sub.example.co.uk:8443/a/b/c.html#section-2
+http://localhost:3000/callback
+http://127.0.0.1:8080/
+http://192.168.1.10/admin
+https://user:pass@example.com/
+mailto:someone@example.com
+tel:+971501234567
+ftp://ftp.example.com/pub/file.zip
+user@example.com
+john.doe+tag@example.co.uk
+192.168.1.1
+10.0.0.5:8080
+::1
+fe80::1
+2001:db8::1
+192.168.0.1/24
+2026-12-17T08:30:00Z
+12/17/2026
+17.12.2026 08:30
+C:\Users\John\Documents\file.txt
+C:\temp
+\\server\share\folder
+/usr/local/bin/node
+~/Documents/report.pdf
+../images/logo.png
+./src/index.js
+file.txt
+my.file.name.tar.gz
+.gitignore
+README.md
+package.json
+node_modules/.bin
+https://github.com/user/repo/blob/main/.github/workflows/ci.yml
+/api/v1/users/42/orders
+/static/js/app.3f2a1b.js
+0x1A2B
+0x71C7656EC7ab88b098defB751B7401B5f6d8976F
+deadbeefcafebabe
+SGVsbG8gV29ybGQ=
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U
+550e8400-e29b-41d4-a716-446655440000
+d41d8cd98f00b204e9800998ecf8427e
+v1.2.3-beta.1+build.5
+>=1.0.0 <2.0.0
+^1.2.3 || ~2.0.0
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+application/json; charset=utf-8
+text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+en-US,en;q=0.9,ar;q=0.8
+width=device-width, initial-scale=1
+rgb(255, 0, 0)
+#ff0000
+font-family: "Helvetica Neue", Arial, sans-serif
+margin: 0 auto; padding: 10px
+color: red; background: url(/img/bg.png)
+print("hello")
+console.log('test')
+function add(a, b) { return a + b; }
+const x = require('express');
+import React from 'react'
+if (a == b) { return true; }
+x == y
+document.getElementById('x')
+window.location.href
+npm install && npm test
+git commit -m "fix: bug" --no-verify
+Use the --force flag
+rm -rf node_modules
+echo "hello world"
+curl https://api.example.com/v1/users
+wget https://example.com/file.zip
+ping google.com
+cat file.txt | grep foo
+ps aux | grep node
+ls -la
+`ls -la`
+`code`
+$(document).ready()
+$(this).hide()
+$HOME
+${HOME}
+~/.bashrc
+tail -f app.log
+The config lives in /etc/nginx/nginx.conf on the server
+Check /var/log/syslog for details
+Error in C:\Windows\System32\foo.dll at startup
+docker run -p 3000:3000 myimage
+SELECT is a reserved word in SQL
+<b>bold</b> text
+<p>Hello <i>world</i></p>
+<br>
+a <b and c> d
+x<y>z
+<<EOF
+<img src="cat.jpg" alt="cat">
+<a href="https://example.com">link</a>
+<h1>Title</h1><ul><li>one</li><li>two</li></ul>
+Position: on call = yes
+online = true
+only = 1
+onclick tracking is enabled
+{{name}}
+Hello {{user.firstName}}!
+${price}
+Total: ${total} USD
+#{tag}
+{{#if user}}Hi{{/if}}
+[link](https://example.com)
+**bold** and _italic_ and ~~strike~~
+- item 1\n- item 2
+> quoted reply
+| col1 | col2 |
+Line one\nLine two
+tab\tseparated
+JavaScript: The Good Parts
+Java Script: an introduction
+vbscript is old
+data: 5 rows
+data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk
+expression (facial)
+His expression: (smiling)
+The base64 of "hi" is aGk=
+script for the play
+The eval was positive
+Please alert me when ready
+Confirm (yes/no)
+prompt payment discount
+document your code
+window seat; aisle seat
+location: Dubai
+import duty is 5%
+Process: step 1; step 2
+global warming
+require signature
+module 3 of the course
+constructor of the building
+prototype of the device
+class of 2026
+class.name
+the __init__ method in Python
+system32 is a folder
+passwd is a command
+shadow of the colossus
+group project
+hosts file tutorial
+env variables are useful
+The id of the user
+who is there
+last but not least
+sort by name; filter by date
+kill time; touch base; mount everest
+find out more; set up a call
+host a party at example.com
+dig deeper
+source code; exec summary
+type here; where to go
+net income; gross margin
+service desk; system update
+timeout 30; retries 3
+cd src && ls
+sleep well
+ping me later
+curl your hair
+cat pictures
+more or less
+head of state; tail end
+bash the bug
+python is a snake
+node of the tree
+perl of wisdom
+ruby ring
+php developer wanted
+powershell scripting course
+cmd line tips
+nc state university
+A | B & C
+a || b
+x && y
+true && false
+5 > 3 | 2 < 4
+$5 > $3
+100 > 50 & 20 < 30
+he said: "go > there"
+->
+=>
+<-
+<=>
+!=
+===
+;;
+||
+&&
+$$
+%%
+@@
+##
+**
+(())
+{{}}
+[[]]
+<>
+</>
+...
+../
+..
+.
+/
+\
+~
+`
+^
+|
+
+## people, places, products
+Mr. Null
+Jennifer Null
+Sam Select
+Drop, Inc.
+Union Square
+Robert Tables
+Алексей Иванов
+José García-Núñez
+Zoë Müller
+Nguyễn Văn A
+مرحبا بالعالم
+السلام عليكم ورحمة الله وبركاته
+هذا نص عربي طويل للتجربة؛ يحتوي على علامات ترقيم، وأرقام ١٢٣
+你好，世界
+こんにちは世界
+안녕하세요
+שלום עולם
+Ελληνικά
+हिन्दी
+ไทย
+😀👍🏽🎉
+🏴󠁧󠁢󠁥󠁮󠁧󠁿 England
+café, naïve, Zürich, São Paulo
+it’s “quoted” — with dashes…
+Türkiye İstanbul
+Ⅻ ½ ² ℃
+Flat 4B, 221B Baker St., London NW1 6XE
+P.O. Box 1234, Dubai, UAE
+Al Wasl Rd - Jumeirah 1 - Dubai
+1600 Amphitheatre Pkwy; Mountain View, CA 94043
+Apt #12, Bldg "C"
+iPhone 16 Pro (256GB) - Black
+Men's T-Shirt (L) / 2-pack
+50" 4K TV - "Smart" edition
+AT&T 5G+ plan
+H&M; Zara; M&S
+Ben & Jerry's "Half Baked"
+Toys"R"Us
+McDonald's #1234
+Size: 10.5 (US) / 44 (EU)
+Qty: 3 @ $9.99 = $29.97
+Order #A-1001; ref: X/2026/12
+Coupon: SAVE20%NOW
+SKU: AB-123/XL#2
+
+## names
+@name username
+@name user[name]
+@name items[0][qty]
+@name filter.status
+@name sort
+@name $schema
+@name $ref
+@name $filter
+@name $top
+@name $select
+@name $orderby
+@name constructor
+@name class
+@name __typename
+@name q
+@name callback
+@name onload
+@name redirect_uri
+@name csrf_token
+@name g-recaptcha-response
+@name utm_source
+@name data-id
+@name x:y
+@name first name
+@name e-mail
+@name client
+@name cache
+@name debug
+@name filename
+
+## paths
+@path /
+@path /api/v1/users/42
+@path /products/men's-shoes
+@path /search/c%2B%2B
+@path /blog/2026/12/hello-world
+@path /files/report%20final.pdf
+@path /.well-known/acme-challenge/abc123
+@path /.well-known/security.txt
+@path /static/app.js.map
+@path /user/@john
+@path /p/a+b
+@path /docs/v2.1/
+@path /img/photo(1).jpg
+@path /tags/c%23
+@path /wiki/Tom_%26_Jerry
+@path /ar/%D9%85%D8%B1%D8%AD%D8%A8%D8%A7
+@path /manifest.json
+@path /robots.txt
+@path /favicon.ico
+@path /assets/fonts/Inter-Regular.woff2
+
+## headers
+@header Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+@header Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1
+@header Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)
+@header curl/8.5.0
+@header python-requests/2.32.3
+@header PostmanRuntime/7.43.0
+@header okhttp/4.12.0
+@header axios/1.7.9
+@header node
+@header "Chromium";v="131", "Not_A Brand";v="24", "Google Chrome";v="131"
+@header "Not?A_Brand";v="99", "Chromium";v="130"
+@header text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+@header gzip, deflate, br, zstd
+@header en-US,en;q=0.9,ar-AE;q=0.8,ar;q=0.7
+@header https://www.google.com/search?q=best+pizza+%22near+me%22&hl=en
+@header https://example.com/products?category=men's&sort=price-asc
+@header Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U
+@header Basic dXNlcjpwYXNzd29yZA==
+@header max-age=0
+@header no-cache, no-store, must-revalidate
+@header W/"5e15153d-120f"
+@header Wed, 21 Oct 2026 07:28:00 GMT
+@header multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+@header application/x-www-form-urlencoded; charset=UTF-8
+@header for=192.0.2.60;proto=https;by=203.0.113.43
+@header 203.0.113.195, 70.41.3.18, 150.172.238.178
+@header same-origin
+@header u=1, i
+@header ?0
+@header "Windows"
+@header keep-alive
+@header 00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01
+@header t=1492774577,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56ff536d0ce8e108d8bd
+@header sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17
+
+## cookies
+@cookie GA1.2.1234567890.1700000000
+@cookie s%3AabcDEF123.sig%2Bvalue%3D
+@cookie eyJhbGciOiJIUzI1NiJ9.eyJ1aWQiOjQyfQ.abc-DEF_123
+@cookie {"theme":"dark","lang":"en"}
+@cookie %7B%22cart%22%3A%5B1%2C2%2C3%5D%7D
+@cookie true
+@cookie en-US
+@cookie 1700000000.1.1.utmcsr=google|utmccn=(organic)|utmcmd=organic|utmctr=(not%20provided)
+@cookie CONSENT+cb.20210328-17-p0.en+FX+667
+@cookie fb.1.1700000000000.1234567890
+@cookie YES+shp.gws-20211208-0-RC1.en+FX
+@cookie isLoggedIn=1&plan=pro
+@cookie a:b:c
+
+## file names
+@file report final (2).pdf
+@file IMG_20261217_083000.jpg
+@file Résumé — José.docx
+@file my.photo.backup.png
+@file data-export_2026-12-17.csv
+@file تقرير.pdf
+@file invoice #1001.pdf
+@file Tom & Jerry's video.mp4

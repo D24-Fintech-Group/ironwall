@@ -1,0 +1,107 @@
+# Second held-out benign corpus.
+# Written after the fixes that followed the first held-out run, and run exactly once.
+# Nothing was changed in response to its result.
+
+## messages
+I'm not sure if it's 5 - 3 or 5 + 3, can you check?
+Please select one option from the list and insert your card.
+Our union voted to drop the case; the table is attached.
+Insert coin; then select player 1 or player 2.
+Use the <br> tag for a line break, or just press Enter.
+The file is at C:\Users\Ann\Documents\report.docx
+Run npm test && npm run build before you push.
+git add . && git commit -m 'fix: typo' && git push
+First cd into the folder; then run ./install.sh
+Type "exit" or press Ctrl+D to close the shell.
+The command is: tar -xzf backup.tar.gz -C /opt/app
+Set NODE_ENV=production; then restart the service.
+Try: SELECT name FROM customers WHERE city = 'Dubai' -- from the tutorial
+My formula is =SUM(A1:A10)/COUNT(A1:A10)
+=IF(B2>100,"high","low") shows an error
+The discount is 20% OR free shipping, not both.
+Either 1 or 2 is fine; 3 is too many.
+It's true or false, depending on the day :)
+Size: 10" x 12" (or 25cm x 30cm)
+He's 6'2" and she's 5'8"
+Rock 'n' roll & R'n'B night -- tickets $15/$20
+"Quoted" and 'single' and `backticks` all in one
+What's 2+2? It's 4; not 5!
+a>b, b>c => a>c
+x <= 10 and y >= 20
+The password must contain one of: ! @ # $ % ^ & *
+Don't use < > or " in the file name.
+URL: https://example.com/path?a=1&b=2#section-3
+See https://docs.example.com/guide/install.html#step-2 (page 3)
+ftp://files.example.com/pub/readme.txt
+Contact: sales@example.com; support@example.com
+Tweet: Loving the new #update from @acme!! 10/10
+Price range: $10-$20 | Colour: red/blue | Qty: 1-5
+Great value!!! Would buy again... 5 stars *****
+TODO: fix bug #123 -- see PR !45
+Version 2.0 (build 1234) -- released 2026-12-01
+Temp file was /tmp/upload_abc123.tmp, is that normal?
+The log is in /var/log/myapp/app.log on our server.
+I used the admin' account by mistake (typo in the name)
+The word "script" appears twice in my essay.
+Can you alert me by email or SMS?
+Is there an onclick option for the button in your editor?
+My username is drop_table and yes, it's a joke
+Name: Robert'); -- just kidding, it's Bob
+1 <3 2
+1. Select; 2. Copy; 3. Paste
+Where do I enter the code? Under "Promo" or "Gift card"?
+The sum of 1+1=2 and 2*2=4
+Meeting moved from 3-4pm to 4-5pm (room B/12)
+Reply STOP to unsubscribe; HELP for help.
+
+## configuration and code that users paste
+server { listen 80; server_name example.com; }
+key: value # comment
+name = "app"; version = "1.0.0"
+export PATH=$PATH:/usr/local/bin
+#!/bin/bash
+#!/usr/bin/env python3
+for i in range(10): print(i)
+const x = a ? b : c;
+if (x == 1 || y == 2) { z = 3; }
+SELECT COUNT(*) FROM orders;
+UPDATE profile SET bio = 'hello' WHERE id = 7;
+console.log("hello"); // debug
+<div class="card"><p>Hello</p></div>
+<a href="https://example.com">link</a>
+function add(a, b) { return a + b; }
+body { margin: 0; padding: 0 }
+{"name":"test","items":[1,2,3],"ok":true}
+[{"id":1},{"id":2}]
+a=1&b=2&c=3
+user:pass (that's the format, right?)
+%d items, %s remaining
+{{ name }} will be replaced by the customer's name
+Hello ${firstName}, your order ${orderId} has shipped
+<%= title %> is the ERB syntax I meant
+\d{3}-\d{4} is the pattern for the phone field
+
+## short values
+OK
+N/A
+-
+--
+'
+"
+?
+1=1
+a'b
+x;y
+(none)
+[draft]
+50%
+#1
+@home
+C++
+C#
+.NET
+A&B
+R&D
+Q&A
+24/7
+9-5

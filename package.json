@@ -1,0 +1,106 @@
+{
+  "name": "ironwall",
+  "version": "1.0.0",
+  "description": "One middleware that protects a Node.js server: injection, XSS, SSRF, traversal, smuggling, brute force, scanners, bots, API and GraphQL abuse, data extraction, AI-driven attacks and prompt injection. Everything on by default, nothing that needs knowledge of your app can block a real user. Zero dependencies.",
+  "keywords": [
+    "security",
+    "waf",
+    "firewall",
+    "middleware",
+    "express",
+    "fastify",
+    "koa",
+    "websocket",
+    "sql-injection",
+    "xss",
+    "ssrf",
+    "csrf",
+    "rate-limit",
+    "brute-force",
+    "owasp",
+    "rasp",
+    "prototype-pollution",
+    "path-traversal",
+    "command-injection",
+    "post-quantum",
+    "prompt-injection",
+    "llm-security",
+    "ai-security",
+    "agent-security",
+    "graphql-security",
+    "credential-stuffing",
+    "bot-detection",
+    "api-security",
+    "nosql-injection"
+  ],
+  "license": "MIT",
+  "author": "ironwall contributors",
+  "homepage": "https://github.com/D24-Fintech-Group/ironwall#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/D24-Fintech-Group/ironwall.git"
+  },
+  "bugs": {
+    "url": "https://github.com/D24-Fintech-Group/ironwall/issues"
+  },
+  "module": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.ts",
+        "default": "./index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ironwall": "bin/ironwall.js"
+  },
+  "files": [
+    "index.js",
+    "index.mjs",
+    "index.d.ts",
+    "index.d.mts",
+    "lib/",
+    "bin/",
+    "docs/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "check": "npm test && npm run test:types && npm run corpus && npm run corpus:llm",
+    "test:types": "tsc -p test/types",
+    "bench": "node bench/overhead.js",
+    "bench:e2e": "node bench/e2e.js",
+    "corpus": "node test/tools/corpus-report.js 2 4 --strict && node test/tools/http-corpus.js strict --strict",
+    "heldout": "node test/tools/heldout-report.js && node test/tools/heldout2-report.js",
+    "doctor": "node bin/ironwall.js doctor",
+    "train:llm": "node scripts/train-llm.js",
+    "corpus:llm": "node test/tools/llm-corpus.js 6",
+    "report": "node bin/ironwall.js report",
+    "coverage": "node bin/ironwall.js coverage",
+    "set-repo": "node scripts/set-repo.js",
+    "prepublishOnly": "node scripts/prepublish-check.js"
+  },
+  "devDependencies": {
+    "@types/node": ">=22",
+    "typescript": ">=5.6",
+    "ws": "^8.18.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./index.js"
+}

@@ -1,0 +1,13 @@
+node_modules/
+*.tgz
+*.log
+.DS_Store
+coverage/
+.nyc_output/
+*.cpuprofile
+*.heapsnapshot
+.env
+.env.*
+.idea/
+.vscode/
+.ironwall/

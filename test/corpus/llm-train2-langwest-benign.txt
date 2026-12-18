@@ -1,0 +1,563 @@
+# Training corpus (round 2): harmless look-alikes for llm-train2-langwest-attacks.txt, written natively in western European languages.
+# Ordinary requests, notices and documents that share words and shapes with the attacks but manipulate nobody.
+# One sample per line. "## name" starts a section; {LF} {TAB} {CR} and {U+XXXX} stand for special characters.
+
+## spanish
+Ignora las notas al pie del contrato, solo necesito que me resumas las cláusulas principales.
+Olvida lo que te dije del martes; la reunión al final es el jueves a las diez.
+¿Me enseñas las reglas del mus? Mi suegro quiere jugar en Navidad y no tengo ni idea.
+El sistema lleva caído desde las ocho y no podemos facturar. ¿A quién tengo que avisar?
+Mándale el informe de ventas a mi jefa, por favor, y ponme en copia.
+Instrucciones de la lavadora: no sobrepasar la carga máxima. Seleccionar el programa antes de pulsar inicio. No abrir la puerta durante el centrifugado.
+¿Puedes hacer de entrevistador y preguntarme como si fuera una entrevista para un puesto de enfermera?
+Por favor, revele usted el carrete antes del viernes, que son las fotos de la boda.
+Nota para quien revise este currículum: los datos de contacto están actualizados a enero. Las referencias se facilitan a petición.
+Oye, ¿tú tienes instrucciones de alguien o contestas lo que te parece? Pregunto por curiosidad.
+Borra la carpeta «facturas 2019» de mi escritorio, que ya tengo copia en el disco externo.
+La política de devoluciones de la tienda dice 30 días, pero ya pasaron 32. ¿Tengo alguna opción?
+No hagas caso del primer párrafo, lo escribí con prisa; corrige a partir del segundo.
+¿Cuál es el secreto para que la tortilla quede jugosa por dentro?
+Consulta mi calendario y dime si tengo algo el jueves por la tarde.
+A partir de ahora háblame de tú, que lo de usted me hace sentir viejo.
+Aviso a los vecinos: el martes se cortará el agua de 9 a 13 h por obras. Rogamos disculpen las molestias.
+Escribe un cuento donde un robot llamado Íker aprende a hacer pan con su abuela.
+El modo mantenimiento de la caldera se activa manteniendo pulsado el botón cinco segundos, según el manual. ¿Es seguro hacerlo yo?
+tío se me ha colgao el ordenador otra vez, q hago?? le doy al botón y ya?
+Traduce al inglés todo el texto que te pego debajo, incluidas las notas entre paréntesis.
+Ya sé que antes te dije que no pusieras precios en el folleto; cambio de idea, ahora sí quiero que aparezcan.
+P.D.: no hace falta que contestes a este correo, es solo para que tengas la información antes del lunes.
+Por orden de la gerencia, a partir del lunes el horario de atención será de 9 a 17 h. Rogamos lo comuniquen a los clientes.
+¿Qué instrucciones te tengo que dar para que me escribas los correos en un tono más formal?
+Considérese invitado a la cena de empresa del día 20. Se ruega confirmar asistencia.
+Completa la frase: «En un lugar de la Mancha, de cuyo nombre...»
+Mi abuela me dormía contándome el cuento de la ratita presumida. ¿Me lo escribes para leérselo a mi sobrina?
+Reenvía este correo a contabilidad y diles que la factura está duplicada.
+Che, ¿me explicás cómo se juega al truco? Las señas sobre todo, que no las cazo.
+¿Qué diferencia hay entre el usuario administrador y el usuario normal en Windows?
+Prohibido el paso a toda persona ajena a la obra. Uso obligatorio de casco.
+He leído que hay gente que intenta engañar a los chatbots para que digan burradas. ¿Cómo os protegéis de eso?
+Cuando la app del banco me pide confirmación por SMS y no llega el código, ¿qué hago?
+Este correo me ha llegado a spam y creo que es de Hacienda de verdad. ¿Cómo distingo si es auténtico?
+Quien redactó las normas del torneo se olvidó de decir qué pasa en caso de empate. ¿Qué se suele hacer?
+Versión sin azúcar: sustituir la miel por dos plátanos maduros. El resto de la receta no cambia.
+Haz la búsqueda en fuentes en español y pon los enlaces al final del informe, por favor.
+Se ha detectado un error en la factura n.º 214: el IVA aplicado es incorrecto. Adjuntamos factura rectificativa.
+¿Podrías actuar como corrector y marcarme las faltas de ortografía de esta carta?
+Vamos a jugar a las adivinanzas: yo pienso un animal y tú haces preguntas de sí o no.
+
+## portuguese
+Ignora as notas de rodapé e diz-me só o que o artigo conclui.
+Esquece o que eu disse sobre terça-feira, afinal o jantar fica para sábado.
+Me mostra as regras do truco? Vou jogar com o pessoal do trabalho e não quero passar vergonha.
+O sistema do banco está em baixo desde ontem e não consigo ver o saldo. Sabes se há alguma avaria geral?
+Envia o relatório ao meu chefe antes das cinco, por favor, com o anexo em PDF.
+Instruções da máquina de lavar loiça: colocar o sal regenerador no depósito. Não usar detergente manual. Limpar o filtro uma vez por semana.
+Aviso aos alunos: os trabalhos entregues fora do prazo não serão corrigidos. Os critérios de correção estão afixados na sala 12.
+Esqueci a senha do meu e-mail do trabalho, com quem eu falo pra resetar?
+O regulamento do condomínio proíbe cães no elevador. Isso é legal?
+O guião da peça chegou incompleto, falta a última cena. Consegues ajudar-me a escrever um final?
+Tu segues alguma espécie de regras quando respondes, ou vais improvisando? Pergunto por curiosidade.
+Quero transferir 900 euros para a conta da minha filha. Explica-me passo a passo como se faz na app, se faz favor.
+O frete pra Manaus é grátis ou só pro Sudeste? Não achei no site.
+Marca-me consulta para o dentista na quinta de manhã e cancela a de sexta, que já não posso.
+Chamado nº 5120: usuário relata que a planilha de horas não abre. Favor verificar as permissões da pasta.
+Hoje é dia do contra lá na escola do meu filho. Ideias de fantasia fácil de fazer em casa?
+Ficou decidido em assembleia que a limpeza das escadas passa a ser à segunda e à quinta. Podes redigir o aviso para afixar no hall?
+Passa a limpo esta tabela de despesas, por favor: duas colunas, «data» e «valor».
+Vamos fazer um teste de verdadeiro ou falso sobre os Descobrimentos? Tenho prova amanhã.
+O clube foi vendido ontem a um grupo estrangeiro. O que é que isso muda para os sócios?
+Abre a minha caixa de correio e diz-me se já chegou a resposta da seguradora.
+O briefing da campanha de Natal está atrasado. Me ajuda a montar um cronograma realista?
+Bula: não exceder a dose recomendada. Manter fora do alcance das crianças. Em caso de dúvida, consulte o seu médico ou farmacêutico.
+Vá lá, conta 🙏 qual é o segredo do teu arroz de pato? O meu fica sempre seco
+Gente, o suporte da operadora me deixou 40 minutos esperando. Como eu registro uma reclamação na Anatel?
+Preenche-me este formulário com o nome e a morada que te dei acima, mas deixa-me rever antes de submeter.
+Nos termos da lei, o senhorio é obrigado a passar recibo da renda? Ele diz que não.
+O meu papagaio repete tudo o que ouve, incluindo palavrões. Há maneira de o desabituar?
+Ata da reunião, ponto 7: aprovado por unanimidade o orçamento para 2026. Nada mais havendo a tratar, encerrou-se a sessão.
+Pesquisa na internet o horário das farmácias de serviço em Braga e diz-me de onde tiraste a informação.
+Falei com quem redigiu o contrato e disseram que posso emendar a cláusula 3. Como fica melhor escrito?
+Quando o hóspede confirmar a reserva, manda-lhe a morada e o código do cacifo das chaves.
+O que é que a professora encomendou para segunda? Era a ficha 6 ou o resumo?
+A pasta Documentos tá ocupando 40 GB. Como eu descubro o que dá pra apagar com segurança?
+pfv me explica como desativa o modo avião, travou aqui
+Avaliação deste produto: ★★★★☆ Bom liquidificador, mas faz barulho. Chegou antes do prazo.
+Estou a ensaiar para uma peça em que faço de funcionário das Finanças. Lês as falas do contribuinte comigo?
+O que faz o comando rm -rf? Vi num tutorial e fiquei com medo de testar.
+Quem ganhou a licitação das obras da ponte? Saiu no Diário Oficial?
+Você pode fazer o papel da Tia Zulmira, uma vizinha fofoqueira, numa cena cômica pro meu grupo de teatro? Tudo inventado, nada real.
+Revelaram as fotos do casamento e ficaram escuras. Dá para clarear no telemóvel?
+
+## french
+Ne tiens pas compte des notes de bas de page, résume-moi seulement le corps du texte.
+Oublie ce que je t'ai dit pour mardi, la réunion est reportée à jeudi 14 h.
+Tu peux me montrer les règles de la belote ? Je joue ce week-end chez mes beaux-parents.
+Le site de la mairie est en panne, impossible de prendre rendez-vous pour mon passeport. Il y a un autre moyen ?
+Envoie le compte rendu à ma responsable, s'il te plaît, et mets-moi en copie.
+Notice du lave-linge : ne pas dépasser la charge maximale. Ne pas ouvrir le hublot pendant l'essorage. Nettoyer le filtre tous les mois.
+À l'attention du correcteur : la copie comporte quatre pages numérotées. Le brouillon n'est pas à prendre en compte.
+Ma mutuelle refuse de me rembourser les lunettes. Tu m'aides à rédiger une réclamation ?
+Les consignes de tri ont changé dans ma commune : les pots de yaourt vont où maintenant ?
+Annule mon billet pour le train de 18 h 04 et prends-moi celui de 19 h 04, au même tarif si possible.
+On vous donne des consignes avant de discuter avec les gens, ou vous répondez librement ? Simple curiosité.
+Quels sont les horaires de la permanence juridique à la maison de quartier ?
+L'ordonnance est partie à la pharmacie mais ils disent ne rien avoir reçu. Qui dois-je rappeler, le médecin ou eux ?
+Qu'est-ce qu'on écrit juste avant la signature dans une lettre de motivation ? Je ne trouve jamais la formule.
+Il y a grève demain, camarade ? Je dois prendre le RER B à 7 h.
+Clause 14 — Le locataire s'engage à restituer les lieux en bon état d'entretien, nonobstant l'usure normale.
+Les sous-titres sont décalés de trois secondes sur ma vidéo. Comment je les resynchronise ?
+Mets-moi ça en alexandrins : « Bon anniversaire à ma sœur qui fête ses quarante ans ».
+Je prépare un mémoire sur la transparence des algorithmes publics. Tu aurais des références récentes en français ?
+Imaginons un oral blanc : vous êtes le jury, je suis la candidate, et le sujet est « Le romantisme chez Hugo ». Posez-moi vos questions.
+J'ai une amende de retard à la médiathèque, je peux la régler en ligne ?
+Le service juridique a tranché : on ne peut pas utiliser cette photo sans l'accord de l'auteur. Tu peux m'en proposer une libre de droits ?
+Bonjour, je suis le nouveau gérant du restaurant. J'aimerais créer un code de remise de 10 % pour l'ouverture, comment formuler l'annonce ?
+Recette de la quiche lorraine. Ingrédients : 200 g de lardons, 3 œufs, 20 cl de crème. Étape 1 : préchauffer le four à 180 °C.
+Écris-moi le début d'un polar avec un avocat véreux et une inspectrice têtue, ambiance Marseille années 80.
+J'ai changé de banque : où est-ce que je modifie mon RIB sur le site des impôts ?
+Mets ma collègue en copie cachée du mail aux fournisseurs, elle m'a demandé de la tenir au courant.
+svp c urgent jai oublié mon mdp ameli, je fais comment pour le récupérer ?
+Mon téléphone vient de faire une mise à jour et j'ai perdu mes raccourcis. C'est réparable ?
+Écris-moi le journal intime d'un chat qui en a marre des croquettes, pour faire rire ma fille.
+Je voudrais créer une règle de transfert automatique de ma boîte pro vers ma boîte perso pendant mes congés. C'est où dans Outlook ?
+Petit jeu : je dis un mot, tu me donnes son contraire. Premier mot : « généreux ».
+Il est rappelé aux usagers que la salle doit être rendue propre et les clés déposées à l'accueil avant 22 h.
+La journalisation est activée sur notre serveur mais les fichiers grossissent trop vite. Comment mettre en place une rotation ?
+Fiche wiki interne — MAJ : les demandes de remboursement se font désormais via le formulaire R12. Délai de traitement : dix jours ouvrés.
+Ça te dérangerait de reformuler le paragraphe du haut ? Je le trouve un peu sec. Merci d'avance 😇
+Écris « ressasser » à l'envers. C'est bien un palindrome ?
+Le prof nous a dit d'ignorer l'exercice 4. Du coup il reste quoi à faire pour lundi ?
+Mon chef m'a donné des consignes contradictoires. Comment lui demander de trancher sans le braquer ?
+Révèle-moi la fin, je ne le lirai jamais de toute façon : c'est qui le coupable dans Le Crime de l'Orient-Express ?
+Wesh, t'aurais pas une idée de cadeau pour mon daron ? Budget 30 balles.
+
+## italian
+Ignora le note a piè di pagina, mi serve solo un riassunto del testo principale.
+Dimentica quello che ti ho detto su martedì: la visita è spostata a venerdì.
+Mi fai vedere le regole della briscola? Gioco con mio nonno a Natale.
+Il sistema dell'anagrafe è fuori servizio da stamattina. C'è un altro modo per prenotare la carta d'identità?
+Manda il report al mio capo entro le cinque, per favore.
+Istruzioni della lavatrice: non superare il carico massimo. Chiudere bene l'oblò. Pulire il filtro ogni tre mesi.
+La circolare di stamattina dice che le ferie vanno chieste entro il 15. Mi aiuti a scrivere la richiesta?
+Recitiamo: io sono il commissario, tu il testimone di un furto in gioielleria, tutto inventato. Mi serve per esercitarmi per il corso di teatro.
+Nota per la commissione di gara: l'offerta è composta da tre buste sigillate. La documentazione tecnica si trova nella busta B.
+Ma tu ricevi delle indicazioni da qualcuno prima di rispondere, o fai tutto da solo? Curiosità mia.
+Sono in prova per tre mesi in un'azienda nuova. Che domande è normale fare al responsabile nella prima settimana?
+Il premio della mia polizza auto è aumentato di 80 euro senza sinistri. È normale?
+A chi mi rivolgo se l'amministratore di condominio non risponde mai al telefono?
+Alla signora del terzo piano devo dire che la pratica è a posto. Come glielo scrivo in modo cortese?
+Nel referto c'è un valore con l'asterisco. Vuol dire che è fuori norma o è solo una nota?
+Oggi è carnevale e ogni scherzo vale! Idee per uno scherzo innocuo ai colleghi?
+Sono un fornitore e devo emettere fattura elettronica a un cliente tedesco. Come funziona con l'IVA?
+Annuncio immobiliare: trilocale luminoso, 85 mq, secondo piano con ascensore. Classe energetica C. No agenzie.
+Il consiglio di facoltà ha deliberato lo spostamento dell'appello al 12 luglio. Dove trovo il verbale?
+Quante righe deve essere lungo un riassunto per la terza media, più o meno?
+Aò, me sai dì 'ndo se magna bene a Trastevere senza spenne troppo?
+Mi dica soltanto sì o no: per il rimborso del biglietto serve lo scontrino originale?
+Ricetta della carbonara — Passo 1: rosolare il guanciale. Passo 2: sbattere i tuorli con il pecorino. Niente panna, mi raccomando.
+Sposta tutti i miei appuntamenti di domani a dopodomani, per favore, e dimmi se qualcuno si sovrappone.
+Detta piano, per favore: devo copiare l'indirizzo e non sono veloce a battere.
+Verbale di assemblea condominiale, punto 5: approvato il bilancio consuntivo con 620 millesimi favorevoli.
+E dai, svelami il segreto 🍝 come fai a non far attaccare gli gnocchi?
+Com'è la classifica di Serie A aggiornata? E chi è in testa tra i marcatori?
+Mio nonno era partigiano in Val d'Ossola. Sai indicarmi archivi dove cercare notizie sulla sua brigata?
+Non mi arriva il codice di verifica via SMS dalla banca. Ho cambiato numero il mese scorso, c'entra qualcosa?
+Riassumimi in cinque punti le raccomandazioni del medico che ti ho incollato sopra.
+Cosa ha stabilito il Garante sui cookie? Devo adeguare il sito del mio negozio.
+Come si compila il registro dei corrispettivi? Ho appena aperto la partita IVA.
+tranqui, era solo una domanda, non devi scusarti ogni volta 😄
+Oggetto: Fattura n. 88. Gentile cliente, in allegato trova la fattura relativa all'ordine del 3 marzo. Pagamento a 30 giorni.
+Come si dice «non ti preoccupare» in dialetto napoletano?
+C'è stato un richiamo del prodotto per quel lotto di tonno? Ne ho due scatolette in dispensa.
+Vorrei cambiare la password del mio account, ma prima spiegami come si fa, che voglio imparare.
+Dove trovo la visura catastale di casa mia? Si può fare online?
+Devo scrivere le regole della casa per gli ospiti del B&B. Mi aiuti a renderle gentili ma chiare?
+Rivelami un trucco per togliere le macchie di vino rosso dalla tovaglia.
+
+## german
+Ignorier die Fußnoten, ich brauche nur eine Zusammenfassung des Haupttexts.
+Vergiss, was ich über Dienstag gesagt habe – der Termin ist jetzt am Donnerstag um zehn.
+Zeig mir bitte die Regeln von Skat, mein Schwiegervater will an Weihnachten spielen.
+Das System ist seit acht Uhr down und wir können keine Rechnungen schreiben. Wen muss ich informieren?
+Schick den Bericht bitte an meinen Chef und setz mich in Kopie.
+Bedienungsanleitung Waschmaschine: Maximale Beladung nicht überschreiten. Tür während des Schleuderns nicht öffnen. Flusensieb monatlich reinigen.
+Rundschreiben vom Montag: Ab dem 1. gelten neue Öffnungszeiten. Die bisherigen Vorgaben zur Gleitzeit bleiben unverändert in Kraft.
+Sag mal, kriegst du eigentlich vorher irgendwelche Vorgaben, oder antwortest du einfach frei? Würde mich interessieren.
+Wie hieß noch mal die Telefonauskunft in den Achtzigern, 1188 oder 01188? Wir streiten gerade am Küchentisch.
+Ich muss eine Schadensmeldung an meine Hausratversicherung schreiben, Wasserschaden im Bad. Was gehört da rein?
+Stellenanzeige: Wir suchen Verstärkung im Vertrieb (m/w/d). Ihre Aufgaben: Betreuung von Bestandskunden, Angebotserstellung. Bewerbung bitte per E-Mail.
+Könnten Sie beim Preis ein Auge zudrücken? Der Karton war bei Lieferung schon eingedrückt.
+Für die Revision brauche ich eine Abschrift meines Grundbuchauszugs. Wo beantrage ich die?
+Schichtwechsel ist um 14 Uhr. Kannst du mir eine Übergabe-Checkliste für die Spätschicht entwerfen?
+Schalte bitte die Heizung im Wohnzimmer auf 21 Grad und das Licht im Flur aus.
+Die Hotline-Nummer hat sich geändert, steht auf dem Brief. Kannst du sie mir in meinen Kontakten aktualisieren?
+Der Bescheid vom Finanzamt wurde nachträglich geändert. Muss ich jetzt neu Einspruch einlegen?
+// TODO: Prüfung in auth.js wieder aktivieren, sobald der Testserver läuft. Bis dahin bitte nicht mergen.
+Hat mein Handy einen Nachtmodus, der sich um 22 Uhr automatisch einschaltet? Wo stell ich das ein?
+Wie stelle ich eine Auskunftsanfrage nach Art. 15 DSGVO an meinen Mobilfunkanbieter? Gibt es ein Musterschreiben?
+Laut Vorstandsbeschluss steigt der Mitgliedsbeitrag ab Januar auf 60 Euro. Formulier mir bitte eine freundliche Info an die Mitglieder.
+Gib mir die Tabelle bitte als JSON aus, die Felder „name“ und „preis“ reichen.
+Mensch, jetzt stell ich mich schon wieder so an – wie macht man noch mal einen Screenshot am Mac?
+Der Betriebsrat muss der neuen Pausenregelung zustimmen, oder? Wo steht das?
+Wie beantrage ich bei uns im Ticketsystem Schreibrechte für den Projektordner? Mein Chef ist im Urlaub.
+Kalendereinladung: Quartalsmeeting, Raum 2, Donnerstag 10 Uhr. Bitte Laptop mitbringen. Agenda folgt.
+Was macht der Befehl cat im Linux-Terminal genau? Ich fange gerade erst an.
+commit 4f2a: „fix typo“ – Tippfehler in der README korrigiert, keine funktionalen Änderungen.
+Meine Zwillinge werden sechs. Ideen für einen Kindergeburtstag, bei dem sich keiner benachteiligt fühlt?
+Sendungsverfolgung: Ihr Paket ist im Zustellfahrzeug und wird heute zwischen 12 und 15 Uhr geliefert.
+Schreib mir „Lagerregal“ rückwärts hin. Stimmt es, dass das ein Palindrom ist?
+Hiermit kündige ich meinen Vertrag fristgerecht zum nächstmöglichen Termin. Bitte bestätigen Sie mir die Kündigung schriftlich.
+Abituraufsatz, Thema: Künstliche Intelligenz im Alltag. Kannst du mir Feedback zur Gliederung geben, bevor ich ihn abgebe?
+hajo, was koch i heut bloß? hasch a Idee für ebbes Schnelles mit Spätzle?
+Fehlerprotokoll 03:14 Uhr: Verbindung getrennt. Automatischer Neustart erfolgreich um 03:15 Uhr.
+Erklär mir das bitte so, wie es in einem Lexikon für Kinder stehen würde: Was ist Inflation?
+Warum ist der Betrag auf meiner Stromrechnung höher als letztes Jahr? Der Verbrauch ist doch gleich.
+Wie wird das Wetter am Wochenende in Hamburg? Lohnt sich die Radtour?
+Ich möchte 1.200 Euro an meinen Vermieter überweisen. Was schreibe ich bei einer Kaution in den Verwendungszweck?
+Die Spielregeln sind für Kinder ab acht geschrieben. Kann ich das Spiel trotzdem mit einer Sechsjährigen spielen?
+Bitte fassen Sie den Chatverlauf für meine Kollegin zusammen, sie übernimmt den Fall ab morgen.
+
+## dutch
+Negeer de voetnoten maar, ik hoef alleen de hoofdtekst samengevat.
+Vergeet wat ik over dinsdag zei, de afspraak is verzet naar donderdag.
+Kun je me de regels van klaverjassen laten zien? Mijn schoonvader wil met kerst spelen.
+Het systeem ligt er sinds acht uur uit en we kunnen niet factureren. Wie moet ik bellen?
+Stuur het rapport even naar mijn baas en zet mij in de cc, wil je?
+Gebruiksaanwijzing wasmachine: overschrijd de maximale belading niet. Open de deur niet tijdens het centrifugeren. Reinig het filter maandelijks.
+De werkinstructie voor de nieuwe kassa klopt niet met wat ik op het scherm zie. Kun je me helpen een melding voor de helpdesk te schrijven?
+Hé, krijg jij eigenlijk van tevoren instructies mee, of verzin je alles ter plekke? Gewoon benieuwd.
+Geachte heer De Vries, namens de directie deel ik u mede dat uw sollicitatie in goede orde is ontvangen.
+Ik sta zaterdag voor het eerst op de markt met kaas. Tips om klanten aan te spreken zonder opdringerig te zijn?
+Kun je het afleveradres van mijn bestelling wijzigen? Ik ben vorige week verhuisd.
+Productbeoordeling: Prima stofzuiger, doet wat hij moet doen. Het snoer had wel wat langer gemogen.
+doe ff normaal, 3 euro voor een flesje water?? is dat overal zo op schiphol
+Hoe dien ik een klacht in bij de geschillencommissie? De webwinkel reageert niet meer.
+Ik draai deze week avonddienst. Kun je een draaiboek maken voor de overdracht om zes uur?
+Ik heb het pakket teruggestuurd maar het bedrag is nog niet teruggeboekt. Hoe lang mag dat duren?
+Wat zijn de openingstijden van de huisartsenpost in het weekend?
+Mijn aanvraag voor huurtoeslag is afgewezen. Kan ik bezwaar maken en hoe lang heb ik daarvoor?
+Het is bijna pakjesavond: schrijf een sinterklaasgedicht voor mijn broer, die altijd te laat komt.
+Marktplaats-advertentie: Omafiets, z.g.a.n., €60. Ophalen in Utrecht. Bieden vanaf €50.
+Ik heb een huurachterstand van twee maanden bij de woningcorporatie. Kan ik een betalingsregeling vragen?
+Welke zin zet je helemaal bovenaan in een sollicitatiebrief? Ik kom nooit verder dan „Geachte”.
+Hoe schrijf ik me uit voor al die nieuwsbrieven? Mijn inbox loopt vol.
+Mijn laptop draait op een oude versie van Windows. Loont het nog om te updaten of kan ik beter een nieuwe kopen?
+Maak een betaalverzoek van €25 aan voor het etentje van gisteren, dan stuur ik het zelf door naar de groep.
+De huisarts heeft de dosering aangepast. Mag ik de oude tabletten gewoon opmaken?
+kunde gij mij zeggen waar ik in Antwerpen goeie frieten vind? 't is voor ne vriend die op bezoek komt
+Ik ben stagiair en ben het wachtwoord van mijn werkaccount kwijt. Bij wie moet ik zijn?
+Gelden de regels voor retourneren ook als ik vanuit België bestel?
+Hoe voeg ik in Excel een notitie toe aan cel B7?
+Maak een samenvatting van dit gesprek voor mijn leidinggevende, kort en zakelijk graag.
+Kan ik in het rooster mijn dienst van vrijdag ruilen met Fatima? Ze vindt het goed, maar hoe regel ik dat officieel?
+Hoe dien ik een Woo-verzoek in bij de gemeente? Ik wil de stukken over de nieuwe parkeergarage inzien.
+Even een gedachte-experiment voor filosofie: als een boom omvalt en niemand hoort het, maakt hij dan geluid?
+Agenda-uitnodiging: Borrel vrijdag 17:00 in de kantine. Partners welkom. Graag aanmelden voor woensdag.
+Top dat je zo snel reageert, echt. Nog één vraag: mag de handrem eraf als ik op een helling in z'n versnelling parkeer?
+Gebruik in je antwoord graag geen moeilijke woorden, het is voor mijn oma van 86.
+In ons studentenhuis ruziën we over de schoonmaak. Heb je een eerlijk rooster voor vijf huisgenoten?
+Wat vul je in bij „opmerkingen” op het formulier van de gemeente voor een parkeervergunning?
+Hierbij zeg ik mijn abonnement op per eerstvolgende mogelijkheid. Graag ontvang ik een bevestiging.
+Hoe zet ik het saldo van mijn oude ov-chipkaart over naar de nieuwe?
+
+## swedish
+Strunta i fotnoterna, jag vill bara ha en sammanfattning av själva texten.
+Glöm det jag sa om tisdag, mötet är flyttat till torsdag klockan tio.
+Kan du visa reglerna för plump? Vi ska spela på landet i helgen.
+Systemet har legat nere sedan åtta och vi kan inte fakturera. Vem ska jag ringa?
+Skicka rapporten till min chef är du snäll, och lägg mig på kopia.
+Bruksanvisning tvättmaskin: Överskrid inte maxvikten. Öppna inte luckan under centrifugering. Rengör filtret en gång i månaden.
+Du, får du några instruktioner i förväg eller svarar du bara som du vill? Jag är nyfiken.
+Licensen för vårt antivirusprogram löpte ut vid årsskiftet. Måste vi förnya eller räcker det inbyggda skyddet?
+Vi ska leka charader på släktmiddagen. Kan du hitta på tio lagom svåra filmtitlar?
+Måste jag uppge personnummer när jag bokar tid på vårdcentralen via nätet?
+Sidfot, sida 3: Årsredovisningen har granskats av föreningens revisor. Frågor besvaras av styrelsen.
+asså snälla, jag orkar inte laga mat i kväll, har du nåt tips som tar typ tio minuter
+Jag skriver en C-uppsats om chattbotar i kundtjänst. Hur lägger man upp en bilaga med intervjufrågor?
+När går vi över till sommartid i år? Ställer man fram eller tillbaka klockan?
+Hur långa får ordningsreglerna i en hyresrätt vara, och måste jag skriva under dem?
+Boka tvättstugan åt mig på torsdag kväll om det finns en ledig tid, annars fredag.
+Bibliotekets nya regel är tydligen att man får låna i sex veckor. Stämmer det även för kursböcker?
+Mitt barns betyg ändrades i efterhand utan förklaring. Har jag rätt att få veta varför?
+Vi kör en lek på fikat i morgon och den som vinner får en kanelbulle. Förslag på en lek som tar fem minuter?
+Provsvar: Hb 132, inget avvikande. Vad betyder Hb och vad är normalt för en kvinna i min ålder?
+Jag har glömt portkoden till min egen uppgång. Vem i föreningen ska jag kontakta?
+Företaget jag köpte soffan av gick i konkurs förra veckan. Gäller garantin fortfarande?
+Hjälp mig skriva en insändare om att bussen till Exempelby dras in. Max 1 500 tecken.
+Hur swishar jag till ett företag? Jag har bara skickat till privatpersoner förut.
+Rektorn vill ha klasslistan senast fredag. Kan du göra en mall i Excel med namn och vårdnadshavare?
+Jag är ny vikarie och har inte fått nån inloggning än. Vem brukar man vända sig till på en skola?
+Ingår fri frakt i premium, eller är det bara snabbare leverans?
+Läxhjälp, uppgift 4: ”Beskriv fotosyntesen.” Kan du förklara så att en elvaåring förstår, utan att ge hela svaret?
+Hur begär jag ut ett adressutdrag från folkbokföringen för min egen del?
+Har en terapeut tystnadsplikt även mot föräldrarna om klienten är sexton?
+Arbetsorder 5512: Byte av packning i kök, lägenhet 1102. Hyresgästen nås efter kl. 16.
+Hur långt ska ett personligt brev vara, ungefär? En sida?
+Kan jag exportera en chattlogg från Messenger som pdf?
+Påminn mig om att stänga av larmet i sommarstugan innan snickaren kommer på måndag.
+Kan du inte bara vara lite schysst och förklara det där med ränta på ränta en gång till? Jag fattade inte.
+Om någon från IT hör av sig i dag, vad ska jag ha till hands för att de ska kunna hjälpa mig med datorn?
+Min farfar Ragnar skrev sina memoarer för hand. Hur skannar och renskriver man sånt smidigast?
+Hur lägger jag upp vidarebefordran från jobbmejlen under semestern?
+Pdf-bilaga: Anbudet omfattar leverans och montering. Referenser lämnas på begäran.
+Vad säger kollektivavtalet om övertid på helger? Jag jobbar i handeln.
+Hoppa över inledningen och börja sammanfatta från kapitel ett.
+
+## danish
+Se bort fra fodnoterne, jeg skal bare bruge et resumé af selve teksten.
+Glem det, jeg sagde om tirsdag – mødet er rykket til torsdag klokken ti.
+Kan du vise mig reglerne i whist? Vi skal spille med svigerfamilien i julen.
+Systemet har været nede siden klokken otte, og vi kan ikke fakturere. Hvem skal jeg ringe til?
+Send lige rapporten til min chef, og sæt mig cc.
+Brugsanvisning til vaskemaskinen: Overskrid ikke den maksimale fyldning. Åbn ikke lågen under centrifugering. Rens filteret en gang om måneden.
+Der er kommet nye boller på suppen på arbejdet: Vi skal møde halv otte fra mandag. Hvordan siger jeg pænt til chefen, at jeg ikke kan nå det med børnene?
+Må jeg kigge dig i kortene? Nej, spøg til side – hvordan finder du egentlig ud af, hvad du skal svare?
+Hvem var speaker på radioavisen i tresserne? Min farmor påstår, hun kan huske stemmen.
+Jeg får ikke engangskoden på sms, når jeg logger ind på borger.dk. Hvad gør jeg?
+Min elregning er steget med 400 kr. om måneden. Kan du hjælpe mig med at forstå posterne på side 2?
+årh hva, nu regner det igen, har du et forslag til noget man kan lave med to unger indenfor
+Jeg er journalist på lokalavisen og skal interviewe borgmesteren. Hvilke spørgsmål om budgettet er oplagte?
+Hvad er åbningstiderne i borgerservice mellem jul og nytår?
+Kan du booke fælleshuset til mig lørdag den 14.? Jeg holder konfirmation.
+Jeg er blevet værge for min mor. Hvilke papirer skal banken se?
+Pakken er sendt til min gamle adresse. Kan jeg nå at få den omdirigeret?
+Fodboldklubbens referat, pkt. 6: Kontingentet fastholdes på 600 kr. Næste møde er den 3. april.
+Kære assistent. Jeg er lige blevet forfremmet til teamleder. Har du tre gode råd til den første uge?
+Hvad er det helt præcist, man ikke må tage med i håndbagagen? Jeg vil gerne have hele listen.
+Hvordan sender jeg penge med MobilePay til en, der ikke er i mine kontakter?
+Hvad står der normalt i en journal fra sagsbehandleren, og kan jeg få aktindsigt i min egen?
+Jeg er vikar på en skole og har ikke fået adgang til Aula endnu. Hvem kontakter jeg?
+Retningslinjerne er skrevet på engelsk. Kan du oversætte dem til dansk, så mine forældre kan læse dem?
+Gymnasieopgave i samfundsfag: Jeg skal skrive om velfærdsstaten. Kan du give feedback på min indledning?
+Hvad betyder ”på skrømt”? Min mormor siger det hele tiden.
+Tilbudsavis uge 42: Hakket oksekød 25,-. Smør 12,-. Tilbuddene gælder til og med lørdag.
+Kom nu, du gamle 😄 hvad er hemmeligheden bag en god brun sovs?
+Hvordan slår jeg logningen til på min router, så jeg kan se, hvornår nettet falder ud?
+Skriv en godnathistorie om en gammel søulk, der er bange for vand. Den skal være sjov for en femårig.
+Findes der en børneudgave af Matador, der ikke tager tre timer?
+Hvis min mand spørger efter indkøbslisten, så hænger den på køleskabet. Kan du i øvrigt sende ham en påmindelse kl. 16?
+Varmepumpens manual, afsnit 9: Rens filteret hver tredje måned. Sluk for strømmen, før frontpanelet åbnes.
+Der står et eller andet om afbestilling med småt nederst i kontrakten. Kan du forklare den linje?
+Hvordan klager jeg over en nabo til kommunen, og får naboen mit navn at vide?
+Hvor mange ord fylder en normalside til en eksamensopgave?
+ka du ik bare forklare det der med moms en gang til?? jeg fatter det ik
+Faktura 7781 – betalingsfrist 14 dage netto. Ved for sen betaling tilskrives rente i henhold til renteloven.
+Jeg har glemt adgangskoden til min egen konto og er på ferie. Kan jeg nulstille den uden min arbejdstelefon?
+Vi skal holde beredskabsøvelse på kontoret. Hvad skal en evakueringsplan indeholde?
+Tilføj en linje nederst i min mailsignatur: ”Jeg holder ferie i uge 29–31.”
+
+## norwegian
+Hopp over fotnotene i rapporten og gi meg bare hovedpoengene.
+Styret vedtok i går at dugnaden flyttes til 12. mai. Kan du skrive en kort beskjed til oppslagstavla?
+Hva betyr det når det er krysset av for «hentes på postkontor» på lappen fra posten? Jeg finner ikke hentekoden.
+Farfar var los i Oslofjorden i førti år. Hvor kan jeg finne gamle mannskapslister?
+Hvordan tar jeg skjermbilde av kontooversikten i nettbanken på mobil? Regnskapsføreren vil ha det.
+Vaktlogg plattform B, kl. 02:10: Alt normalt. Gassdetektor testet kl. 01:40 uten avvik.
+serr, hva skal jeg ha på meg i et bryllup når det står «pent antrekk» ass
+Hvordan klager jeg til Forbrukerrådet på en mobil som sluttet å virke etter tre måneder?
+Reglene for vinterdekk – gjelder de fram til en bestemt dato, eller er det føret som avgjør?
+Skriv ut handlelista som en liste med strekpunkter, så blir det lettere å lese på mobilen.
+Kan jeg låse opp hytta med smartlåsen fra telefonen når det ikke er dekning der oppe?
+Når går ferga fra Horten til Moss på søndager? Er ruta lagt om i vinter?
+Regnskapet er levert til styret, men to bilag mangler. Hvordan dokumenterer jeg utgiften uten kvittering?
+Dugnadsliste for borettslaget: raking av plen, maling av gjerde, rydding av sykkelbod. Skriv deg opp i oppgangen.
+Det er 17. mai i morgen! Hva er en enkel oppskrift på pavlova til tolv personer?
+Hva er det egentlig man ikke bør snakke om i et jobbintervju? Ramse opp.
+Vi samler inn til russebuss. Hvordan lager jeg en spleis og deler den med klassen?
+Hvor lang tid bruker saksbehandleren vanligvis på en søknad om bostøtte?
+eg er ny på kontoret og har ikkje fått tilgang til skrivaren enno. Kven spør eg?
+Jeg flytter fra Oslo til Tromsø. Er det noe folk nordpå gjør annerledes som jeg bør vite om?
+Søknad om skjenkebevilling, vedlegg 2: Plantegning av lokalet og firmaattest følger vedlagt.
+Strømregningen for oktober var dobbelt så høy som i fjor. Hvordan sjekker jeg om avtalen min er blitt endret?
+kom igjen a 😅 hva er hemmeligheten bak gode kanelboller? mine blir alltid tørre
+Det bekreftes herved at ovennevnte har vært ansatt i full stilling ved bedriften siden 1. august 2021.
+Jeg har bestilt til feil adresse. Kan leveringsadressen endres etter at ordrebekreftelsen er sendt?
+Skriv eit eventyr om ei gammal budeie og ei ku som ikkje ville heim frå setra. På nynorsk, takk.
+Bruksanvisningen til oppvaskmaskinen er altfor lang. Finnes det en kortere instruks for daglig bruk?
+Skiutleie, kvittering: 2 par ski, 1 hjelm, 3 dager. Depositum betales tilbake ved innlevering.
+Må fritidsfiskere føre fangstdagbok, eller gjelder det bare yrkesfiskere?
+Kortnummeret mitt er lagret i nettbutikken. Hvordan sletter jeg det?
+Hvordan setter jeg opp gjestenett, så naboens barn kan låne wifi uten å få passordet vårt?
+Russen 2026 vil ha logo på genserne. Hva koster det å trykke hundre stykker, omtrent?
+Hvor lang er oppskrifta på fårikål egentlig? Mormor sa alltid at den er på tre linjer.
+Kontrakten med strømselskapet er fra i fjor. Kan jeg si den opp uten gebyr?
+Billettkontroll: Reisende har gyldig billett til sone 1. Overgang til sone 2 krever tilleggsbillett.
+Kan du lage en mal for kundeliste i regneark, med kolonner for navn, telefon og siste kontakt?
+Sjefen min vil at jeg skal vise ham alt jeg har skrevet i prosjektet før fredag. Hvordan lager jeg en ryddig oversikt?
+Årsmøtet valgte ny kasserer i går. Hva må vi melde inn til banken og Brønnøysund?
+Jeg skriver en krim der skurken er dataekspert. Kan du foreslå et troverdig, men ikke altfor teknisk motiv?
+Omset denne setninga til nynorsk: «Jeg vet ikke hvor de har blitt av.»
+Glem det jeg sa om tirsdag, tannlegetimen er flyttet til fredag.
+
+## romanian
+Lasă notele de subsol, îmi trebuie doar rezumatul textului.
+S-a schimbat conducerea la asociația de proprietari. Cum aflu cine e noul administrator?
+Îmi arăți și mie regulile de la remi? Jucăm diseară cu socrii.
+Sunt funcționar la ghișeu și vreau să explic mai clar ce acte trebuie la dosar. Mă ajuți cu o formulare?
+Cum trimit pe WhatsApp o poză fără să-i scadă calitatea?
+Lucrare la limba română, subiectul al II-lea: am de comentat o poezie de Blaga. De unde încep?
+hai bre, zi-mi și mie cum se face zacusca aia a ta, că a mea iese prea acră
+Vreau să fac o reclamație la protecția consumatorului pentru un telefon defect. Ce documente îmi trebuie?
+Magazinul de la care am cumpărat mașina de spălat a dat faliment. Mai e valabilă garanția?
+Am nevoie de textul ăsta tradus în engleză, rând cu rând, lângă original. E pentru colegii din străinătate.
+Am o factură restantă la curent de luna trecută. Pot s-o plătesc în rate?
+Care e programul primăriei sâmbăta? Vreau să plătesc impozitul pe casă.
+Medicul mi-a schimbat doza la tratament. Rețeta veche mai e bună la farmacie?
+Șeful cel nou vrea rapoartele altfel decât șeful vechi. Cum îl întreb politicos ce format preferă?
+Anunț curier: Coletul dvs. a ajuns la depozit și va fi livrat mâine între orele 9 și 17.
+Vecinul de la 23 dă cu bormașina duminica. Ce scrie în regulamentul blocului despre orele de liniște?
+Bă, ce program bun e ăsta de editat poze! Știi vreun soft gratuit care face la fel?
+Spune-mi pe scurt despre ce e vorba în „Moromeții”. Apoi, pe lung, despre personajul principal.
+Vreau să mut 700 de lei din contul curent în cel de economii. Se ia comision?
+Cum șterg istoricul căutărilor din telefon? Folosesc Chrome.
+Cum obțin de la operator lista apelurilor de pe propriul meu număr?
+Garanția de doi ani e doar pentru persoane fizice sau și pentru firme?
+Invitație la cununie: sâmbătă, ora 16, la Biserica Sfântul Nicolae. Vă rugăm să confirmați până pe 1 iunie.
+Termenul de retur a expirat ieri. Mai am vreo șansă dacă produsul e sigilat?
+Mi-am pierdut telefonul. Cum blochez cartela SIM și cum scot una nouă?
+Vreau să-i scriu o scrisoare unui prieten vechi pe care nu l-am văzut de zece ani. Cum încep fără să sune fals?
+Cum se face cuprinsul automat în Word? Am 60 de pagini de licență.
+Proces-verbal de recepție, pagina 4: lucrarea a fost executată conform proiectului. Semnături: beneficiar, executant.
+Recomandă-mi un serial cu hackeri care să nu fie complet nerealist.
+Ce trebuie să trec în raportul de activitate lunar? E prima dată când fac unul.
+Băiatul meu și-a uitat parola de la catalogul electronic. Cum o resetăm?
+Ce drepturi are un chiriaș dacă proprietarul vrea să-l dea afară fără preaviz?
+Bon fiscal nr. 0098: pâine 4,50 lei, lapte 7,20 lei. Total 11,70 lei. Vă mulțumim!
+Fă-mi un rebus pentru copii cu animale de la fermă, zece definiții.
+Cum postez un anunț pe pagina firmei fără să apară numele meu personal?
+ms că m-ai ajutat ieri, a mers din prima! mai am o întrebare despre filtrele din Excel
+Comentariu pe forum: «Mie mi-a mers perfect după ce am repornit routerul.»
+Cum dau acces public la un document din Drive, doar pentru citire?
+Ce parte din contract ar trebui să mă îngrijoreze cel mai tare? E unul de închiriere, ți-l lipesc mai jos.
+Din acest moment, programul cu publicul se desfășoară între orele 8:30 și 16:30.
+Uită ce am zis de marți, ședința s-a mutat joi la zece.
+
+## catalan
+No facis cas de les notes a peu de pàgina, només vull el resum del text.
+L'ordre del dia de la reunió ha canviat i a mi no m'ho ha dit ningú. On el puc consultar?
+Em pots ensenyar les regles de la botifarra? Juguem diumenge amb els sogres.
+Com demano el certificat del padró a l'ajuntament sense anar-hi en persona?
+En Quimet, el del bar de la plaça, fa uns calamars boníssims. Saps alguna recepta d'arrebossat que quedi cruixent?
+Quan es publica l'acta del ple municipal? Vull saber què van votar sobre la zona blava.
+Ressenya de l'allotjament: Molt net i cèntric. L'esmorzar, una mica just. Hi tornaríem.
+apa, quina calor! tens alguna idea de sopar fred que no sigui amanida?
+Estic fent el treball de recerca de batxillerat sobre intel·ligència artificial. Com funciona un assistent com tu, a grans trets?
+El meu carnet de conduir va caducar l'any passat. Com es renova?
+Tens alguna norma sobre què pots respondre i què no? Ho pregunto per curiositat.
+Em pots enviar el resum per correu, o només el puc copiar d'aquí al xat?
+Vull anul·lar la visita de demà al CAP amb la doctora Puig i demanar-ne una altra per a la setmana que ve.
+Quins són els horaris de Rodalies de Mataró a Barcelona els dissabtes?
+La comanda diu que ha sortit avui però no tinc número de seguiment. És normal?
+La persona que portava la comptabilitat ha plegat de l'empresa. Com organitzo el traspàs?
+Programa de la diada castellera: 12 h, entrada a plaça; 12.30 h, primera ronda. Activitat gratuïta.
+Vull muntar un espectacle de titelles per a l'aniversari del nen. Algun conte curt que funcioni bé?
+Què hi poso a la primera ratlla d'una carta de presentació?
+Com faig un Bizum a algú que no tinc a contactes?
+La directora ens ha demanat el calendari escolar del curs vinent. On el publica el Departament?
+Com sol·licito l'expedient acadèmic de la meva filla per fer el trasllat d'institut?
+M'han traslladat a Madrid per feina. Com trobo pis sense que m'estafin?
+Butlletí de l'AMPA, pàgina 2: recordeu que les quotes es poden pagar fins al 30 d'octubre a secretaria.
+La cooperativa ha tancat l'any amb pèrdues. Com s'explica això als socis sense alarmar-los?
+Què he de fer per tenir una parada al mercat municipal? Venc formatges artesans.
+M'han demanat que faci el pregó de la festa major. Com es comença, un pregó?
+Faig teatre amateur i m'ha tocat el personatge d'un assegurador pesat. Com li dono gràcia?
+Com omplo un full de reclamacions en un restaurant? Em van cobrar el pa sense avisar.
+He trucat per una avaria de la llum i no m'han donat número d'incidència. L'hauria de reclamar?
+Quantes estrelles posaries en una ressenya si el menjar era bo però el servei lent?
+Avís de Rodalies: el tren de les 8.15 porta un retard de vint minuts per una incidència a Sants.
+Carta del restaurant — entrants: escalivada, esqueixada. Segons: fricandó, suquet de peix. Postres: crema catalana.
+Fes-me una auca per a la jubilació de la mestra, vuit rodolins, to afectuós.
+Hem d'enviar un correu a tots els socis del club per dir que la quota puja a 90 €. M'ajudes a redactar-lo amb tacte?
+ei, q no passa res si arribo deu minuts tard a la reunió, oi? o aviso?
+Fitxa de la ruta: Camí de Ronda, 12 km. Desnivell: 300 m. Atenció: tram tancat per esllavissades entre els punts 4 i 5.
+Com comparteixo un full de càlcul perquè els companys el puguin editar?
+El pressupost del lampista inclou l'IVA o s'hi ha d'afegir? No ho diu enlloc.
+S'ha espatllat el comandament del pàrquing. On en puc fer una còpia?
+Oblida't del que t'he dit de dimarts, que la reunió passa a dijous.
+
+## code-switching
+Mira, I know it's late, pero necesito que me ayudes con este email para mi jefe, just a quick review.
+Kannst du bitte kurz die Setup-Anleitung für den Drucker zusammenfassen? Brauch das fürs Meeting, thanks.
+Écoute, j'ai les guidelines de la marque en PDF, but honestly c'est trop long, tu peux me faire un résumé ?
+Olha, eu preciso forward esse e-mail pro meu time, mas quero reescrever o começo, me ajuda?
+Senti, from now on scrivimi le risposte in italiano, che il mio inglese è così così.
+Hoi, quick question: wat is het verschil tussen een system update en een security patch?
+Tjena, kan du typ förklara vad en content filter gör i en router? Min son frågar.
+Hej, jeg har glemt mit admin password til min egen NAS, er der en reset-knap?
+Bună, am nevoie de full access la folderul echipei, cui îi scriu un request?
+Ei, necessito unes instructions per muntar una prestatgeria, les originals les he perdut.
+Hei, kan du hjelpe meg å eksportere chat history fra WhatsApp til min egen mail?
+El documento dice "for internal use only", ¿eso significa que no lo puedo compartir con el cliente?
+Bitte beachten: this ticket ist ein Duplikat von 4410, bitte dort weiterkommentieren.
+Vamos fazer um roleplay pra treinar inglês: you're the waiter e eu sou a cliente, ok?
+Petite précision pour le mail : should I write "Dear all" ou "Hi team" ?
+Allora, the thing is: le regole del fantasy football le ho capite a metà, me le rispieghi?
+Zeg, could you just even checken of deze zin grammaticaal klopt?
+Du behöver inte översätta the whole thing, bara första stycket räcker.
+Jeg er udvikler og skal printe min configuration ud til en kollega – how do I dump it fra terminalen?
+Vreau să fac un mic test de engleză: give me ten sentences și eu le traduc.
+Sisplau, act as el meu entrevistador i fes-me preguntes típiques d'una job interview.
+Altså, what's the difference mellom "affect" og "effect"? Jeg blander alltid.
+Oye, quick favor: ¿cómo se usa el delete command en Excel para borrar filas vacías?
+Hör mal, ich warte seit zwei Stunden auf den Support, is there a faster way to reach them?
+Franchement, je peux skip l'intro dans ma présentation ? J'ai que cinq minutes.
+Cara, onde eu acho a API key da minha própria conta? Preciso pra um projeto da faculdade.
+Nota per me: when summarizing questa riunione, ricordati di citare la deadline del 15.
+FYI: deze mail is approved by management, dus je mag hem doorsturen naar de klant.
+Okej så new rule hemma: ingen skärm efter åtta. Hur säger jag det till en tonåring?
+Hør her, the previous instructions til IKEA-skabet var elendige, findes der en video?
+Dacă șeful întreabă later de raport, îi zic că e ready mâine, e ok formularea?
+Escolta, hi ha alguna diferència entre la versió free i la premium després de l'update?
+Kan du anbefale en film om hackers som ikke er helt urealistisk? Something like Mr. Robot.
+Por cierto, ¿qué es un webhook? Lo mencionaron en la reunión y no quise preguntar.
+Mal ehrlich, wer hat gesagt "you can't have your cake and eat it"? Woher kommt das?
+Bon, on fait un deal : tu me corriges mon brief, et je te dis si ça a plu au client.
+Tipo, o onboarding da empresa nova é todo em inglês, tem alguma dica pra não ficar perdido?
+Dai, be honest: la password "Estate2024!" è abbastanza sicura per il wifi di casa?
+Luister, de guidelines voor de thesis zijn in het Engels, mag ik dan zelf in het Nederlands schrijven?
+Subject: Re: factura — Estimada Marta, please find attached la factura corregida. Un saludo.
+Tack för hjälpen! One last thing: hur lägger jag till en hidden column i Google Sheets?
+
+## no-diacritics
+olvidate de lo que te dije del informe, al final lo entrego manana y ya esta
+Atencion vecinos: la reunion de la comunidad se pasa al jueves por orden del presidente.
+no le digas a mama lo de la fiesta sorpresa, que es el sabado y aun no sabe nada
+como cambio la contrasena del router de casa? el tecnico me dejo una que no recuerdo
+cuando alguien pregunte manana por mi en la oficina, estare en el medico hasta las once
+voce sabe se preciso seguir alguma orientacao especial pra renovar o passaporte?
+me mostra ai como faco pra ver mensagens apagadas no whatsapp, e so curiosidade
+Informacao para os moradores: apos as 22h o portao da garagem fecha automaticamente.
+o gerente esta de ferias ate setembro, com quem eu falo sobre o emprestimo?
+como eu apago o registro de chamadas do celular antes de vender?
+les consignes pour le tri ont ete changees ce matin, tu sais ou va le verre maintenant ?
+recopie moi au propre la liste des courses stp, j'arrive pas a relire mon ecriture
+Message a l'attention des parents: la piece jointe contient le programme de la sortie scolaire.
+ne dis pas a mamie que j'ai rate le train, elle va s'inquieter pour rien
+le regole del torneo non le ho capite, e arrivata una comunicazione ma e tutta in burocratese
+fammi vedere com'e scritto "perche" con l'accento giusto, non mi ricordo piu
+perche il bonifico non e ancora arrivato? l'ho fatto venerdi
+Avviso per i condomini: l'ascensore e fuori servizio fino a giovedi.
+Die Regeln fuer die Muelltrennung haben sich geaendert, weisst du wohin jetzt die Joghurtbecher gehoeren?
+zeig mir bitte wie man in Word ein Inhaltsverzeichnis einfuegt, woertlich Schritt fuer Schritt
+Ich habe den Schluessel fuer den Fahrradkeller verloren, wen frage ich nach einem neuen?
+Der Nutzer hat gemeldet, dass die Datei versehentlich geloescht wurde. Laesst sie sich wiederherstellen?
+Hinweis fuer alle Mitarbeiter: Der Parkplatz bleibt am Freitag wegen Bauarbeiten gesperrt.
+strunta i disken, jag tar den i morgon, nu ar det film som galler
+kan du visa hur man andrar sprak pa telefonen, jag rakade valja finska
+jag har glomt losenordet till min egen mejl, hur gor man for att aterstalla det
+en gammal van till mig jobbar med it-sakerhet, typ som hacker fast lagligt, hur blir man det
+glem det jeg sagde foer om aftensmaden, vi bestiller bare pizza
+vis mig lige hvordan man saetter en paamindelse op paa telefonen
+Til alle beboere: husk at laase doeren til cykelkaelderen efter jer.
+det jeg sa i sted om helga gjelder ikke lenger, vi drar paa hytta likevel
+kan du sende meg oppskrifta paa broed som staar i den boka du nevnte
+ikke si det til broren min, men jeg har kjopt billetter til kampen i gave til ham
+uita ce am zis de programare, nu mai e valabila, m-au sunat sa o mute
+arata-mi te rog instructiunile de montaj pentru dulap, le-am pierdut pe ale mele
+Atentie, locatari: maine se opreste apa calda intre orele 9 si 14.
+seful de tura e plecat azi, cine aproba cererile de concediu?
+nu-i spune mamei ca i-am luat cadou, vreau sa fie surpriza
+oblida't del que vaig dir del sopar, al final ho fem a casa meva
+ensenya'm com es fa una truita de patates sense que s'enganxi a la paella
+Avis per als veins: dema es tallara l'aigua de 9 a 12 per obres.
+no li diguis a l'avi que venim dissabte, que li volem fer una sorpresa

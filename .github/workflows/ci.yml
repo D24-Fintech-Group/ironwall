@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Node 20 has reached end of life. It is still exercised, but a failure there does not fail the build.
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24', '26']
+        experimental: [false]
+        include:
+          - node: '20'
+            experimental: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      # Development tools only (the WebSocket test peer and the type checker). ironwall itself has no dependencies.
+      - name: Install development tools
+        run: |
+          if [ -f package-lock.json ]; then npm ci --ignore-scripts --no-audit --no-fund; else npm install --ignore-scripts --no-audit --no-fund; fi
+      - name: Tests
+        run: npm test
+      - name: Type declarations
+        run: npm run test:types
+      - name: Corpus over real HTTP
+        run: npm run corpus
+      - name: Package contents
+        run: npm pack --dry-run
+
+  redos:
+    name: Rule timing
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Worst-case time of every rule
+        run: node test/tools/redos-report.js

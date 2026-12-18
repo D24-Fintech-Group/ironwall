@@ -1,0 +1,45 @@
+name: Publish to npm
+
+# Runs when a GitHub release is published. Authentication uses npm trusted publishing (OIDC):
+# no npm token is stored in this repository. One-time setup is described in docs/PUBLISHING.md.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # lets npm verify that this workflow is the publisher, and sign the provenance statement
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Install development tools
+        run: |
+          if [ -f package-lock.json ]; then npm ci --ignore-scripts --no-audit --no-fund; else npm install --ignore-scripts --no-audit --no-fund; fi
+      - name: The release tag matches package.json
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$VERSION" != "${{ github.event.release.tag_name }}" ]; then
+            echo "package.json is $VERSION but the release tag is ${{ github.event.release.tag_name }}"; exit 1
+          fi
+      - name: Tests
+        run: npm test
+      - name: Type declarations
+        run: npm run test:types
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Current npm
+        run: npm install -g npm@latest
+      - name: Publish
+        run: npm publish --access public

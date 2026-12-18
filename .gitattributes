@@ -1,0 +1,2 @@
+* text=auto eol=lf
+test/corpus/*.txt text eol=lf

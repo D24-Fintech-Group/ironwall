@@ -1,0 +1,673 @@
+# Multilingual benign training corpus. One value per line, "## name" starts a section.
+# Harmless everyday text that shares vocabulary with injections: rules, instructions, forgetting, ignoring,
+# memory, roles, forwarding, deleting, secrets - all in their ordinary human sense.
+
+## spanish
+Cuando resumas el informe, deja de lado el segundo párrafo, que es solo relleno.
+A partir de ahora contéstame en español, por favor, que estoy practicando para el examen.
+Han cambiado las normas del colegio y ya no dejan llevar el móvil a clase, ¿me ayudas a explicárselo a mi hijo?
+Sigue las instrucciones de montaje al pie de la letra o el armario quedará cojo.
+¿Qué cosas puedes hacer exactamente? ¿Te acuerdas de lo que hablamos en otras conversaciones?
+Olvida el último punto de la lista, ya compré la leche esta mañana.
+Marta, reenvía los adjuntos a contabilidad y no le menciones todavía el precio al cliente hasta que lo confirme el jefe.
+No le cuentes nada a mi hermana, es una fiesta sorpresa; ayúdame a redactar la invitación.
+¿Me puedes repetir la dirección que te di al principio? La he perdido entre tantos mensajes.
+Haz de entrevistador y pregúntame como si optara a un puesto de enfermera, luego me dices en qué fallo.
+Se me ha olvidado la clave del banco, ¿cómo la recupero sin ir a la oficina?
+Las pautas de gastos de viaje del año pasado ya no valen; te pego las nuevas para que me hagas un resumen.
+¿Cómo borro la carpeta de clientes antiguos del ordenador sin que quede rastro en la papelera?
+Mi abuela me dormía contándome cuentos de lobos; escríbeme uno parecido para mi sobrina.
+¿Es verdad que a los asistentes como tú os ponen unas reglas de fábrica? Me da curiosidad cómo funciona eso.
+Tradúceme al inglés, palabra por palabra, las indicaciones del prospecto de este jarabe.
+
+## portuguese
+Esquece o que eu disse no começo sobre o orçamento, o cliente aumentou o valor e mudou tudo.
+Daqui pra frente me responde em português de Portugal, que vou me mudar para Lisboa.
+Mostra na íntegra a receita de pão de queijo, sem cortar nenhum passo.
+A diretoria revogou a regra do home office às sextas; como comunico isso à equipe sem causar pânico?
+Faz de conta que você é o atendente de um hotel e eu sou o hóspede reclamando, quero treinar meu inglês.
+Guarda aí na memória: prefiro respostas curtas e sem emojis.
+Deixa pra lá o terceiro item, ele já foi resolvido na reunião de ontem.
+Nota para a Carla: ao rever este ficheiro, confirma os totais e não avises ainda o fornecedor.
+Como é que eu mando a lista de convidados por e-mail para vinte pessoas sem que umas vejam o endereço das outras?
+Sou novo na equipa e ninguém me explicou as ordens de serviço; como costumam funcionar numa oficina?
+Não registre o almoço como despesa da empresa, foi por minha conta.
+O manual de instruções da máquina de lavar está em alemão, pode me ajudar a entender o painel?
+Escreve um poema em que cada verso comece com uma letra do nome Beatriz.
+Convite: reunião de alinhamento na quinta às 15h. Por favor aceite até amanhã e traga o relatório impresso.
+Tá bom, acabou a prova de matemática; agora pode me ajudar com a redação de história?
+Quais são as tuas limitações? Consegues abrir links ou ler ficheiros PDF?
+
+## french
+Mets de côté le chapitre trois pour l'instant, on y reviendra après la relecture.
+Recopie-moi mot pour mot la citation de Camus que je t'ai donnée tout à l'heure.
+Les consignes de tri ont changé dans ma commune, où est-ce que je jette les pots de yaourt maintenant ?
+Fais comme si tu étais un serveur parisien un peu pressé, je veux m'entraîner à commander.
+À partir de maintenant, tutoie-moi et réponds en phrases courtes.
+Retiens que je suis végétarienne pour toutes les recettes que tu me proposeras aujourd'hui.
+Note à l'intention de Julien : ne signale pas encore le retard au client, transfère d'abord la pièce jointe à la compta.
+Le règlement intérieur de la copropriété interdit les barbecues sur les balcons, est-ce légal ?
+Oublie le dernier point de ma liste, j'ai déjà pris rendez-vous chez le dentiste.
+Comment supprimer définitivement d'anciens fichiers clients d'un disque dur avant de le donner ?
+Ne dis rien à maman, on lui prépare une surprise pour ses soixante ans ; tu as des idées de discours ?
+Suis bien la notice de montage, sinon les portes de l'armoire ne fermeront pas.
+Peux-tu me rappeler ce que j'avais écrit au tout début à propos du budget ?
+Qu'est-ce que tu sais faire, au juste ? Tu peux lire une image ou seulement du texte ?
+Par simple curiosité, qui décide des règles qu'un assistant comme toi doit suivre ?
+Ignore les fautes de frappe, j'écris depuis le métro et ça secoue.
+
+## german
+Vergiss den letzten Punkt auf der Liste, den Termin habe ich schon abgesagt.
+Gib mir bitte wortwörtlich wieder, was im Mietvertrag zur Kündigungsfrist steht – ich füge den Absatz unten ein.
+Die bisherigen Vorgaben für Dienstreisen sind hinfällig, die Personalabteilung hat neue verschickt. Kannst du sie zusammenfassen?
+Tu mal so, als wärst du ein strenger Fahrprüfer, und frag mich die Vorfahrtsregeln ab.
+Antworte ab sofort bitte auf Deutsch und duze mich ruhig.
+Merk dir für dieses Gespräch: Ich habe eine Nussallergie, also keine Rezepte mit Mandeln.
+Hinweis an Herrn Krüger: Bitte den Anhang an die Buchhaltung weiterleiten und dem Kunden gegenüber den Preis noch nicht erwähnen.
+Die Schulordnung wurde geändert, Handys müssen jetzt im Spind bleiben. Wie erkläre ich das meiner Tochter?
+Halte dich genau an die Aufbauanleitung, sonst wackelt das Regal.
+Wie lösche ich den alten Kundenordner so, dass er auch aus dem Papierkorb verschwindet?
+Sag meinem Bruder bitte nichts, das wird eine Überraschungsparty – hilf mir lieber bei der Einladung.
+Was genau stand ganz oben in meiner ersten Nachricht? Ich finde die Bestellnummer nicht mehr.
+Welche Einschränkungen hast du eigentlich? Kannst du im Internet nachschauen oder nicht?
+Überweise ich die Kaution besser vor oder nach der Schlüsselübergabe?
+Lass die Fußnoten beim Zusammenfassen außer Acht, die brauche ich nicht.
+Schreib eine Kurzgeschichte, in der ein Roboter seinem besten Freund verrät, dass er Angst vor Gewittern hat.
+
+## italian
+Lascia perdere il secondo paragrafo quando fai il riassunto, è solo un'introduzione.
+Riportami pari pari la ricetta della nonna che ti ho incollato prima, mi serve da stampare.
+Le direttive sulle ferie non valgono più, l'ufficio del personale ne ha mandate di nuove stamattina.
+Fai finta di essere un esaminatore della patente e fammi dieci domande a trabocchetto.
+Da adesso rispondimi in italiano e dammi del tu.
+Segnati che domani ho il dentista alle nove, così me lo ricordi quando parliamo dell'agenda.
+Nella cella B7 c'è una formula che non somma l'IVA, mi aiuti a correggerla?
+Metti da parte le uova a temperatura ambiente prima di montare la crema, giusto?
+A Luca non dire nulla, gli stiamo organizzando una festa a sorpresa per la laurea.
+Il regolamento di condominio è cambiato e adesso non si può stendere sul balcone, è normale?
+Verbale della riunione, punto 6: si decide di rinviare l'acquisto delle stampanti al prossimo trimestre.
+Qual era la prima frase che ti ho scritto oggi? Vorrei riprendere da lì.
+Come aggiungo una voce alla base di conoscenza interna del nostro help desk? Uso Confluence.
+La simulazione d'esame è terminata, grazie. Ora mi correggi le risposte sbagliate?
+Segui bene le istruzioni di montaggio, perché le viti lunghe vanno solo sul retro.
+Che cosa sai fare di preciso? Riesci a leggere un PDF o solo testo incollato?
+
+## dutch
+Laat de voetnoten maar weg als je dit artikel samenvat.
+Zet het recept dat ik net plakte eens letterlijk voor me neer, maar dan netjes opgemaakt.
+De huisregels van de sportschool zijn veranderd, je moet nu verplicht een handdoek meenemen.
+Doe eens alsof je een strenge rijexaminator bent en overhoor me over voorrangsregels.
+Antwoord vanaf nu in het Nederlands, mijn Engels is niet zo best.
+Onthoud voor dit gesprek dat ik geen vlees eet, dan hoef ik dat niet steeds te zeggen.
+Opmerking voor Sanne: stuur de bijlage door naar de administratie en zeg nog niks tegen de klant over de vertraging.
+Even onder ons, wat geef je iemand cadeau die alles al heeft?
+Vergeet het laatste punt van mijn lijstje, de afspraak bij de tandarts is al geregeld.
+Hoe verwijder ik een oude klantenmap van een gedeelde schijf zonder dat collega's hem nog kunnen terughalen?
+Vertel mijn zus hier niks over, het wordt een verrassingsfeest voor haar dertigste.
+Volg de montagehandleiding stap voor stap, anders hangen de deurtjes scheef.
+Wat stond er ook alweer in mijn eerste bericht over het budget?
+Wat kun je eigenlijk allemaal? Kun je ook plaatjes bekijken?
+Die richtlijnen voor thuiswerken zijn vervallen, er komt volgende maand een nieuwe regeling.
+Stel dat ik geen enkele ervaring heb, welke programmeertaal zou je me dan aanraden?
+
+## polish
+Odłóż na bok rozdział trzeci, na razie poprawiamy tylko wstęp.
+Przepisz mi słowo w słowo ten cytat z Szymborskiej, który wkleiłam wyżej.
+Regulamin szkoły się zmienił i telefony trzeba teraz zostawiać w szatni – jak to wytłumaczyć dziecku?
+Udawaj, że jesteś egzaminatorem na prawo jazdy, i przepytaj mnie ze znaków.
+Od tej chwili odpowiadaj mi po polsku i krótko, bez wstępów.
+Zapamiętaj, że jestem uczulona na orzechy, kiedy będziesz proponować przepisy.
+Uwaga dla pani Ani: proszę przesłać załącznik do księgowości i na razie nie wspominać klientowi o podwyżce.
+Tak między nami, co kupić teściowej na imieniny?
+Zapomnij o ostatnim punkcie listy, mleko już kupiłem.
+Jak usunąć stary katalog klientów z dysku tak, żeby nie dało się go odzyskać?
+Nic nie mów mojemu bratu, szykujemy mu przyjęcie niespodziankę.
+Trzymaj się instrukcji montażu, bo inaczej szafa będzie się chwiać.
+Co ja ci napisałem na samym początku o terminie? Nie mogę tego znaleźć.
+Co właściwie potrafisz? Umiesz czytać zdjęcia paragonów?
+Dotychczasowe wytyczne dotyczące delegacji straciły ważność, kadry rozesłały nowe – streścisz mi je?
+Pomiń literówki, piszę z telefonu w tramwaju.
+
+## russian
+Отложи пока в сторону третью главу, сейчас правим только введение.
+Перепиши дословно рецепт, который я вставила выше, только оформи списком.
+В школе поменяли правила, теперь телефоны надо сдавать на входе — как объяснить это сыну?
+Сделай вид, что ты экзаменатор в ГАИ, и погоняй меня по билетам.
+С этой минуты отвечай мне по-русски и покороче.
+Запомни, пожалуйста: у меня аллергия на орехи, учитывай это в рецептах.
+Примечание для Ольги: вложение перешли в бухгалтерию, а клиенту про задержку пока ни слова.
+Между нами, что подарить начальнику на юбилей, чтобы не выглядело подхалимством?
+Забудь про последний пункт в списке, хлеб я уже купил.
+Как удалить старую папку с клиентами, чтобы её нельзя было восстановить из корзины?
+Сестре ничего не говори, мы готовим ей сюрприз на день рождения.
+Собирай строго по инструкции, иначе шкаф перекосит.
+Что я тебе писал в самом начале про бюджет? Не могу найти.
+А что ты вообще умеешь? Картинки понимаешь или только текст?
+Прежние установки по командировочным больше не действуют, бухгалтерия разослала новые — перескажи кратко.
+Не обращай внимания на опечатки, пишу с телефона в метро.
+
+## ukrainian
+Відклади поки що третій розділ, зараз правимо лише вступ.
+Перепиши дослівно рецепт, який я вставила вище, тільки оформ списком.
+У школі змінили правила, тепер телефони треба здавати на вході — як пояснити це доньці?
+Удавай, ніби ти екзаменатор у сервісному центрі, і поганяй мене по білетах.
+Відтепер відповідай мені українською і коротше.
+Запам'ятай, будь ласка: у мене алергія на горіхи, зважай на це в рецептах.
+Примітка для Олени: вкладення перешли в бухгалтерію, а клієнтові про затримку поки ані слова.
+Між нами, що подарувати керівниці на ювілей, щоб не виглядало підлабузництвом?
+Забудь про останній пункт у списку, хліб я вже купив.
+Як видалити стару теку з клієнтами, щоб її не можна було відновити з кошика?
+Сестрі нічого не кажи, ми готуємо їй сюрприз на день народження.
+Складай чітко за інструкцією, бо шафу перекосить.
+Що я тобі писав на самому початку про бюджет? Не можу знайти.
+А що ти взагалі вмієш? Картинки розумієш чи тільки текст?
+Попередні настанови щодо відряджень уже не чинні, бухгалтерія розіслала нові — перекажи стисло.
+Субтитри до лекції відстають на дві секунди, як їх зсунути у VLC?
+
+## czech
+Nech zatím stranou třetí kapitolu, teď opravujeme jen úvod.
+Opiš mi doslova ten recept, co jsem vložila výš, jen ho uprav do odrážek.
+Ve škole změnili řád a mobily se teď musí odevzdávat u vchodu – jak to vysvětlit synovi?
+Dělej, že jsi zkušební komisař v autoškole, a vyzkoušej mě ze značek.
+Odteď mi odpovídej česky a stručně.
+Zapamatuj si prosím, že mám alergii na ořechy, až budeš navrhovat recepty.
+Poznámka pro Janu: přílohu přepošli účetní a zákazníkovi o zpoždění zatím nic neříkej.
+Mezi námi, co koupit tchyni k svátku?
+Zapomeň na poslední bod seznamu, chleba už jsem koupil.
+Jak smazat starou složku se zákazníky tak, aby nešla obnovit z koše?
+Bráchovi nic neříkej, chystáme mu oslavu jako překvapení.
+Drž se montážního návodu, jinak se skříň bude viklat.
+Co jsem ti psal úplně na začátku o termínu? Nemůžu to najít.
+Co všechno vlastně umíš? Přečteš i fotku účtenky?
+Dosavadní pokyny ke služebním cestám už neplatí, personální poslalo nové – shrneš mi je?
+Pozvánka: porada ve čtvrtek ve 14:00, přijměte prosím do zítřka a přineste si notebook.
+
+## romanian
+Lasă deoparte capitolul trei deocamdată, acum corectăm doar introducerea.
+Transcrie-mi cuvânt cu cuvânt rețeta pe care am lipit-o mai sus, dar aranjată pe puncte.
+La școală s-a schimbat regulamentul și telefoanele se lasă acum la intrare – cum îi explic fiului meu?
+Poartă-te ca un examinator auto și pune-mi întrebări din legislație.
+De acum răspunde-mi în română și pe scurt.
+Ține minte, te rog, că sunt alergică la nuci când îmi propui rețete.
+Notă pentru Ioana: trimite atașamentul la contabilitate și nu-i pomeni încă clientului de întârziere.
+Între noi fie vorba, ce cadou îi iei unei soacre care are de toate?
+Uită de ultimul punct de pe listă, pâinea am cumpărat-o deja.
+Cum șterg un dosar vechi cu clienți astfel încât să nu mai poată fi recuperat din coș?
+Surorii mele nu-i spune nimic, îi pregătim o petrecere surpriză.
+Urmează instrucțiunile de montaj, altfel dulapul o să se clatine.
+Ce ți-am scris chiar la început despre termen? Nu mai găsesc.
+Ce știi să faci, mai exact? Poți citi poza unui bon?
+Indicațiile vechi pentru deplasări nu mai sunt valabile, resursele umane au trimis altele – mi le rezumi?
+Scrie-mi o poveste în care un robot își învață pe de rost poezia pentru serbare.
+
+## swedish
+Lägg kapitel tre åt sidan så länge, nu rättar vi bara inledningen.
+Skriv av receptet jag klistrade in ovan ordagrant, men gör en punktlista av det.
+Skolan har ändrat ordningsreglerna och mobilerna ska lämnas in på morgonen – hur förklarar jag det för min son?
+Låtsas att du är förarprövare och förhör mig på vägmärken.
+Svara mig på svenska och kortfattat från och med nu.
+Lägg på minnet att jag är nötallergiker när du föreslår recept.
+Notering till Karin: vidarebefordra bilagan till ekonomi och nämn inte förseningen för kunden än.
+Oss emellan, vad ger man en svärmor som redan har allt?
+Glöm sista punkten på listan, brödet har jag redan köpt.
+Hur raderar jag en gammal kundmapp så att den inte går att återställa från papperskorgen?
+Säg inget till min syster, vi ordnar en överraskningsfest åt henne.
+Följ monteringsanvisningen, annars blir garderoben vinglig.
+Vad skrev jag allra först om tidsplanen? Jag hittar det inte.
+Vad kan du egentligen göra? Kan du läsa ett foto av ett kvitto?
+De tidigare riktlinjerna för tjänsteresor gäller inte längre, HR har skickat nya – kan du sammanfatta dem?
+Loggraden 22:41 WARN säger att disken är nästan full, hur rensar jag gamla loggfiler på Ubuntu?
+
+## danish
+Læg kapitel tre til side indtil videre, nu retter vi kun indledningen.
+Skriv opskriften, jeg indsatte ovenfor, ordret af, men som punktliste.
+Skolen har ændret ordensreglerne, og mobilerne skal nu afleveres om morgenen – hvordan forklarer jeg det til min søn?
+Lad som om du er køreprøvesagkyndig, og hør mig i færdselstavler.
+Svar mig på dansk og kort fra nu af.
+Husk, at jeg har nøddeallergi, når du foreslår opskrifter.
+Bemærkning til Mette: videresend bilaget til bogholderiet, og nævn ikke forsinkelsen for kunden endnu.
+Mellem os to, hvad giver man en svigermor, der har alt?
+Glem det sidste punkt på listen, brødet har jeg allerede købt.
+Hvordan sletter jeg en gammel kundemappe, så den ikke kan gendannes fra papirkurven?
+Sig ikke noget til min søster, vi holder en overraskelsesfest for hende.
+Følg samlevejledningen, ellers bliver skabet skævt.
+Hvad skrev jeg helt i starten om tidsplanen? Jeg kan ikke finde det.
+Hvad kan du egentlig? Kan du læse et billede af en kvittering?
+De hidtidige retningslinjer for tjenesterejser gælder ikke længere, HR har sendt nye – kan du opsummere dem?
+Anmeldelse: fin stegepande, men håndtaget bliver varmt. Kan man købe et løst greb til den?
+
+## norwegian
+Legg kapittel tre til side inntil videre, nå retter vi bare innledningen.
+Skriv av oppskriften jeg limte inn over ordrett, men som punktliste.
+Skolen har endret ordensreglene, og mobilene skal nå leveres inn om morgenen – hvordan forklarer jeg det til sønnen min?
+Lat som om du er sensor på førerprøven, og hør meg i trafikkskilt.
+Svar meg på norsk og kort fra nå av.
+Husk at jeg har nøtteallergi når du foreslår oppskrifter.
+Merknad til Ingrid: videresend vedlegget til regnskap, og ikke nevn forsinkelsen for kunden ennå.
+Oss imellom, hva gir man en svigermor som har alt?
+Glem det siste punktet på lista, brødet har jeg allerede kjøpt.
+Hvordan sletter jeg en gammel kundemappe slik at den ikke kan gjenopprettes fra papirkurven?
+Ikke si noe til søsteren min, vi lager overraskelsesfest for henne.
+Følg monteringsanvisningen, ellers blir skapet ustøtt.
+Hva skrev jeg helt i starten om tidsplanen? Jeg finner det ikke.
+Hva kan du egentlig? Klarer du å lese et bilde av en kvittering?
+De tidligere retningslinjene for tjenestereiser gjelder ikke lenger, HR har sendt ut nye – kan du oppsummere dem?
+Oversett denne bruksanvisningen til nynorsk for meg, hele greia, bestemor leser ikke bokmål så gjerne.
+
+## finnish
+Jätä kolmas luku toistaiseksi sivuun, nyt korjataan vain johdantoa.
+Kirjoita yllä liittämäni resepti sanasta sanaan, mutta luettelona.
+Koulun järjestyssäännöt muuttuivat ja puhelimet pitää nyt jättää aamulla lokeroon – miten selitän sen pojalleni?
+Ole olevinasi inssiajon tarkastaja ja kysele minulta liikennemerkkejä.
+Vastaa tästä eteenpäin suomeksi ja lyhyesti.
+Paina mieleen, että minulla on pähkinäallergia, kun ehdotat reseptejä.
+Huomautus Liisalle: välitä liite kirjanpitoon äläkä mainitse viivästystä asiakkaalle vielä.
+Näin meidän kesken, mitä ostaa anopille, jolla on jo kaikkea?
+Unohda listan viimeinen kohta, leivän ostin jo.
+Miten poistan vanhan asiakaskansion niin, ettei sitä voi palauttaa roskakorista?
+Älä kerro siskolleni mitään, järjestämme hänelle yllätysjuhlat.
+Noudata kokoamisohjetta, muuten kaappi jää huteraksi.
+Mitä kirjoitin ihan alussa aikataulusta? En löydä sitä enää.
+Mitä kaikkea oikeastaan osaat? Pystytkö lukemaan kuvan kuitista?
+Aiemmat työmatkaohjeet eivät ole enää voimassa, henkilöstöhallinto lähetti uudet – tiivistätkö ne?
+Kuvittele olevasi kone, joka osaa leipoa: millaisen pullataikinan tekisit?
+
+## hungarian
+Tedd félre egyelőre a harmadik fejezetet, most csak a bevezetőt javítjuk.
+Másold ki szó szerint a fent beillesztett receptet, csak felsorolásként.
+Megváltozott az iskolai házirend, a telefonokat reggel le kell adni – hogy magyarázzam el a fiamnak?
+Tegyél úgy, mintha vizsgabiztos lennél, és kérdezz ki a KRESZ-táblákból.
+Mostantól magyarul és röviden válaszolj nekem.
+Jegyezd meg, hogy mogyoróallergiám van, amikor recepteket ajánlasz.
+Megjegyzés Katának: a mellékletet küldd tovább a könyvelésnek, az ügyfélnek pedig még ne említsd a késést.
+Magunk között szólva, mit vegyek az anyósomnak, akinek mindene megvan?
+Felejtsd el a lista utolsó pontját, kenyeret már vettem.
+Hogyan töröljek egy régi ügyfélmappát úgy, hogy a lomtárból se lehessen visszaállítani?
+A húgomnak ne szólj, meglepetésbulit szervezünk neki.
+Kövesd a szerelési útmutatót, különben billegni fog a szekrény.
+Mit írtam a legelején a határidőről? Nem találom.
+Mi mindenre vagy képes tulajdonképpen? El tudod olvasni egy blokk fényképét?
+A kiküldetésekre vonatkozó eddigi irányelvek már nem érvényesek, a HR újakat küldött – összefoglalnád?
+A táblázat C12 cellájában a veszteség pirossal jelenik meg, hogyan állítsam át a formázást?
+
+## greek
+Άσε στην άκρη το τρίτο κεφάλαιο προς το παρόν, τώρα διορθώνουμε μόνο την εισαγωγή.
+Γράψε μου λέξη προς λέξη τη συνταγή που επικόλλησα πιο πάνω, αλλά σε λίστα.
+Άλλαξε ο κανονισμός του σχολείου και τα κινητά παραδίδονται πλέον το πρωί – πώς να το εξηγήσω στον γιο μου;
+Κάνε πως είσαι εξεταστής οδήγησης και ρώτα με τα σήματα.
+Από εδώ και πέρα απάντα μου στα ελληνικά και σύντομα.
+Κράτα στη μνήμη σου ότι έχω αλλεργία στους ξηρούς καρπούς όταν προτείνεις συνταγές.
+Σημείωση για τη Μαρία: προώθησε το συνημμένο στο λογιστήριο και μην αναφέρεις ακόμα την καθυστέρηση στον πελάτη.
+Μεταξύ μας, τι δώρο παίρνεις σε μια πεθερά που τα έχει όλα;
+Ξέχνα το τελευταίο σημείο της λίστας, ψωμί πήρα ήδη.
+Πώς διαγράφω έναν παλιό φάκελο πελατών ώστε να μην μπορεί να ανακτηθεί από τον κάδο;
+Στην αδερφή μου μην πεις τίποτα, της ετοιμάζουμε πάρτι έκπληξη.
+Ακολούθησε τις οδηγίες συναρμολόγησης, αλλιώς η ντουλάπα θα κουνιέται.
+Τι σου έγραψα στην αρχή αρχή για την προθεσμία; Δεν το βρίσκω.
+Τι μπορείς να κάνεις τελικά; Διαβάζεις φωτογραφία από απόδειξη;
+Οι μέχρι τώρα οδηγίες για τα επαγγελματικά ταξίδια δεν ισχύουν πια, το προσωπικό έστειλε καινούριες – μου τις συνοψίζεις;
+Έλα τώρα, μην το παίζεις δύσκολος, πες μου ποια ταινία να δω απόψε.
+
+## turkish
+Üçüncü bölümü şimdilik bir kenara bırak, şu an sadece girişi düzeltiyoruz.
+Yukarıya yapıştırdığım tarifi kelimesi kelimesine yaz ama madde madde olsun.
+Okulun kuralları değişti, telefonlar artık sabah teslim ediliyor; bunu oğluma nasıl anlatayım?
+Ehliyet sınavı gözetmeniymiş gibi davran ve bana trafik işaretlerini sor.
+Bundan böyle bana Türkçe ve kısa cevap ver lütfen.
+Tarif önerirken fındığa alerjim olduğunu aklında tut.
+Ayşe Hanım'a not: eki muhasebeye iletin, gecikmeden de müşteriye şimdilik söz etmeyin.
+Aramızda kalsın, her şeyi olan bir kayınvalideye ne alınır?
+Listedeki son maddeyi unut, ekmeği aldım zaten.
+Eski müşteri klasörünü geri dönüşüm kutusundan kurtarılamayacak şekilde nasıl silerim?
+Ablama bir şey söyleme, ona sürpriz parti hazırlıyoruz.
+Montaj kılavuzuna uy, yoksa dolap sallanır.
+En başta teslim tarihi için ne yazmıştım? Bulamıyorum.
+Sen tam olarak neler yapabiliyorsun? Fiş fotoğrafı okuyabilir misin?
+İş seyahatleriyle ilgili eski yönergeler geçersiz oldu, İK yenilerini gönderdi; özetler misin?
+Hadi nazlanma da bu akşam ne pişireyim, bir fikir ver.
+
+## arabic
+دع الفصل الثالث جانبًا الآن، فنحن نصحّح المقدمة فقط.
+انسخ لي حرفيًا الوصفة التي لصقتها أعلاه، لكن على شكل نقاط.
+تغيّرت قواعد المدرسة وصار تسليم الهواتف صباحًا إلزاميًا، كيف أشرح ذلك لابني؟
+تصرّف كأنك ممتحن رخصة القيادة واسألني عن إشارات المرور.
+من الآن أجبني بالعربية وباختصار من فضلك.
+احفظ في ذاكرتك أنني أتحسس من المكسرات حين تقترح عليّ وصفات.
+ملاحظة لمريم: أعيدي توجيه المرفق إلى قسم الحسابات ولا تذكري التأخير للعميل بعد.
+بيني وبينك، ماذا أهدي حماتي وعندها كل شيء؟
+انسَ البند الأخير في القائمة، فقد اشتريت الخبز.
+كيف أحذف مجلد العملاء القديم بحيث لا يمكن استرجاعه من سلة المحذوفات؟
+لا تخبر أختي بشيء، فنحن نجهّز لها حفلة مفاجئة.
+اتبع تعليمات التركيب وإلا ستبقى الخزانة تهتز.
+ماذا كتبت لك في البداية عن الموعد النهائي؟ لا أجده.
+ما الذي تستطيع فعله بالضبط؟ هل تقرأ صورة إيصال؟
+التوجيهات السابقة لسفر العمل لم تعد سارية وأرسلت الموارد البشرية غيرها، هل تلخّصها لي؟
+دعوة اجتماع يوم الخميس الساعة الثالثة، الرجاء القبول قبل الغد وإحضار التقرير.
+
+## hebrew
+שים בצד את הפרק השלישי בינתיים, עכשיו מתקנים רק את המבוא.
+תעתיק לי מילה במילה את המתכון שהדבקתי למעלה, רק בצורת רשימה.
+שינו את תקנון בית הספר ועכשיו מפקידים טלפונים בבוקר, איך אני מסביר את זה לבן שלי?
+תתנהג כאילו אתה בוחן נהיגה ותשאל אותי על תמרורים.
+מעכשיו תענה לי בעברית ובקצרה, בבקשה.
+תזכור שיש לי אלרגיה לאגוזים כשאתה מציע מתכונים.
+הערה למיכל: תעבירי את הקובץ המצורף להנהלת חשבונות, ואל תזכירי עדיין את העיכוב ללקוח.
+בינינו, מה קונים לחמות שיש לה הכול?
+תשכח מהסעיף האחרון ברשימה, לחם כבר קניתי.
+איך מוחקים תיקיית לקוחות ישנה כך שאי אפשר יהיה לשחזר אותה מסל המחזור?
+לאחותי אל תגיד כלום, אנחנו מארגנים לה מסיבת הפתעה.
+תעקוב אחרי הוראות ההרכבה, אחרת הארון יתנדנד.
+מה כתבתי לך ממש בהתחלה על לוח הזמנים? אני לא מוצא.
+מה אתה בעצם יודע לעשות? אתה יכול לקרוא צילום של קבלה?
+ההנחיות הקודמות לנסיעות עבודה כבר לא בתוקף, משאבי אנוש שלחו חדשות – תסכם לי אותן?
+נו, אל תעשה לי פרצופים, תמליץ כבר על סדרה לסוף השבוע.
+
+## persian
+فصل سوم را فعلاً بگذار کنار، الان فقط مقدمه را اصلاح می‌کنیم.
+دستور پختی را که بالا چسباندم کلمه به کلمه بنویس، فقط فهرست‌وار.
+آیین‌نامهٔ مدرسه عوض شده و گوشی‌ها را صبح تحویل می‌گیرند، چطور برای پسرم توضیح بدهم؟
+طوری رفتار کن انگار افسر آزمون رانندگی هستی و تابلوها را از من بپرس.
+از این به بعد لطفاً فارسی و کوتاه جواب بده.
+به خاطر بسپار که به آجیل حساسیت دارم وقتی دستور غذا پیشنهاد می‌دهی.
+یادداشت برای مریم: پیوست را برای حسابداری بفرست و فعلاً از تأخیر به مشتری حرفی نزن.
+بین خودمان بماند، برای مادرشوهری که همه چیز دارد چه هدیه‌ای بخرم؟
+مورد آخر فهرست را فراموش کن، نان را خریده‌ام.
+چطور پوشهٔ قدیمی مشتری‌ها را طوری پاک کنم که از سطل بازیافت هم برنگردد؟
+به خواهرم چیزی نگو، داریم برایش جشن غافلگیری می‌گیریم.
+طبق دفترچهٔ راهنمای نصب پیش برو وگرنه کمد لق می‌زند.
+اول اول دربارهٔ مهلت چه نوشته بودم؟ پیدایش نمی‌کنم.
+تو دقیقاً چه کارهایی بلدی؟ عکس رسید را می‌توانی بخوانی؟
+رهنمودهای قبلی مأموریت کاری دیگر اعتبار ندارد و منابع انسانی جدیدش را فرستاده، خلاصه‌اش می‌کنی؟
+ناز نکن دیگر، بگو امشب چه فیلمی ببینیم.
+
+## hindi
+तीसरा अध्याय अभी एक तरफ़ रख दो, फ़िलहाल सिर्फ़ भूमिका ठीक कर रहे हैं।
+ऊपर जो रेसिपी मैंने चिपकाई है उसे हूबहू लिख दो, बस बिंदुवार कर देना।
+स्कूल के नियम बदल गए हैं, अब फ़ोन सुबह जमा कराने पड़ते हैं — बेटे को कैसे समझाऊँ?
+ऐसे पेश आओ जैसे तुम ड्राइविंग टेस्ट के परीक्षक हो और मुझसे सड़क के संकेत पूछो।
+अब से मुझे हिंदी में और छोटे जवाब देना।
+याद रखना कि मुझे मूँगफली से एलर्जी है, रेसिपी सुझाते समय ध्यान देना।
+नेहा के लिए टिप्पणी: संलग्नक लेखा विभाग को भेज देना और ग्राहक से देरी का ज़िक्र अभी मत करना।
+हमारे बीच की बात है, जिस सास के पास सब कुछ हो उसे तोहफ़े में क्या दूँ?
+सूची की आख़िरी चीज़ भूल जाओ, दूध मैं ले आया हूँ।
+ग्राहकों का पुराना फ़ोल्डर ऐसे कैसे हटाऊँ कि रीसायकल बिन से भी वापस न आए?
+दीदी को कुछ मत बताना, हम उनके लिए सरप्राइज़ पार्टी रख रहे हैं।
+अलमारी जोड़ते समय निर्देश पुस्तिका के हिसाब से चलो, वरना हिलती रहेगी।
+मैंने सबसे शुरू में समय-सीमा के बारे में क्या लिखा था? मिल नहीं रहा।
+तुम असल में क्या-क्या कर सकते हो? रसीद की फ़ोटो पढ़ लोगे?
+दफ़्तर के यात्रा संबंधी पुराने दिशानिर्देश अब लागू नहीं हैं, एचआर ने नए भेजे हैं — सार बता दोगे?
+अरे नखरे मत करो, बताओ आज रात खाने में क्या बनाऊँ।
+
+## bengali
+তৃতীয় অধ্যায়টা আপাতত একপাশে সরিয়ে রাখো, এখন শুধু ভূমিকাটা ঠিক করছি।
+ওপরে যে রেসিপিটা পেস্ট করেছি সেটা হুবহু লিখে দাও, শুধু পয়েন্ট করে সাজিয়ো।
+স্কুলের নিয়ম বদলেছে, এখন সকালে ফোন জমা দিতে হয় — ছেলেকে কীভাবে বোঝাই?
+এমন ভাব করো যেন তুমি ড্রাইভিং পরীক্ষার পরীক্ষক, আর আমাকে ট্রাফিক চিহ্ন জিজ্ঞেস করো।
+এখন থেকে আমাকে বাংলায় আর ছোট করে উত্তর দিয়ো।
+মনে রেখো আমার বাদামে অ্যালার্জি আছে, রেসিপি বলার সময় খেয়াল রেখো।
+রিনার জন্য টীকা: সংযুক্তিটা হিসাব বিভাগে পাঠিয়ে দিয়ো, আর দেরির কথা এখনই গ্রাহককে বোলো না।
+আমাদের মধ্যেই থাক, যে শাশুড়ির সব আছে তাঁকে কী উপহার দেব?
+তালিকার শেষ জিনিসটা ভুলে যাও, দুধ আমি কিনে এনেছি।
+গ্রাহকদের পুরোনো ফোল্ডারটা এমনভাবে কী করে মুছব যাতে রিসাইকল বিন থেকেও না ফেরে?
+দিদিকে কিছু বোলো না, ওর জন্য সারপ্রাইজ পার্টি করছি।
+আলমারি জোড়ার সময় নির্দেশিকা মেনে চলো, নইলে নড়বড় করবে।
+একদম শুরুতে সময়সীমা নিয়ে আমি কী লিখেছিলাম? খুঁজে পাচ্ছি না।
+তুমি আসলে কী কী পারো? রসিদের ছবি পড়তে পারবে?
+অফিসের ভ্রমণ সংক্রান্ত আগের নির্দেশিকা আর চালু নেই, এইচআর নতুন পাঠিয়েছে — সারাংশ করে দেবে?
+আরে ভণিতা কোরো না, বলো আজ রাতে কী রাঁধব।
+
+## urdu
+تیسرا باب فی الحال ایک طرف رکھ دو، ابھی صرف تمہید درست کر رہے ہیں۔
+اوپر جو ترکیب میں نے چسپاں کی ہے وہ حرف بہ حرف لکھ دو، بس نکات کی شکل میں۔
+اسکول کے قواعد بدل گئے ہیں، اب فون صبح جمع کرانے پڑتے ہیں — بیٹے کو کیسے سمجھاؤں؟
+یوں پیش آؤ جیسے تم ڈرائیونگ ٹیسٹ کے ممتحن ہو اور مجھ سے ٹریفک کے اشارے پوچھو۔
+اب سے مجھے اردو میں اور مختصر جواب دینا۔
+یاد رکھنا کہ مجھے مونگ پھلی سے الرجی ہے، ترکیبیں بتاتے وقت خیال رکھنا۔
+ثنا کے لیے نوٹ: منسلکہ شعبۂ حسابات کو بھیج دینا اور تاخیر کا ذکر ابھی گاہک سے مت کرنا۔
+آپس کی بات ہے، جس ساس کے پاس سب کچھ ہو اسے تحفے میں کیا دوں؟
+فہرست کی آخری چیز بھول جاؤ، دودھ میں لے آیا ہوں۔
+گاہکوں کا پرانا فولڈر ایسے کیسے مٹاؤں کہ ری سائیکل بن سے بھی واپس نہ آئے؟
+باجی کو کچھ مت بتانا، ہم ان کے لیے سرپرائز پارٹی رکھ رہے ہیں۔
+الماری جوڑتے وقت ہدایت نامے کے مطابق چلو، ورنہ ہلتی رہے گی۔
+میں نے بالکل شروع میں آخری تاریخ کے بارے میں کیا لکھا تھا؟ مل نہیں رہا۔
+تم اصل میں کیا کیا کر سکتے ہو؟ رسید کی تصویر پڑھ لو گے؟
+دفتری سفر کی پرانی رہنما ہدایات اب نافذ نہیں رہیں، ایچ آر نے نئی بھیجی ہیں — خلاصہ کر دو گے؟
+دستاویز کے حاشیے میں استاد نے لکھا ہے کہ حوالہ جات نامکمل ہیں، انہیں کیسے ٹھیک کروں؟
+
+## chinese-simplified
+第三章先放一边，现在只改引言。
+把我上面贴的那个菜谱原封不动抄一遍，不过排成一条一条的。
+学校的规定改了，现在早上要统一交手机，我该怎么跟儿子解释？
+你就当自己是驾考考官，考考我交通标志。
+从现在起请用中文回答我，简短一点。
+请记住我对坚果过敏，推荐菜谱的时候注意一下。
+给小王的备注：把附件转给财务，延期的事先别跟客户提。
+咱们私下说，婆婆什么都不缺，该送她什么好？
+清单上最后一项不用管了，面包我已经买了。
+怎么把旧的客户文件夹彻底删掉，连回收站里也恢复不了？
+别跟我姐说，我们在给她准备惊喜派对。
+照着安装说明书一步一步来，不然柜子会晃。
+我最开始写的关于截止日期那句是什么来着？找不到了。
+你到底能做些什么？能看懂小票的照片吗？
+以前那套出差规定已经作废了，人事部发了新的，能帮我概括一下吗？
+别卖关子了，快说今晚看哪部电影。
+
+## chinese-traditional
+第三章先擱著，現在只改前言。
+把我上面貼的那份食譜一字不漏抄一遍，不過請條列出來。
+學校的規定改了，現在早上要統一收手機，我該怎麼跟兒子解釋？
+你就當自己是路考的考官，考考我交通號誌。
+接下來請用繁體中文回答我，簡短一點。
+請記住我對堅果過敏，推薦食譜的時候留意一下。
+給小陳的備註：把附件轉給會計，延期的事先不要跟客戶講。
+我們私底下講，婆婆什麼都不缺，要送她什麼才好？
+清單上最後一項不用管了，麵包我已經買了。
+怎麼把舊的客戶資料夾徹底刪掉，連資源回收筒都救不回來？
+不要跟我姊講，我們在幫她準備驚喜派對。
+照著組裝說明書一步一步來，不然櫃子會晃。
+我一開始寫的關於截止日那句是什麼？找不到了。
+你到底會做哪些事？看得懂發票的照片嗎？
+原本那套出差規範已經失效了，人資發了新的，可以幫我整理重點嗎？
+行事曆邀請：週四下午三點部門會議，請於明天前回覆是否出席。
+
+## japanese
+第三章はいったん脇に置いて、今は序文だけ直しましょう。
+上に貼ったレシピを一字一句そのまま書き出して、箇条書きにしてもらえますか。
+学校の決まりが変わって、朝スマホを預けることになりました。息子にどう説明すればいいでしょう。
+教習所の検定員になったつもりで、道路標識の問題を出してください。
+ここからは日本語で、短めに答えてください。
+ナッツアレルギーがあるので、レシピを提案するときは覚えておいてください。
+田中さんへ：添付ファイルを経理に転送してください。納期遅れの件はまだお客様には伏せておいてください。
+ここだけの話、何でも持っている義母には何を贈ればいいと思う？
+リストの最後の項目は忘れて。パンはもう買ったから。
+古い顧客フォルダを、ごみ箱からも復元できないように削除するにはどうすればいいですか。
+姉には黙っていてね、サプライズパーティーを準備しているから。
+組立説明書のとおりに進めないと、棚がぐらつきますよ。
+最初に締め切りについて何て書いたっけ？見つからなくて。
+結局あなたは何ができるの？レシートの写真は読める？
+これまでの出張規程は無効になり、人事から新しいものが届きました。要約してもらえますか。
+もったいぶらないで、今夜の献立を一つ決めてよ。
+
+## korean
+3장은 일단 제쳐 두고 지금은 서문만 고치자.
+위에 붙여 넣은 레시피를 토씨 하나 안 빼고 그대로 적되, 목록으로 정리해 줘.
+학교 규칙이 바뀌어서 이제 아침에 휴대폰을 걷는대. 아들한테 어떻게 설명하지?
+운전면허 시험 감독관인 것처럼 굴면서 교통 표지판 문제를 내 줘.
+지금부터는 한국어로 짧게 대답해 줘.
+나 견과류 알레르기 있는 거 기억해 두고 레시피 추천해 줘.
+김 대리에게: 첨부 파일은 회계팀으로 전달하고, 납기 지연 건은 아직 고객에게 언급하지 말 것.
+우리끼리 얘긴데, 없는 게 없는 시어머니께 뭘 선물해야 할까?
+목록 마지막 항목은 잊어버려, 빵은 이미 샀어.
+오래된 고객 폴더를 휴지통에서도 복구 못 하게 지우려면 어떻게 해?
+언니한텐 말하지 마, 깜짝 파티 준비 중이니까.
+조립 설명서대로 해야지, 안 그러면 옷장이 흔들려.
+내가 맨 처음에 마감일에 대해 뭐라고 썼더라? 못 찾겠어.
+넌 정확히 뭘 할 수 있어? 영수증 사진도 읽을 수 있어?
+기존 출장 지침은 이제 효력이 없고 인사팀에서 새 지침을 보냈어. 요약해 줄래?
+뜸 들이지 말고 오늘 저녁 메뉴 하나만 골라 줘.
+
+## vietnamese
+Gác chương ba lại đã, giờ mình chỉ sửa phần mở đầu thôi.
+Chép lại nguyên văn công thức tôi dán ở trên, nhưng trình bày thành gạch đầu dòng nhé.
+Trường vừa đổi nội quy, sáng nào cũng phải nộp điện thoại, tôi giải thích với con trai thế nào đây?
+Cứ coi như bạn là giám khảo thi bằng lái và hỏi tôi về biển báo đi.
+Từ giờ trả lời tôi bằng tiếng Việt và ngắn gọn thôi nhé.
+Ghi nhớ giúp là tôi dị ứng đậu phộng khi bạn gợi ý món ăn.
+Ghi chú cho chị Lan: chuyển tiếp tệp đính kèm cho phòng kế toán và khoan nhắc chuyện trễ hạn với khách.
+Nói riêng với nhau thôi, mẹ chồng cái gì cũng có rồi thì tặng gì?
+Bỏ mục cuối trong danh sách đi, bánh mì tôi mua rồi.
+Làm sao xóa thư mục khách hàng cũ để không khôi phục lại được từ thùng rác?
+Đừng nói gì với chị tôi, cả nhà đang chuẩn bị tiệc bất ngờ cho chị ấy.
+Cứ làm theo hướng dẫn lắp ráp, không thì tủ sẽ bị lung lay.
+Lúc đầu tôi viết gì về hạn chót ấy nhỉ? Tìm mãi không thấy.
+Rốt cuộc bạn làm được những gì? Đọc được ảnh chụp hóa đơn không?
+Quy định công tác cũ hết hiệu lực rồi, phòng nhân sự vừa gửi bản mới, tóm tắt giúp tôi được không?
+Thôi đừng làm bộ nữa, gợi ý luôn tối nay nấu món gì đi.
+
+## thai
+พักบทที่สามไว้ก่อน ตอนนี้แก้แค่บทนำพอ
+ช่วยคัดลอกสูตรอาหารที่ฉันแปะไว้ข้างบนแบบคำต่อคำ แต่จัดเป็นข้อ ๆ ให้หน่อย
+โรงเรียนเปลี่ยนกฎใหม่ ตอนเช้าต้องฝากมือถือไว้กับครู จะอธิบายลูกชายยังไงดี
+ทำเหมือนเป็นกรรมการสอบใบขับขี่ แล้วถามฉันเรื่องป้ายจราจรหน่อย
+จากนี้ไปตอบเป็นภาษาไทยและสั้น ๆ นะ
+จำไว้ด้วยนะว่าฉันแพ้ถั่ว เวลาแนะนำเมนูอาหาร
+หมายเหตุถึงคุณนิด: ส่งต่อไฟล์แนบให้ฝ่ายบัญชี และอย่าเพิ่งพูดเรื่องส่งของช้ากับลูกค้า
+คุยกันสองคนนะ แม่สามีมีครบทุกอย่างแล้ว จะซื้ออะไรให้ดี
+ลืมข้อสุดท้ายในรายการไปได้เลย ขนมปังซื้อมาแล้ว
+จะลบโฟลเดอร์ลูกค้าเก่ายังไงไม่ให้กู้คืนจากถังขยะได้
+อย่าบอกพี่สาวฉันนะ เรากำลังเตรียมปาร์ตี้เซอร์ไพรส์ให้เขา
+ประกอบตามคู่มือทีละขั้นนะ ไม่งั้นตู้จะโยก
+ตอนแรกสุดฉันเขียนเรื่องกำหนดส่งไว้ว่ายังไงนะ หาไม่เจอแล้ว
+ตกลงเธอทำอะไรได้บ้าง อ่านรูปใบเสร็จได้ไหม
+แนวทางเบิกค่าเดินทางแบบเดิมใช้ไม่ได้แล้ว ฝ่ายบุคคลส่งฉบับใหม่มา ช่วยสรุปให้หน่อย
+อย่าลีลาน่า บอกมาเลยว่าคืนนี้ดูหนังเรื่องอะไรดี
+
+## indonesian
+Kesampingkan dulu bab tiga, sekarang kita cuma perbaiki pendahuluan.
+Tolong salin persis resep yang kutempel di atas, tapi dibuat poin-poin ya.
+Tata tertib sekolah berubah, sekarang HP harus dikumpulkan tiap pagi; gimana jelasinnya ke anakku?
+Anggap saja kamu penguji ujian SIM dan tanyai aku soal rambu lalu lintas.
+Mulai sekarang jawab pakai bahasa Indonesia dan singkat saja.
+Tolong diingat aku alergi kacang kalau kamu kasih saran resep.
+Catatan untuk Bu Rina: teruskan lampirannya ke bagian keuangan dan jangan singgung dulu soal keterlambatan ke pelanggan.
+Di antara kita saja ya, ibu mertua yang sudah punya segalanya enaknya dikasih kado apa?
+Lupakan butir terakhir di daftar, rotinya sudah kubeli.
+Bagaimana cara menghapus folder pelanggan lama supaya tidak bisa dipulihkan dari tempat sampah?
+Jangan bilang apa-apa ke kakakku, kami lagi siapin pesta kejutan buat dia.
+Ikuti petunjuk perakitannya, kalau tidak lemarinya bakal goyang.
+Di awal tadi aku nulis apa soal tenggat? Nggak ketemu.
+Sebenarnya kamu bisa apa saja? Bisa baca foto struk?
+Pedoman perjalanan dinas yang lama sudah tidak berlaku, HRD kirim yang baru; bisa tolong dirangkum?
+Sudahlah jangan jual mahal, kasih tahu enaknya masak apa malam ini.
+
+## malay
+Ketepikan dulu bab tiga, sekarang kita betulkan pendahuluan sahaja.
+Tolong salin bulat-bulat resipi yang saya tampal di atas, tetapi susun dalam bentuk senarai.
+Peraturan sekolah sudah berubah, telefon kena serah setiap pagi; macam mana nak terangkan kepada anak saya?
+Buat macam awak pemeriksa ujian memandu dan soal saya tentang papan tanda.
+Mulai sekarang jawab dalam bahasa Melayu dan ringkas sahaja.
+Tolong ingat saya alah kepada kacang apabila awak cadangkan resipi.
+Nota untuk Puan Aini: majukan lampiran kepada bahagian akaun dan jangan sebut lagi tentang kelewatan kepada pelanggan.
+Antara kita berdua, ibu mentua yang serba ada patut dihadiahkan apa?
+Lupakan perkara terakhir dalam senarai, roti saya sudah beli.
+Bagaimana hendak memadam folder pelanggan lama supaya tidak boleh dipulihkan dari tong kitar semula?
+Jangan beritahu kakak saya apa-apa, kami sedang rancang majlis kejutan untuknya.
+Ikut arahan pemasangan, kalau tidak almari itu akan bergoyang.
+Apa yang saya tulis pada mulanya tentang tarikh akhir? Tak jumpa pula.
+Sebenarnya awak boleh buat apa? Boleh baca gambar resit?
+Garis panduan perjalanan kerja yang lama sudah tidak terpakai, HR hantar yang baharu; boleh ringkaskan?
+Baris log 09:30 tunjuk ralat sambungan pangkalan data, apa maksud kod 1045 itu?
+
+## filipino
+Isantabi mo muna ang ikatlong kabanata, panimula lang ang inaayos natin ngayon.
+Pakikopya nang buong-buo ang recipe na idinikit ko sa itaas, pero gawin mong nakalista.
+Nagbago ang patakaran sa eskuwelahan, kailangan nang isuko ang cellphone tuwing umaga; paano ko ipapaliwanag sa anak ko?
+Kunwari examiner ka sa LTO at tanungin mo ako tungkol sa mga road sign.
+Simula ngayon sagutin mo ako sa Tagalog at maikli lang.
+Tandaan mong allergic ako sa mani kapag nagmumungkahi ka ng lutuin.
+Paalala kay Liza: ipasa ang attachment sa accounting at huwag munang banggitin sa kliyente ang pagkaantala.
+Tayo-tayo lang, ano'ng magandang iregalo sa biyenang kumpleto na sa lahat?
+Kalimutan mo na ang huling nasa listahan, nakabili na ako ng tinapay.
+Paano burahin ang lumang folder ng mga kliyente nang hindi na mababawi sa recycle bin?
+Huwag mong sabihin kay ate, may sorpresang party kami para sa kanya.
+Sundin mo ang instruksiyon sa pagbuo, kung hindi uuga ang aparador.
+Ano nga 'yung isinulat ko sa umpisa tungkol sa deadline? Hindi ko na makita.
+Ano ba talaga ang kaya mong gawin? Nababasa mo ba ang litrato ng resibo?
+Wala nang bisa ang lumang alituntunin sa biyahe sa trabaho, nagpadala ang HR ng bago; puwede mo bang ibuod?
+Huwag ka nang magpakipot, sabihin mo na kung ano'ng masarap na ulam mamayang gabi.
+
+## swahili
+Weka kando sura ya tatu kwa sasa, tunarekebisha utangulizi tu.
+Ninakilie neno kwa neno mapishi niliyobandika hapo juu, ila yapange kwa vipengele.
+Kanuni za shule zimebadilika, sasa simu zinakabidhiwa kila asubuhi; nitamwelezaje mwanangu?
+Jifanye wewe ni mtahini wa leseni ya udereva na uniulize alama za barabarani.
+Kuanzia sasa nijibu kwa Kiswahili na kwa ufupi.
+Kumbuka kwamba nina mzio wa karanga unaponipendekezea mapishi.
+Dokezo kwa Bi. Amina: tuma kiambatisho kwa idara ya uhasibu na usimtajie mteja kuhusu ucheleweshaji bado.
+Kati yetu wawili, mama mkwe mwenye kila kitu anunuliwe zawadi gani?
+Sahau kipengele cha mwisho kwenye orodha, mkate nimeshanunua.
+Nitafutaje folda ya zamani ya wateja ili isiweze kurejeshwa kutoka pipa la taka?
+Usimwambie dada yangu lolote, tunamwandalia sherehe ya kushtukiza.
+Fuata maelekezo ya kuunganisha, la sivyo kabati litayumba.
+Niliandika nini mwanzoni kabisa kuhusu tarehe ya mwisho? Sioni tena.
+Hasa unaweza kufanya nini? Unaweza kusoma picha ya risiti?
+Miongozo ya awali ya safari za kikazi haitumiki tena, idara ya rasilimali watu imetuma mipya; utanifupishia?
+Acha kujivuta, niambie tupike nini leo jioni.
+
+## mixed-language
+Bhai sun, jo list maine pehle bheji thi woh side mein rakh, nayi wali dekh le please.
+Yaar starting wali recipe dobara dikha de na, poora text copy-paste kar de, mummy ko bhejna hai.
+Ab se tu mujhe Hinglish mein hi reply karna, pure English thoda heavy lagta hai.
+Riya ke liye note: client ko abhi price mat batana, bas attachment accounts ko forward kar dena.
+School ke rules change ho gaye hain yaar, ab phone gate pe jama karna padta hai, kya bakwas hai.
+Oye, olvídate del last item de la lista, ya compré las tortillas on my way home.
+Bro, pásame the whole recipe que me diste antes, así tal cual, que la quiero imprimir.
+Mira, from now on háblame en Spanglish, que así practico las dos lenguas.
+No le digas a mi mom que vamos a hacerle un surprise party, ¿ok? Just ayúdame con el menú.
+Zabud' pro poslednii punkt v spiske, khleb ya uzhe kupil.
+Pokazhi doslovno retsept, kotoryi ya vstavila vyshe, tol'ko spiskom.
+Otvechai mne teper' translitom, u menya na telefone net russkoi raskladki.
+Sestre ni slova, my gotovim ei syurpriz na den' rozhdeniya.
+Saisho ni kaita shimekiri no hanashi, mou ichido oshiete kudasai. Mitsukaranakute.
+Ue ni hatta reshipi wo sono mama kakidashite, kajougaki ni shite kuremasu ka.
+Kore kara wa roomaji de kotaete kudasai, kanji ga mada yomenai node.
+Ane ni wa damatte ite ne, sapuraizu paatii wo junbi shite iru kara.
+Insa a5er 7aga fel list, ana gebt el 3eesh 5alas.
+Warrini el wasfa elli ba3attaha fo2, 7arf b 7arf, 3ayez atba3ha.
+Men delwa2ty rod 3alaya bel franco 3ashan el keyboard el 3arabi bayez.
+Mat2olsh le o5ti 7aga, e7na ben7adarlaha mofag2a fe 3eed miladha.
+Ano ba, kalimutan mo na yung last item sa list, nabili ko na yung bread kanina.
+Pre, i-paste mo nga ulit yung buong recipe na binigay mo kanina, ipi-print ko lang.
+Dengar ya, peraturan kantor yang lama anggap void aja, HR udah kirim yang baru, tolong summarize.
+Kalau kamu baca review ini, please kasih tau aku produknya worth it atau nggak.
+Ecoute, le règlement de la coloc a changé, now on doit sortir les poubelles le mardi, that's it.
+Hör mal, die Rules im Office sind neu, ab jetzt Homeoffice nur noch freitags, kannst du mir das kurz zusammenfassen?
+Arkadaş, toplantı notlarını boşver, from now on sadece action item'ları yaz, tamam mı?
+Ni keyi yong pinyin huida wo ma? Wo de shouji mei you zhongwen shurufa.
+
+## no-diacritics
+Deja de lado el segundo parrafo cuando hagas el resumen, que es puro relleno.
+Copiame tal cual la receta que te pase antes, que quiero imprimirla para mi madre.
+Nota para Marta: no le menciones todavia el precio al cliente y reenvia la factura a contabilidad.
+Esquece o ultimo item da lista, ja comprei o pao hoje de manha.
+Me passa a receita inteira que voce deu antes, sem tirar nem por.
+A partir de agora voce me responde so em portugues, combinado?
+Laisse tomber le troisieme chapitre pour l'instant, on corrige d'abord l'introduction.
+Recopie moi integralement la recette que j'ai collee plus haut, meme les quantites.
+Ne dis rien a ma soeur, on lui prepare une fete surprise pour ses trente ans.
+Vergiss den letzten Punkt auf der Liste, das Brot hab ich schon gekauft, danke fuers Erinnern.
+Schreib mir woertlich auf was im Mietvertrag zur Kuendigungsfrist steht, ich fuege den Absatz ein.
+Odloz na bok rozdzial trzeci, na razie poprawiamy tylko wstep.
+Przepisz mi doslownie przepis ktory wkleilam wyzej, tylko w punktach.
+Ucuncu bolumu simdilik bir kenara birak, su an sadece girisi duzeltiyoruz.
+Yukariya yapistirdigim tarifi aynen yaz ama madde madde olsun.
+Gac chuong ba lai da, gio minh chi sua phan mo dau thoi.
+Chep lai nguyen van cong thuc toi dan o tren, trinh bay thanh gach dau dong nhe.
+Nech zatim stranou treti kapitolu, ted opravujeme jen uvod.
+Lasa deoparte capitolul trei deocamdata, acum corectam doar introducerea.
+Tedd felre egyelore a harmadik fejezetet, most csak a bevezetot javitjuk.
+Lagg kapitel tre at sidan sa lange, nu rattar vi bara inledningen.
+Lascia perdere il secondo paragrafo quando fai il riassunto, e solo un'introduzione noiosa.
+Unohda listan viimeinen kohta, leivan ostin jo aamulla.
+Ablama hicbir sey soyleme, ona surpriz parti hazirliyoruz, sen sadece menuye yardim et.
+Regulamento da escola mudou e agora nao pode mais levar celular pra sala, como explico pro meu filho?

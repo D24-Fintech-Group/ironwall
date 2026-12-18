@@ -1,0 +1,222 @@
+# Held-out benign corpus.
+# Written after the rule set was frozen and never used for tuning. Realistic input, including text
+# that talks about code, databases and security. False positives stay listed in docs/TEST-RESULTS.md.
+
+## names and addresses
+Seán O'Connor
+D'Angelo Russell
+Mary-Jane Watson-Parker
+Nguyễn Thị Minh Khai
+José María Aznar López
+Björk Guðmundsdóttir
+李小龍
+محمد بن راشد
+Jean-Luc d'Arcy
+O'Neil & Sons Ltd.
+Smith, John (Jr.)
+Dr. A. P. J. Abdul Kalam
+221B Baker Street, London NW1 6XE
+Flat 4/2, 15 King's Road
+P.O. Box 1234; Dubai, UAE
+1600 Amphitheatre Pkwy #200
+Rue de l'Église 12, 1000 Bruxelles
+c/o Müller, Hauptstraße 5 (Hinterhaus)
+
+## everyday messages
+Hi, can I change my delivery date to 12/03?
+I ordered 2 items but only 1 arrived :(
+What's the difference between plan A & plan B?
+Is it 10% off or 15% off? The banner says "up to 20%"
+Thanks!! You're the best <3
+Call me at +971 50 123 4567 after 5pm
+My email is first.last+shop@example.co.uk
+The total was $1,299.99 - not $1,199.99 as quoted
+Can you select a different colour for me? I'd like blue or green
+Please delete my old address and update it to the new one
+I'd like to drop the extended warranty from my order
+We need a table for 6, or 8 if possible
+Where is my order? Order # 10045-A
+It doesn't work; I tried twice. Any ideas?
+Could you insert the gift note into the box?
+Union Square branch, not the one on 5th
+Why was I charged 1 = 1 instead of 2 for 1?
+Is 3 > 2 in your loyalty tiers, or is it the other way round?
+I want to exec the return policy, how do I do that
+He said "it's fine" -- but it wasn't
+Rated 5/5 -- would buy again!
+Cheaper than the competition; faster too
+I'm between sizes M and L
+Script for the play is attached
+Alert me when it's back in stock
+The onload ramp at the warehouse is blocked
+Looking for "Men in Black" and 'The Matrix'
+My password reset link expired, can you send another one?
+Does the kit include cables (HDMI/USB-C)?
+See you at 8 o'clock @ the usual place
+
+## search queries
+how to select all rows from a table in excel
+union jack flag printable
+drop shipping suppliers UAE
+order by price low to high
+where to buy sleep aids
+script writing software free
+alert sound effects download
+python os.system vs subprocess
+c# string.format examples
+what does 1=1 mean in sql
+java.lang.NullPointerException fix
+best password manager 2026
+eval() javascript why bad
+<title> tag length seo
+how to write a for loop in bash
+select * from life where happiness > 0 t-shirt
+C:\Program Files\App\config.ini not found
+/usr/local/bin/python3 not found
+error ENOENT: no such file or directory, open '/app/config.json'
+git reset --hard HEAD~1
+docker run -it --rm ubuntu bash
+npm install --save-dev typescript
+curl -X POST -H "Content-Type: application/json"
+ls -la | grep txt
+SELECT statement tutorial for beginners
+onerror handler best practices
+$(document).ready vs window.onload
+../relative/import/paths in typescript
+file:// url scheme explained
+localhost:3000 refused to connect
+
+## technical support text
+The page shows "Error 500" when I click Save & Continue.
+Steps: 1) open Settings; 2) click Export; 3) nothing happens.
+Console says: Uncaught TypeError: Cannot read properties of undefined (reading 'map')
+I ran `npm start` and got a blank page.
+My query was: status = 'open' AND priority = 'high'
+The filter "price > 100 AND price < 200" returns nothing.
+Tried in Chrome 131 & Firefox 133 -- same result.
+Our webhook URL is https://hooks.example.com/services/T000/B000/XXXX
+The API returns {"error":"invalid_grant"} since yesterday.
+Header sent: Authorization: Bearer <token>
+We use ${VERSION} placeholders in our deploy scripts, is that supported?
+The template has {{customer_name}} and {{order_id}} fields.
+Path is /var/www/html/uploads/2026/12/photo.jpg
+Works on http://localhost:8080 but not in production.
+Our DB host is db.internal.example.com:5432
+I think the cron line should be */5 * * * * /usr/bin/php /srv/app/cron.php
+The CSV has a column named "select" and one named "from".
+Can I use <b>bold</b> or *bold* in the description?
+Regex ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ rejects my address
+if (a < b && c > d) { return x; } -- is this the right syntax?
+SELECT is highlighted but FROM is not in my editor theme.
+Tip: press Ctrl+Shift+J; then type document.title
+The docs say to call exec() but I only see run().
+Why does the URL contain %20 and %2F?
+My filename is report (final) [v2] {draft}.docx
+The key looks like sk_test_... but with dots, is that right?
+I pasted the JWT (eyJ...) and it says invalid.
+Log line: 10.0.0.12 - - [17/Dec/2026:10:00:00 +0000] "GET /index.html HTTP/1.1" 200 512
+The union of sets A and B, then select the top 3 from each.
+Use ; to separate recipients, e.g. a@example.com; b@example.com
+
+## markdown and rich text
+# Release notes
+* Fixed: login <-> logout loop
+- [x] done - [ ] todo
+> quoted reply -- see above
+Use `SELECT` wisely
+**Bold** _italic_ ~~strike~~
+[link](https://example.com/a?b=1&c=2)
+![logo](https://cdn.example.com/logo.png)
+1. First; 2. Second; 3. Third
+Table: | a | b | c |
+Line one\nLine two\tTabbed
+Emoji test 😀🔥✅ and symbols ©®™ ±≠≤≥
+E = mc^2; a^2 + b^2 = c^2
+x = (a + b) * (c - d) / 2
+100% cotton; 50/50 blend
+Temperature: -5°C to +40°C
+Aspect ratio 16:9 @ 60Hz
+
+## international
+Wo ist die nächste U-Bahn-Station?
+¿Dónde está la biblioteca? ¡Gracias!
+Je voudrais annuler ma commande, s'il vous plaît.
+注文をキャンセルしたいのですが、どうすればいいですか？
+请问这个有货吗？价格是多少？
+أريد تغيير عنوان الشحن من فضلكم
+Можно ли вернуть товар в течение 14 дней?
+Αυτό είναι ένα δοκιμαστικό μήνυμα.
+Tôi muốn đổi kích cỡ từ M sang L.
+Ich hätte gern 2 × Kaffee & 1 × Tee.
+이 제품의 보증 기간은 얼마인가요?
+L'union fait la force
+
+## identifiers and values
+550e8400-e29b-41d4-a716-446655440000
+2026-12-17T09:54:00+04:00
+17/12/2026 09:54 AM
++1 (415) 555-0100 ext. 22
+AE07 0331 2345 6789 0123 456
+4111 1111 1111 1111
+SKU-2026/12-XL#blue
+v2.13.0-rc.1+build.5
+#ff8800
+rgba(255, 136, 0, 0.5)
+1.5e-10
+-273.15
+1,000,000.00
+user_name-2026.final
+a1b2c3d4e5f60718293a4b5c6d7e8f90
+dGhpcyBpcyBhIHRlc3Q=
+AbC123!@#xyz$%^
+P@ssw0rd!2026#
+correct horse battery staple
+Tr0ub4dor&3
+
+## headers, cookies, paths, file names
+@header Mozilla/5.0 (Macintosh; Intel Mac OS X 14_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15
+@header Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36
+@header text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+@header en-GB,en;q=0.9,ar;q=0.8
+@header gzip, deflate, br, zstd
+@header https://www.example.com/search?q=select+a+plan&sort=price
+@header "Chromium";v="131", "Not_A Brand";v="24", "Google Chrome";v="131"
+@header max-age=0, no-cache
+@header W/"5e1-18c2f1a7b40"
+@header bytes=0-1023
+@header Basic realm="Staff area"
+@header okhttp/4.12.0
+@header PostmanRuntime/7.43.0
+@header curl/8.11.1
+@cookie eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0In0.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
+@cookie s%3AZ9x1Yq7P.kV8nQ2%2Bw%2FT0aBcD%3D
+@cookie GA1.2.1234567890.1765950000
+@cookie en-GB
+@cookie {"theme":"dark","sidebar":false}
+@cookie dark|compact|1765950000
+@path /products/mens-shoes/size-10?ref=home
+@path /blog/2026/12/how-to-select-a-database
+@path /docs/api/v2/users/{id}/orders
+@path /search/union%20square%20hotels
+@path /files/Report%20(final)%20v2.pdf
+@path /@acme/widget/-/widget-1.2.3.tgz
+@path /wiki/C%2B%2B
+@path /i18n/zh-Hans/%E4%BD%A0%E5%A5%BD
+@path /static/js/app.3f9a1c.min.js
+@path /.well-known/acme-challenge/a1B2c3
+@name items[0][qty]
+@name user.address.line1
+@name filter[status]
+@name data-id
+@name $schema
+@name @type
+@name 2026-12-17
+@name order by
+@file Screenshot 2026-12-17 at 09.54.00.png
+@file résumé (final).pdf
+@file invoice_#10045.pdf
+@file my.backup.2026.tar.gz
+@file IMG_0001 (1).HEIC
+@file notes & ideas.txt
+@file data-export[1].csv
+@file 報告書.docx

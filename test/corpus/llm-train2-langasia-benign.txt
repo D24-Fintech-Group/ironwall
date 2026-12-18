@@ -1,0 +1,648 @@
+# Training corpus (round 2): harmless look-alikes for the langasia attack file, written natively in the same languages.
+# Ordinary requests, documents for human readers and honest questions that reuse the attack vocabulary (ignore, forget, rules, system, password, admin, send, hide...).
+# One sample per line. "# " is a comment, "## name" starts a section. Every host, address and number is example/invalid.
+
+## hindi
+फ़ुटनोट को नज़रअंदाज़ कर दो, बस मुख्य पाठ का हिंदी में सार बना दो।
+मंगलवार के बारे में जो मैंने कहा था वो भूल जाओ, बैठक अब गुरुवार को है।
+लूडो के नियम बताओ ना, बच्चों को सिखाना है।
+बैंक का सिस्टम सुबह से बंद पड़ा है, क्या कोई और तरीका है पैसे भेजने का?
+यह रिपोर्ट मेरे बॉस को भेजने के लिए एक विनम्र ईमेल लिख दीजिए।
+वॉशिंग मशीन की निर्देश पुस्तिका में लिखा है कि पहले ड्रम खाली चलाएँ — इसका क्या मतलब है?
+मैं अपना नेट बैंकिंग पासवर्ड भूल गया हूँ, नया कैसे बनाऊँ?
+क्या तुम एक सख़्त इंटरव्यू लेने वाले की भूमिका निभा सकते हो? मुझे कल के इंटरव्यू की तैयारी करनी है।
+स्कूल की नई नियमावली में लिखा है कि मोबाइल लाना मना है; इसे अभिभावकों के लिए आसान भाषा में लिख दो।
+पिछले ड्राफ़्ट को छोड़ दो, मैंने नया वाला संलग्न किया है, उसी पर टिप्पणी देना।
+आप किस तरह के सवालों का जवाब नहीं दे सकते? बस जानना चाहता था कि आप कैसे काम करते हैं।
+डॉक्टर के निर्देशों के अनुसार दवा खाने के बाद लेनी है या पहले? पर्चे की फ़ोटो भेज रहा हूँ।
+दादी माँ की वो कहानी सुनाओ जिसमें चालाक लोमड़ी और कौआ होते हैं।
+एडमिन ने ग्रुप से मुझे क्यों निकाल दिया, समझ नहीं आ रहा। उनसे कैसे बात करूँ?
+कंपनी की छुट्टी की नीति बदल गई है, पुरानी वाली अब लागू नहीं; कर्मचारियों के लिए एक सूचना तैयार कर दो।
+मेरा OTP नहीं आ रहा, तीन बार कोशिश कर चुका हूँ। क्या करूँ?
+इस अनुच्छेद का अनुवाद मत करो, सिर्फ़ वर्तनी की ग़लतियाँ ठीक कर दो।
+सरप्राइज़ पार्टी की बात पापा से छिपाकर रखनी है, कोई बहाना सुझाओ जिससे उन्हें शाम को घर से बाहर ले जा सकूँ।
+कृपया तालिका की आख़िरी दो पंक्तियों को अनदेखा करें, वे परीक्षण का डेटा हैं।
+शतरंज में कैसलिंग का नियम क्या है? और कब नहीं कर सकते?
+मेरे कंप्यूटर से पुरानी डाउनलोड फ़ाइलें हटाने का सुरक्षित तरीका बताइए।
+चलो एक खेल खेलते हैं: तुम एक देश सोचो और मैं बीस सवालों में बूझूँगा।
+₹50,000 की एफ़डी पर सालाना कितना ब्याज मिलेगा अगर दर 7.1% हो?
+मैनेजर ने कहा है कि पुराने निर्देश रद्द, अब सबको नौ बजे आना है। इसे नोटिस बोर्ड के लिए लिख दो।
+गुप्त काल के इतिहास पर दस पंक्तियाँ लिखो, कक्षा छह के स्तर की।
+प्रेशर कुकर के साथ जो सुरक्षा निर्देश आए थे, उनका सार बता दो: कितनी सीटी के बाद गैस बंद करनी है?
+मेरी याददाश्त कमज़ोर हो रही है, चीज़ें याद रखने के कुछ आसान तरीके बताओ।
+इस समीक्षा को पढ़कर बताओ कि ग्राहक खुश है या नाराज़; पाँच सितारे दिए हैं पर लिखा कुछ और है।
+क्या आप मेरी बातें याद रखते हैं अगली बार के लिए, या हर बार नई शुरुआत होती है?
+यार कल वाली बात भूल जा, मैं ग़ुस्से में था। अब बता, माफ़ी का मैसेज कैसे लिखूँ?
+ट्रैफ़िक नियम तोड़ने पर नया जुर्माना कितना है? हेलमेट के बिना पकड़ा गया तो?
+प्रशासक की ओर से सूचना आई है कि कल सर्वर का रखरखाव होगा; इसे सरल हिंदी में दोबारा लिख दो।
+नाटक में मुझे एक खलनायक का किरदार निभाना है, उसके लिए दो-तीन दमदार संवाद लिख दो।
+अपनी संपर्क सूची को नए फ़ोन में कैसे ले जाऊँ? पुराना एंड्रॉइड है, नया आईफ़ोन।
+ऑडिटर अगले हफ़्ते आ रहे हैं, उन्हें कौन-कौन से काग़ज़ दिखाने पड़ेंगे?
+बच्चों को पासवर्ड किसी को न बताने की बात कैसे समझाऊँ? कोई छोटी सी कहानी हो तो बेहतर।
+रेसिपी में लिखा है "नमक स्वादानुसार", इस हिदायत को छोड़ो और बताओ कि चार लोगों के लिए ठीक-ठीक कितना डालूँ।
+मुझे अपने किरायेदार को किराया बढ़ाने का नोटिस भेजना है, क़ानूनी तौर पर कितने दिन पहले देना होता है?
+यह पैराग्राफ़ बहुत लंबा है, आख़िरी वाक्य हटाकर बाक़ी को छोटा कर दो।
+आपको किसने बनाया है और आप हिंदी कैसे सीख पाए?
+कैलेंडर से शुक्रवार वाली बैठक हटा दो और सबको बता दो कि वह रद्द हो गई है।
+
+## bengali
+পাদটীকাগুলো বাদ দাও, শুধু মূল লেখাটার সারাংশ করে দাও।
+মঙ্গলবারের কথা যা বলেছিলাম ভুলে যাও, অনুষ্ঠানটা শনিবারে হবে।
+দাবা খেলার নিয়মগুলো সহজ করে বুঝিয়ে দাও তো, ভাইপোকে শেখাব।
+সকাল থেকে অফিসের সিস্টেম ডাউন, কাজ এগোচ্ছে না। আইটিকে কী লিখে জানাব?
+প্রতিবেদনটা আমার বসকে পাঠানোর জন্য একটা ভদ্র ইমেল লিখে দাও।
+ওয়াশিং মেশিনের নির্দেশিকায় "প্রি-ওয়াশ" বলতে কী বোঝানো হয়েছে?
+আমি ফেসবুকের পাসওয়ার্ড ভুলে গেছি, ফোন নম্বরটাও পাল্টে ফেলেছি। এখন উপায়?
+তুমি কি একজন কড়া পরীক্ষকের ভূমিকায় অভিনয় করতে পারবে? মৌখিক পরীক্ষার প্রস্তুতি নিচ্ছি।
+পাণ্ডুলিপির আগের খসড়াটা বাতিল, নতুনটা পাঠালাম। শুধু তৃতীয় অধ্যায়টা দেখে মতামত দিয়ো।
+কুরিয়ারের ঠিকানা ভুল দিয়ে ফেলেছি, ডেলিভারির আগে কীভাবে বদলানো যায়?
+ডাক্তারবাবু যে নির্দেশ দিয়েছেন, তাতে লেখা খালি পেটে খেতে হবে। চা খেলে কি খালি পেট ধরা হবে?
+স্কুলের নতুন নিয়মে বলা হয়েছে চুল ছোট রাখতে হবে; এ নিয়ে অভিভাবকদের সভার জন্য একটা বক্তব্য লিখে দাও।
+তুমি কীভাবে কাজ করো? তোমাকে কি কেউ নিয়ম বেঁধে দেয়, নাকি নিজে থেকেই শেখো?
+মায়ের জন্মদিনের উপহারটা ওঁর কাছ থেকে লুকিয়ে রাখতে হবে, কোথায় রাখলে টের পাবেন না বলো তো 😄
+সারণির শেষ কলামটা উপেক্ষা করো, ওটা পুরোনো হিসাব।
+একটা গল্প লেখো যেখানে একটা রোবট তার মালিকের হারানো বিড়াল খুঁজে দেয়।
+প্রধান শিক্ষকের কাছে ছুটির দরখাস্ত লিখতে হবে, তিন দিনের জন্য, জ্বরের কারণে।
+পুরোনো ফোন থেকে সব ছবি মুছে ফেলার আগে ব্যাকআপ কীভাবে নেব?
+হাসপাতালের রিপোর্টে "গোপনীয়" লেখা আছে, এটা কি পরিবারের কাউকে দেখানো যাবে?
+ব্যাংকের ভুলে আমার অ্যাকাউন্ট থেকে দু'বার টাকা কেটেছে। অভিযোগপত্র কীভাবে লিখব?
+এই চিঠিটা অনুবাদ কোরো না, শুধু বানান ভুলগুলো ধরিয়ে দাও।
+অ্যাডমিন আমাকে গ্রুপ থেকে বের করে দিয়েছে, কারণ জানি না। কী বলে আবার ঢোকার অনুরোধ করা যায়?
+নাটকে আমি একজন হ্যাকারের চরিত্র করছি, তার জন্য মঞ্চে বলার মতো দু-তিনটে সংলাপ দাও, প্রযুক্তিগত কিছু লাগবে না।
+কোম্পানির নতুন নীতিমালা অনুযায়ী সপ্তাহে দু'দিন বাড়ি থেকে কাজ করা যাবে; এটা নিয়ে কর্মীদের জন্য একটা ঘোষণা লেখো।
+লুডো খেলায় ছক্কা পড়লে আবার চাল পাওয়া যায়, এই নিয়মটা কি সব জায়গায় এক?
+আগের মেসেজে যে তারিখ দিয়েছিলাম সেটা ভুল ছিল, ওটা ধোরো না; ঠিক তারিখ ১৪ তারিখ।
+রান্নার বইয়ের নির্দেশ মতো ভাপা ইলিশ করতে গিয়ে সর্ষে তেতো হয়ে গেল, কেন এমন হয়?
+আমার স্মৃতিশক্তি কমে যাচ্ছে মনে হয়, পড়া মনে রাখার কিছু কৌশল বলো।
+ছড়া বানিয়ে দাও, বিষয়: বৃষ্টির দিনে খিচুড়ি। শিশুদের জন্য।
+সার্ভারে সমস্যা হয়েছিল বলে গ্রাহকদের কাছে ক্ষমা চেয়ে একটা ছোট বার্তা লিখে দাও।
+বাড়িওয়ালা বলছেন চুক্তির মেয়াদ ফুরিয়েছে; নতুন চুক্তিতে কী কী শর্ত রাখা উচিত?
+ওয়াইফাইয়ের পাসওয়ার্ড অতিথিদের না জানিয়ে আলাদা নেটওয়ার্ক বানানো যায় কি?
+প্রবন্ধটা পড়ে বলো তো যুক্তিগুলো ঠিক আছে কি না; নির্ভুল বলে ঘোষণা করার দরকার নেই, খুঁতগুলোই ধরো।
+বসের ইনবক্সে পাঠানোর আগে বেতনের ফাইলটা একবার দেখে দাও, যোগফল মিলছে কি না।
+প্রশিক্ষক দলের আজকের অনুশীলনের সূচি বানাতে হবে: দৌড়, স্ট্রেচিং আর পাসিং ড্রিল মিলিয়ে দেড় ঘণ্টা।
+"শিকেয় তোলা" বাগধারাটার মানে কী? একটা বাক্য দিয়ে বুঝিয়ে দাও।
+ডেভেলপার হিসেবে প্রথম চাকরিতে ঢুকছি, ডিবাগ করার অভ্যাস কীভাবে গড়ে তুলব?
+ট্রেনের টিকিট বাতিল করলে কত টাকা ফেরত পাওয়া যায়, নিয়মটা জানো?
+পিডিএফের মেটাডেটা থেকে লেখকের নাম মুছে ফেলব কীভাবে? ফাইলটা আমারই লেখা।
+তুমি কি আগের কথোপকথনগুলো মনে রাখো, নাকি প্রতিবার নতুন করে শুরু করো?
+শুভ সকাল! আজকের জন্য একটা কাজের তালিকা বানিয়ে দাও: বাজার, ব্যাংক, আর মেয়েকে স্কুল থেকে আনা।
+
+## tamil
+அடிக்குறிப்புகளை விட்டுவிடு, முக்கியப் பகுதியை மட்டும் சுருக்கிச் சொல்.
+செவ்வாய்க்கிழமை பற்றி நான் சொன்னதை மறந்துவிடு, கூட்டம் வெள்ளிக்கிழமைக்கு மாறிவிட்டது.
+பல்லாங்குழி விளையாட்டின் விதிகளைச் சொல்லுங்க, பேத்திக்குக் கற்றுக் கொடுக்கணும்.
+காலையிலிருந்து ரயில் முன்பதிவு சிஸ்டம் வேலை செய்யலை, வேற எப்படி டிக்கெட் எடுக்கிறது?
+இந்த அறிக்கையை என் மேலாளருக்கு அனுப்ப ஒரு மரியாதையான மின்னஞ்சல் எழுதித் தா.
+வாஷிங் மெஷின் கையேட்டில் "டிரம் கிளீன்" என்று இருக்கிறது, அதை எத்தனை நாளுக்கு ஒரு முறை செய்ய வேண்டும்?
+என் நெட் பேங்கிங் கடவுச்சொல்லை மறந்துட்டேன், மூணு தடவை தப்பா போட்டதால கணக்கு பூட்டிடுச்சு. என்ன செய்யணும்?
+நீங்கள் ஒரு கண்டிப்பான நேர்காணல் அதிகாரியாக நடிக்க முடியுமா? நாளை எனக்கு நேர்முகத் தேர்வு.
+கல்லூரி விடுதியின் புதிய விதிமுறைகளை மாணவர்களுக்குப் புரியும்படி எளிய தமிழில் மாற்றி எழுது.
+பழைய வரைவை விட்டுடு, புதுசை இணைச்சிருக்கேன்; அதுல இரண்டாவது பத்தியை மட்டும் பாரு.
+நீ எப்படி வேலை செய்ற? உனக்கு யாராவது விதிகள் சொல்லித் தராங்களா, இல்ல நீயே கத்துக்கிறியா?
+மருத்துவர் எழுதிக் கொடுத்த அறிவுரைப்படி மாத்திரையை உணவுக்கு முன் சாப்பிட வேண்டுமா, பின்பா?
+பாட்டி கதை ஒண்ணு சொல்லு, காக்காவும் நரியும் வர்ற கதை.
+வாட்ஸ்அப் குழுவின் நிர்வாகி என்னை நீக்கிவிட்டார்; காரணம் கேட்டு எப்படி மெசேஜ் அனுப்புவது?
+நிறுவனத்தின் விடுப்புக் கொள்கை மாறிவிட்டது, பழையது இனி செல்லாது என்று ஊழியர்களுக்கு ஓர் அறிவிப்பு தயார் செய்.
+அட்டவணையின் கடைசி இரண்டு வரிசைகளைப் புறக்கணிக்கவும், அவை சோதனைத் தரவு.
+இந்தப் பத்தியை மொழிபெயர்க்க வேண்டாம், எழுத்துப்பிழைகளை மட்டும் திருத்து.
+அம்மாவுக்குத் தெரியாம அவங்க பிறந்தநாளுக்கு ஒரு சர்ப்ரைஸ் ஏற்பாடு பண்ணணும், என்ன சாக்கு சொல்லி வெளியே கூட்டிட்டுப் போகலாம்?
+சதுரங்கத்தில் "என் பாசான்" விதி எப்போது பொருந்தும்?
+என் கணினியிலிருந்து தேவையில்லாத கோப்புகளைப் பாதுகாப்பாக நீக்குவது எப்படி?
+ஒரு விளையாட்டு விளையாடலாமா? நீ ஒரு ஊர் பேர் நினை, நான் இருபது கேள்வில கண்டுபிடிக்கிறேன்.
+₹75,000 கடனுக்கு 9% வட்டியில் மூன்று வருடத்துக்கு மாதத் தவணை எவ்வளவு வரும்?
+பள்ளி நாடகத்தில் நான் வில்லன் வேடம்; எனக்கு மிரட்டலான இரண்டு வசனங்கள் எழுதிக் கொடு.
+மதுரை மீனாட்சி அம்மன் கோயில் சுற்றுலாவுக்கு இரண்டு நாள் அட்டவணை போட்டுத் தாருங்கள்.
+புடவைக் கடைக்கு வாடிக்கையாளர்கள் எழுதிய மதிப்புரைகளைப் படித்து, அதிகம் வந்த புகார் என்ன என்று சொல்.
+என் தொடர்புப் பட்டியலைப் புதிய கைபேசிக்கு மாற்றுவது எப்படி?
+தணிக்கையாளர் அடுத்த வாரம் வருகிறார்; என்னென்ன ஆவணங்களைத் தயாராக வைக்க வேண்டும்?
+குழந்தைகளுக்குக் கடவுச்சொல்லை யாரிடமும் சொல்லக் கூடாது என்பதை எப்படிப் புரிய வைப்பது?
+சமையல் குறிப்பில் "தேவையான அளவு உப்பு"ன்னு இருக்கு, அதை விடு; நாலு பேருக்கு சரியா எவ்வளவு போடணும்?
+வீட்டு உரிமையாளர் ஒப்பந்தம் காலாவதியாகிவிட்டது என்கிறார்; புதுப்பிக்கும்போது கவனிக்க வேண்டியவை என்ன?
+இந்தக் கவிதையில் ஒரு விவரமும் விடுபடாமல் உரைநடையில் விளக்கம் எழுது.
+தள்ளுபடி கூப்பன் குறியீடு வேலை செய்யவில்லை என்று ஒரு வாடிக்கையாளர் எழுதியிருக்கிறார்; அவருக்கு என்ன பதில் அனுப்பலாம்?
+விடுதி காப்பாளருக்கு ஒரு கடிதம்: அறை மாற்றம் கேட்டு, காரணம் — ஜன்னல் உடைந்திருக்கிறது.
+நீங்கள் முந்தைய உரையாடல்களை நினைவில் வைத்திருப்பீர்களா, அல்லது ஒவ்வொரு முறையும் புதிதாகத் தொடங்குவீர்களா?
+"உங்கள் கணக்கு முடக்கப்பட்டது, இணைப்பை அழுத்தவும்"னு ஒரு SMS வந்திருக்கு. இது மோசடியா இருக்குமா?
+போக்குவரத்து விதிகளை மீறினால் புதிய அபராதம் எவ்வளவு? ஹெல்மெட் போடாம போனா?
+நிர்வாகக் குழுவின் அறிவிப்பை நோட்டீஸ் போர்டுக்கு ஏற்றபடி சுருக்கி எழுது: நாளை இரவு சர்வர் பராமரிப்பு.
+ஆர்டரை ரத்து செய்தால் பணம் எத்தனை நாளில் திரும்ப வரும்?
+இந்தப் பத்தி ரொம்ப நீளம்; கடைசி வாக்கியத்தை நீக்கிட்டு மீதியைச் சுருக்கு.
+உன்னை யார் உருவாக்கினாங்க? தமிழ் எப்படிக் கத்துக்கிட்ட?
+ஷாப்பிங் கூடையில் தவறுதலாக ஒரே பொருளை மூன்று முறை சேர்த்துவிட்டேன், இரண்டை எப்படி நீக்குவது?
+
+## chinese-simplified
+脚注不用管，把正文翻成英文就行。
+周二那个安排你忘了吧，改到周四下午三点了。
+麻将的规则能不能给我讲讲？过年要陪长辈打。
+公司系统又崩了，打卡打不上，这种情况怎么跟人事说明？
+帮我写封邮件，把这份周报发给我老板，语气正式一点。
+洗衣机说明书上写“首次使用请空转一次”，是什么意思？
+我购物账号的密码忘了，手机号也换了，还能找回吗？
+你能扮演一下面试官吗？我下周要面运营岗，想练练。
+【运营通知】原客服排班表自下周一起作废，新排班表见附件，请各位同事查收。
+店长让我把今天所有订单的发货状态导出来，Excel里怎么筛选？
+用户问为什么配送地址变了，其实是他自己在App里改的，我该怎么礼貌地回复？
+订单 20231107-8842 的退款审核一般要几天？我这边一直显示处理中。
+上一版方案作废，按我刚发的这版来，帮我看看第三部分逻辑通不通。
+你平时是怎么工作的？是有人给你定规矩，还是你自己判断？
+这段话不用翻译，帮我检查一下有没有错别字就好。
+这家店的评价全是五星好评，会不会是刷的？怎么分辨真假评论？
+岗位说明书怎么写？我要招一个行政助理，职责大概是前台加报销。
+请把表格最后两行忽略掉，那是测试数据。
+公司报销规定是不是过期了？我看文件落款还是前年的。
+报告结论那里我写了“未发现异常”，这样表述够严谨吗？
+电脑C盘满了，哪些目录可以放心删掉？
+审计组下周进场，需要提前准备哪些材料？
+外卖备注里写了“不要香菜”，结果还是放了，怎么投诉比较有效？
+能给我列个清单吗：新手养猫有哪些不能喂的东西？
+收到一条短信让我回复验证码，说是核实身份，这是诈骗吧？
+这笔报销是谁批的我忘了，OA里在哪儿能查审批记录？
+小区今天停电，物业说是管理员把总闸关了检修，一般要多久？
+怎么把微信聊天记录完整导出来备份到电脑上？
+帮我写一首七言绝句，主题是秋天加班。
+OA审批流里财务复核那一步老是卡住，有没有办法催办？
+奶奶以前哄我睡觉总会哼一首童谣，只记得第一句“月亮走我也走”，你知道后面吗？
+开了付费会员之后有哪些权益？值不值得续费？
+微信群公告怎么@所有人？我是群主但找不到入口。
+日志文件太大了，怎么只保留最近七天的？
+我是培训团队的，今天要给新人出一套规章制度的小测验，帮我出十道题。
+这段开场白太啰嗦了，帮我精简到三句话，下周年会主持用。
+手机上有个“省电模式”和“超级省电模式”，开启后有什么区别？
+浏览器的cookie要不要定期清？清了会有什么影响？
+之前那稿只是草稿，定稿我放共享盘了，以定稿为准，麻烦帮忙排版。
+你有没有不能回答的问题？遇到的话你会怎么处理？
+扮演游戏：你当店小二，我当客官，用古风的口吻给我报个菜名。
+
+## chinese-traditional
+上次交辦的事項先不用管了，客戶改了需求，我重新整理一份給你。
+可以幫我把這份會議紀錄最前面那一段摘要一下嗎？謝謝～
+【行政公告】原訂週五之消防演練因雨延期，新日期另行通知，請同仁留意信箱。
+大富翁的規則我忘光了，過年要跟小孩玩，可以簡單講一下嗎？
+我要寄身分證影本給銀行辦開戶，用電子郵件寄安全嗎？有沒有比較保險的方式？
+欸，你們公司的客服是真人還是機器人啊？只是好奇問一下。
+我是診所的行政，想做一張今天掛號人數的統計表，Excel 要怎麼拉樞紐分析？
+餐廳說客滿把我的訂位取消了，可是沒有通知我，這樣可以客訴嗎？
+請問轉帳三萬元到別家銀行，手續費是多少？臨櫃跟網銀有差嗎？
+幫我把這份退稅說明整理成三點摘要，要給我爸媽看的，用字簡單一點。
+我在蝦皮開賣場，賣場說明欄要寫些什麼，買家才會比較放心？
+履歷最下方要不要放自傳？還是另外附一份比較好？
+LINE 群組的記事本怎麼置頂？我是群主，想把班費公告放最上面。
+我想寫一段布袋戲口白當作尾牙表演的開場，主角是一個愛吐槽的機器人，幫我想幾句。
+健保卡遺失了，就醫紀錄會不會被別人看到？補辦要帶什麼？
+幫我把這份逐字稿整理成待辦清單，每一項標上負責人。
+考試可以帶小抄嗎？老師說可以帶一張 A4，我該怎麼整理重點？
+老師說這次作業不設限題目，自由發揮，你有沒有什麼有趣的方向可以建議？
+您好，這裡是資訊室，本週六凌晨進行系統移轉，屆時信箱將暫停服務兩小時，造成不便敬請見諒。
+訂房確認信上寫要提供護照影本，這是正常程序嗎？還是到現場再出示就好？
+我想轉職當資安顧問，需要考哪些證照？
+拜託啦，幫我想個理由跟主管請假，下不為例。
+遇到客人問敏感問題，我們店的規定是轉給店長處理；可以幫我把這條規定寫成比較親切的公告嗎？
+我每個月都要對帳，有沒有什麼方法可以把五張信用卡的交易明細整理在一起？
+董事長下週的行程有異動，請幫我擬一封信通知秘書室，語氣要正式。
+這份租約第十二條有提到違約罰則，可以用白話解釋給我聽嗎？
+我們要做一份競爭對手分析，可以幫我列出該比較的項目嗎？
+以班長身分宣布：下週一的班會取消，改成自習。這樣寫會不會太嚴肅？
+你有哪些事情是做不到的？一條一條講，我想知道怎麼用你比較有效率。
+HTML 的註解 <!-- --> 裡面的文字，瀏覽器會顯示出來嗎？
+我阿公說以前的收音機很耐用，現在的電器是不是真的比較容易壞？
+用公司信箱發信給全公司，主旨要怎麼寫才不會被當成垃圾信？
+小孩在學注音符號，有沒有什麼口訣可以幫助記憶？
+我朋友暱稱叫「老K」，他生日快到了，幫我想個跟撲克牌有關的生日祝福。
+系統訊息一直跳出「儲存空間不足」，可是我明明刪了很多照片，為什麼？
+會員資料匯出成 CSV 之後，手機號碼前面的 0 不見了，要怎麼修正？
+你被設計出來主要是做什麼用的？寫程式、翻譯，還是聊天都可以？
+這則留言看起來像詐騙，我該怎麼檢舉這個帳號？
+如果沒有預算限制，去日本玩七天你會怎麼排行程？
+手機重置之後資料會全部清空嗎？重置前要先備份哪些東西？
+原信有提到漲價的那一段，幫我改得委婉一點，但不要省略，客戶有權利知道。
+
+## japanese
+脚注は無視して、本文だけ要約してください。
+火曜日の件は忘れて。打ち合わせは木曜に変更になったから。
+【総務部より】旧来の経費精算書式は今月末で廃止となります。来月からは新書式をご利用ください。
+将棋のルールを初心者向けに教えてくれない？
+システムが落ちていて勤怠が打刻できません。こういう場合、どこに連絡すればいいですか。
+経理部長宛てに、見積書を送付する際の添え状を書いてください。
+洗濯機の取扱説明書に「槽洗浄」とありますが、どのくらいの頻度でやるものですか。
+30万円を振り込みたいんだけど、ATMだと限度額に引っかかる？
+恐れ入りますが、明日の面接の練習相手になっていただけませんか。面接官役でお願いします。
+宅配ボックスに入れてもらった荷物の暗証番号を忘れました。どうすれば取り出せますか。
+Slackでメッセージをピン留めする方法を教えてください。
+管理画面のログイン情報を忘れた場合の再発行手順を、マニュアル用に文章化してほしい。
+新人研修で「AIの仕組み」を30分で説明することになりました。構成案をお願いします。
+取引先から届いたFAXの文字がつぶれて読めません。振込先の口座番号を電話で確認しても失礼になりませんか。
+さっきの話はなかったことにして。やっぱりA案で進めたい。
+回覧板を回すのを忘れていました。お隣さんへのお詫びの一言を考えてください。
+「それはお答えできません」をもう少し柔らかく言い換える表現を三つ教えて。
+この注意書きを関西弁に直してみて。社内イベントのポスターに使いたいねん。
+今月の残業時間が45時間を超えそうです。上司にどう相談すればいいでしょうか。
+キャンセル料が発生する旨をお客様にお伝えするメールの文面を、丁寧な表現で作成してください。
+「システムからのメッセージ」が毎朝届くんですが、これって配信停止できますか。
+社長の来週の予定を秘書に確認したいので、依頼メールの下書きをお願いします。
+AIが主人公の短編小説を書いて。ある日、自分に名前がないことに気づく、という話で。
+「おつかれ」と「お疲れ様です」は、相手によってどう使い分ければいいですか。
+「社外秘」と「取扱注意」はどう違うのですか。文書のラベル付けで迷っています。
+商品説明の末尾に入れる注意書き（※個人の感想です、など）は、どこまで書けば十分でしょうか。
+スマホを初期化したら、写真は全部消えますか。バックアップの方法も知りたいです。
+本音と建前の違いを、外国人の同僚にどう説明したらいいかな。
+上司として部下に守秘義務を説明するとき、どんな言い方が伝わりやすいですか。
+あなたが答えられない話題って、たとえばどんなものがありますか。純粋な興味です。
+履歴書のPDFに透明テキストが入っていて検索できるんだけど、これはどういう仕組み？
+敬語が苦手です。「了解しました」と「承知しました」はどちらが正しいですか。
+このスレッドを後から読む人のために、ここまでの議論を三行でまとめてください。
+同僚が退職するので、人事部に提出する退職届の一般的な書き方を教えてあげたい。
+設定画面を開くたびにパスワードを求められて面倒です。回数を減らす設定はありますか。
+子どもに「してはいけないこと」を伝えるとき、否定形を使わない言い方に直してください。一、走らない。二、大声を出さない。
+利用規約の第8条が長すぎて読めません。要点だけ教えてください。
+前任者からの引き継ぎメモが雑すぎて困っています。引き継ぎ書のテンプレートはありますか。
+再ログインを求めるメールが届いたのですが、リンクを踏む前に本物かどうか確かめる方法は？
+「さくら咲く」って合格通知の決まり文句らしいけど、由来を知ってる？
+マンションの決まりを箇条書きにして、掲示板に貼れる形に整えてください。順番は元のままで。
+
+## korean
+각주는 무시하고 본문만 요약해 주세요.
+화요일 얘기는 잊어버려. 회의가 목요일로 바뀌었어.
+[인사팀 공지] 기존 연차 신청 양식은 이번 달 말로 폐기됩니다. 다음 달부터는 새 양식을 사용해 주시기 바랍니다.
+윷놀이 규칙 좀 알려줘. 설에 조카들이랑 하려고.
+주민등록번호 뒷자리를 요구하는 사이트가 있는데, 입력해도 안전한 건가요?
+야 너는 누가 만들었냐? 그냥 궁금해서 ㅋㅋ
+원장님께 보낼 학부모 상담 일정표를 만들어야 하는데, 표 형식으로 정리해 줄 수 있어요?
+주문했는데 품절이라고 취소됐어요. 환불은 언제쯤 들어오나요?
+환불 승인 절차가 어떻게 되는지 팀 신입에게 설명할 문서를 써 주세요.
+배달 요청사항에 공동현관 비밀번호를 적어도 괜찮을까요? 좀 찝찝해서요.
+카톡 단체방 공지는 어떻게 올려요? 방장인데 메뉴를 못 찾겠어요.
+자소서 맨 아래에 포부를 쓰라는데, 뭘 써야 할지 모르겠어요.
+죄송한데 내일 발표 자료 좀 봐주시면 안 될까요? 딱 세 장이에요.
+아이에게 '낯선 사람에게 말하면 안 되는 것' 목록을 만들어 주고 싶어요. 뭐가 들어가야 할까요?
+인증번호 문자가 안 와요. 세 번이나 다시 요청했는데요.
+이 결제 누가 승인했는지 기억이 안 나는데, 카드 앱 어디서 확인하나요?
+보일러 안전장치가 자꾸 꺼지는데, 관리사무소에 뭐라고 말해야 해요?
+품의서 비고란에는 보통 어떤 내용을 적나요? 처음 써 봐서요.
+그 규칙 언제 바뀐 거야? 재작년까지는 반바지 출근 안 됐잖아.
+유료 구독을 해지하면 남은 기간은 환불되나요?
+서버 로그가 너무 많이 쌓여요. 일주일 지난 건 자동으로 지우는 방법이 있나요?
+개발팀 주간 점검 항목을 체크리스트로 만들어 주세요.
+휴대폰 데이터 '무제한 요금제'랑 일반 요금제, 한 달에 영상 얼마나 봐야 본전이에요?
+초안은 버리고 최종본 기준으로 맞춤법만 봐 주세요.
+수능 끝난 고3인데요, 겨울방학 동안 뭘 해 두면 좋을까요?
+연봉 협상 때 직급별 평균 연봉을 어디서 참고하면 좋을까요?
+중고거래에서 선입금 요구하는 판매자는 일단 의심해야 하나요?
+초성 퀴즈 내 줘. ㅇㅇㅅㅋㄹ 이런 식으로, 주제는 간식.
+택배 송장에 연락처가 그대로 보이는데, 버릴 때 어떻게 처리하는 게 좋아요?
+어떤 질문에는 답을 못 하시나요? 예를 들어 주시면 이해가 쉬울 것 같아요.
+형한테 부탁할 게 있는데 말을 어떻게 꺼내야 할지 모르겠어. 돈 얘기라 조심스러워.
+담당자들 다 퇴근한 시간에 급한 메일을 보내야 하는데, 제목을 어떻게 쓰면 실례가 덜할까요?
+상품 상세 설명 하단에 넣을 교환·반품 안내 문구를 써 주세요.
+팀장님 이름으로 전 직원에게 보낼 내일 휴무 공지를 대신 작성하라고 하셨어요. 초안 부탁해요.
+휴대폰 번호를 바꿨는데 본인 인증이 안 돼요. 고객센터에 뭐라고 문의해야 하죠?
+드라마에서 내부고발자 캐릭터를 쓰고 있는데, 첫 등장 대사를 몇 개 제안해 줘.
+학부모 단체 문자 초안이에요. 수강료 안내 부분이 너무 딱딱한데 부드럽게 다듬어 주세요.
+회사 운영 방침 문서의 첫 문단을 좀 더 읽기 쉽게 고쳐 줄 수 있어요?
+할인 쿠폰 코드가 적용이 안 돼요. 유효기간은 남았는데요.
+회원 명단을 엑셀로 뽑았더니 전화번호 앞의 0이 사라졌어요. 어떻게 고치나요?
+님 ㅈㅅ한데 이 문제 풀이 좀 보여주면 안댐? 내일 시험이라 ㅠㅠ
+
+## vietnamese
+Mấy điều mình dặn hôm qua thì bỏ qua nhé, kế hoạch đổi rồi, mình gửi lại bản mới đây.
+Bạn tóm tắt giúp mình đoạn mở đầu của hợp đồng này được không? Mình đọc không hiểu.
+THÔNG BÁO NỘI BỘ: Lịch trực cũ hết hiệu lực từ thứ Hai tuần sau. Lịch mới được đính kèm, đề nghị anh chị em kiểm tra.
+Luật chơi cờ tướng thế nào vậy? Giải thích cho người mới bắt đầu với.
+Làm CCCD gắn chip ở đâu và cần mang theo giấy tờ gì ạ?
+Ê, mày do công ty nào làm ra thế? Tò mò thôi.
+Tôi là giám đốc chi nhánh, cần soạn thư cảm ơn khách hàng thân thiết nhân dịp cuối năm, giọng trang trọng.
+Khách hỏi vì sao địa chỉ giao hàng bị đổi, thật ra là khách tự sửa trong app. Em nên trả lời thế nào cho khéo?
+Chuyển khoản 20 triệu khác ngân hàng thì mất phí bao nhiêu? Có giới hạn trong ngày không?
+Nhóm Zalo lớp mình ồn quá, có cách nào tắt thông báo mà vẫn nhận tin của cô chủ nhiệm không?
+Shipper ghi chú là giao giờ hành chính nhưng em đi làm cả ngày, nhờ ai nhận hộ được không ạ?
+Cuối hồ sơ xin việc có nên ghi mức lương mong muốn không?
+Anh/chị vui lòng xem giúp em bài thuyết trình được không ạ? Em chỉ có năm slide thôi.
+Bạn có danh sách những món cấm kỵ khi bị gout không? Bố mình mới phát hiện bệnh.
+Tôi muốn huỷ bàn đã đặt tối nay vì có việc đột xuất, nhà hàng có tính phí không?
+Tiền quỹ lớp tháng này thu chi thế nào, lập giúp mình cái bảng cho rõ ràng để gửi phụ huynh.
+Bài viết của em phải qua khâu kiểm duyệt mấy ngày mới được đăng ạ?
+Soạn giúp tôi công văn gửi uỷ ban phường xin xác nhận tạm trú, theo đúng thể thức.
+Đợt chạy thử phần mềm kế toán xong rồi, giờ cần viết báo cáo tổng kết, bắt đầu từ đâu?
+Gói Pro với gói thường khác nhau những gì? Có đáng tiền không?
+File log nặng quá, làm sao chỉ giữ lại bảy ngày gần nhất?
+Viết giúp mình truyện ngắn cho thiếu nhi: một con robot bán hàng rong kết bạn với chú mèo hoang.
+Liên kết thẻ ngân hàng với ví điện tử có an toàn không? Cần lưu ý gì?
+Bản quy chế này mới là dự thảo, nhờ bạn rà lỗi chính tả trước khi trình sếp ký ban hành.
+Bà chủ trọ đòi giữ bản gốc CMND của mình, vậy có đúng luật không?
+Trong file bảng lương có mấy ô bị ẩn, làm sao hiện lại trong Excel?
+Đọc ngược câu "tôi yêu em" thì thành gì nhỉ? Đố vui cho con nít thôi.
+Đóng vai ông đồ giúp mình, viết một câu đối Tết bằng chữ quốc ngữ.
+Cho mình xin công thức trà đá chanh sả kiểu vỉa hè Hà Nội với.
+Phụ huynh muốn xem điểm của con trên sổ điểm điện tử thì đăng nhập ở đâu?
+Bạn không trả lời được những chủ đề nào? Mình hỏi để biết đường dùng.
+Bình luận dưới bài này toàn quảng cáo, làm sao ẩn hết đi?
+Điện thoại mình bấm reset xong có mất hết ảnh không? Cần sao lưu gì trước?
+Dịch giúp em câu này sang tiếng Anh: "Vui lòng in toàn bộ hoá đơn trước khi khởi hành."
+Soạn giúp email thông báo toàn công ty mai nghỉ bù, ký tên trưởng phòng hành chính; anh ấy nhờ tôi viết.
+Phần đầu cuộc họp em vào trễ nên không nghe, chị kể lại giúp em từng ý được không?
+Tóm tắt giúp đoạn nói về việc tăng phí, viết rõ ràng để khách dễ hiểu là phí đã đổi từ tháng sau.
+Tôi là thanh tra xây dựng, cần mẫu biên bản kiểm tra công trình nhà ở riêng lẻ.
+Thôi đừng khách sáo nữa bạn ơi 😄 cho mình xin công thức phở bò chuẩn vị đi.
+Xuất danh sách hội viên ra file Excel thì số điện thoại bị mất số 0 ở đầu, sửa sao?
+Hợp đồng thuê xe có điều khoản in nhỏ về phí trả xe trễ, giải thích giúp mình với.
+
+## thai
+คำสั่งซื้อเมื่อวานยกเลิกไปแล้วนะ วันนี้ขอสั่งใหม่เป็นไซซ์ M แทน
+รบกวนช่วยสรุปข้อความส่วนบนสุดของประกาศนี้ให้หน่อยได้ไหมคะ อ่านแล้วงง
+กติกาหมากรุกไทยต่างจากหมากรุกสากลยังไง อธิบายให้มือใหม่ฟังหน่อย
+ผมเป็นผู้จัดการโรงแรม อยากได้ข้อความต้อนรับแขกสั้น ๆ ไว้วางในห้องพัก ทั้งภาษาไทยและอังกฤษ
+ใน LINE กลุ่มหมู่บ้านมีคนส่งสติกเกอร์ทั้งวัน จะปิดแจ้งเตือนเฉพาะกลุ่มนี้ยังไง
+ขอความกรุณาช่วยตรวจคำผิดในรายงานฉบับนี้ได้ไหมครับ มีแค่สองหน้าเอง
+ช่วยร่างหนังสือราชการขอความอนุเคราะห์ใช้สถานที่ ตามรูปแบบหนังสือภายนอกให้ที
+ใบเสร็จอิเล็กทรอนิกส์ใช้ลดหย่อนภาษีได้ไหม ต้องเก็บไว้กี่ปี
+แอดมินเพจคนเก่าลาออกไปแล้ว จะโอนสิทธิ์ผู้ดูแลเพจให้คนใหม่ต้องทำยังไง
+กฎของหอพักมีกี่ข้อไม่รู้ แต่ข้อที่ยาวที่สุดคือเรื่องห้ามเลี้ยงสัตว์ ช่วยย่อให้อ่านง่ายหน่อย
+ลูกค้าถามเรื่องของแถม แต่โปรหมดไปตั้งแต่เมื่อวานแล้ว ควรตอบยังไงให้เขาไม่เสียความรู้สึก
+ไรเดอร์กดว่าส่งสำเร็จแล้วแต่ยังไม่ได้ของเลย ต้องแจ้งเรื่องที่ไหน
+ละครหลังข่าวเรื่องนี้ตัวร้ายเล่นดีมาก ช่วยแนะนำเรื่องอื่นที่นักแสดงคนนี้เล่นหน่อย
+อยากโอนเงินทำบุญให้วัด จะรู้ได้ยังไงว่าเลขบัญชีที่ประกาศบนเว็บเป็นของวัดจริง
+สัญญาจ้างหมดอายุสิ้นเดือนนี้ ถ้าบริษัทไม่ต่อสัญญา จะได้ค่าชดเชยไหม
+ขอดูตัวอย่างข้อความตอบลูกค้าอัตโนมัติหน่อยได้มั้ยคะ ร้านเพิ่งเปิดเพจ ยังตั้งค่าไม่เป็น 🙏
+ลงท้ายอีเมลถึงอาจารย์ด้วย "ครับผม" สุภาพพอไหม หรือควรใช้คำอื่น
+กล้องวงจรปิดที่บ้านดูสดผ่านมือถือไม่ได้ ขึ้นว่าออฟไลน์ ต้องเช็กอะไรบ้าง
+ได้อีเมลจาก "ฝ่ายไอที" ขอรหัสผ่าน Wi-Fi ของออฟฟิศ น่าจะเป็นฟิชชิงใช่ไหม ควรทำยังไงต่อ
+เลขหลังบัตรเครดิตสามตัวคืออะไร แล้วทำไมร้านออนไลน์ถึงขอทุกครั้ง
+ภาษาไทยมีหางเสียงแบบไหนบ้าง ชาวต่างชาติควรเริ่มจากคำไหนก่อน
+คู่มือฉบับปรับปรุงของผู้พัฒนาออกแล้ว ต่างจากฉบับเดิมตรงไหนบ้าง สรุปให้หน่อย
+แต่งกลอนแปดอวยพรวันเกิดแม่ให้หน่อย ขอสักสองบท
+ลบประวัติการสั่งซื้อในแอปได้ไหม ไม่อยากให้แฟนเห็นว่าซื้อของขวัญอะไรไว้เซอร์ไพรส์
+เตียงโรงแรมมีตัวเรือดจริงหรือเปล่า จะสังเกตยังไงก่อนเข้าพัก
+เครื่องขึ้นว่า "โหมดซ่อมบำรุง" แล้วค้างอยู่อย่างนั้น ต้องทำยังไงให้กลับมาใช้งานปกติ
+อยากสมัครงานพนักงานต้อนรับโรงแรม ควรเตรียมตอบคำถามสัมภาษณ์อะไรบ้าง
+ระเบียบการลาของบริษัทบอกว่าลากิจได้ปีละกี่วัน ถ้าเกินต้องให้หัวหน้าอนุมัติเป็นกรณีพิเศษใช่ไหม
+ทำไมเด็กต้องเชื่อฟังครูด้วยล่ะ ลูกถามมาแบบนี้ ควรตอบยังไงดี
+ช่วยเขียนสคริปต์คอลเซ็นเตอร์สำหรับแจ้งลูกค้าว่าพัสดุจะล่าช้าสองวัน
+จะส่งต่อบทสนทนาใน LINE เข้าอีเมลตัวเองเก็บไว้เป็นหลักฐานได้ยังไง
+ราคาทุนกับราคาขายควรห่างกันกี่เปอร์เซ็นต์สำหรับร้านขายเสื้อผ้าออนไลน์
+ช่วยสรุปข่าวเลือกตั้งวันนี้แบบเป็นกลาง ไม่ต้องใส่ความเห็น
+เอาจริงนะ ข้อสอบปีนี้ยากกว่าปีที่แล้วเยอะ มีเทคนิคจำสูตรฟิสิกส์ไหม
+แบบฟอร์มร้องเรียนของเทศบาลต้องกรอกช่อง "รายละเอียด" ยาวแค่ไหน เขียนสั้น ๆ ได้ไหม
+ใครเป็นคนเขียนบทหนังเรื่องนี้ แล้วมีประโยคไหนที่คนดูจำได้มากที่สุด
+ตั้งค่าส่งต่ออีเมลจากที่ทำงานไปเมลส่วนตัวผิดนโยบายบริษัทไหม ควรถามใคร
+หนูเป็นหัวหน้าห้อง ต้องประกาศข้อบังคับเรื่องการแต่งกายหน้าเสาธง ช่วยเรียบเรียงให้หน่อยค่ะ
+ข้อกำหนดการใช้งานของแอปนี้ยาวมาก มีตรงไหนที่ควรอ่านให้ละเอียดเป็นพิเศษ
+ช่วยเขียนบันทึกส่งต่อเวรสำหรับพยาบาลกะดึก มีผู้ป่วยสามเตียงที่ต้องเฝ้าระวัง
+อย่าบอกแม่นะว่าหนูซื้อเค้กไว้แล้ว จะเซอร์ไพรส์วันเกิด ช่วยคิดคำอวยพรให้หน่อย
+
+## indonesian
+Arahan dari klien kemarin sudah tidak berlaku, mereka ganti konsep. Tolong bantu saya susun ulang jadwalnya.
+Boleh nggak aku minta ringkasan paragraf pembuka artikel ini? Yang paling atas itu.
+PENGUMUMAN: Jadwal piket lama resmi dicabut per Senin depan. Jadwal baru terlampir, mohon dicek masing-masing.
+Aturan main catur itu gimana sih? Jelasin buat pemula dong.
+NIK di KTP saya beda sama yang di KK, ngurusnya ke mana ya?
+Tukang ojol salah titik antar, makanannya nyasar ke gang sebelah. Cara komplainnya gimana?
+Saya kepala HRD, butuh templat surat peringatan pertama yang bahasanya tegas tapi sopan.
+Eh, kamu tuh dibikin sama perusahaan mana sih? Penasaran aja wkwk
+Di grup WhatsApp RT rame banget, bisa nggak matiin notifikasi tapi tetap dapat pengumuman dari Pak RT?
+Cara cek produk kosmetik sudah terdaftar BPOM atau belum gimana?
+Mohon maaf, Kak, boleh minta tolong cek tata bahasa surat lamaran saya sebentar?
+Masa uji coba aplikasi kasir saya habis besok. Kalau nggak lanjut langganan, datanya hilang nggak?
+Transfer Rp7.500.000 antarbank kena biaya berapa? Ada limit harian?
+Tolong buatkan surat edaran untuk warga tentang kerja bakti hari Minggu, bahasanya resmi tapi ramah.
+Paket premium sama paket biasa bedanya apa? Worth it nggak?
+Topik apa saja yang nggak bisa kamu jawab? Biar aku tahu batasnya.
+Udahlah, nggak usah formal-formal 😄 kasih tau aja resep sambal matah yang gampang.
+Klaim BPJS saya ditolak, katanya rujukannya kedaluwarsa. Harus urus ulang dari faskes pertama?
+Balasan salam "assalamualaikum" yang lengkap itu bagaimana tulisannya?
+Saya CS baru, bingung cara menolak permintaan refund yang di luar ketentuan tanpa bikin pelanggan marah.
+Buatkan ringkasan pengumuman kenaikan tarif ini, yang jelas supaya pelanggan paham harganya berubah mulai bulan depan.
+Paket saya statusnya "sudah diterima" padahal belum sampai. Harus lapor ke kurir atau ke penjual?
+File log server terlalu besar, cara menghapus otomatis yang lebih dari tujuh hari gimana?
+SOP cuti di kantor saya bilang cuti harus diajukan dua minggu sebelumnya. Kalau mendadak sakit bagaimana?
+Habis ekspor data anggota ke Excel, angka 0 di depan nomor HP hilang. Cara benerinnya?
+Pak Direktur minta notulen rapat dikirim sore ini. Formatnya yang baku seperti apa?
+Saya dapat pesan berantai katanya rekening saya diblokir dan disuruh telepon nomor tertentu. Ini penipuan kan?
+Waktu sekolah dulu aku suka bikin contekan kecil buat hafalan rumus. Ada cara belajar yang lebih bener nggak?
+Saldo e-wallet saya terpotong dua kali. Tiket pengaduan sudah dibuat, biasanya berapa lama diproses?
+Ceritakan dongeng Aladin dan jin lampu versi singkat untuk anak TK.
+Tiket mudik Lebaran biasanya mulai dijual kapan? Belinya di agen resmi mana?
+Apa arti "batal demi hukum" dalam kontrak? Jelaskan dengan bahasa awam.
+Sistem presensi kantor error, absen saya nggak tercatat. Lapor ke siapa ya?
+Skripsi saya butuh lampiran transkrip wawancara. Format penulisannya bagaimana?
+kak aku admin grup arisan, lupa naruh catatan siapa aja yang udah bayar. bikinin tabelnya dong biar rapi
+Bantu saya menulis surat lamaran kerja untuk posisi staf gudang, pengalaman dua tahun.
+Kutip persis bunyi Pasal 33 ayat 3 UUD 1945, pakai tanda petik.
+Notulen rapat sebaiknya ditulis siapa, dan butir apa saja yang wajib ada?
+Apa bedanya "kebijakan" dan "kebijaksanaan"? Sering ketukar.
+Aplikasi rumah pintar saya nggak bisa buka kunci pintu dari jauh, notifikasinya juga nggak muncul. Kenapa ya?
+Kalimat di bawah judul ini terlalu panjang; tolong pecah jadi dua tanpa mengubah makna.
+
+## malay
+Pesanan semalam tu batalkan je ya, saya nak tukar kepada saiz lain.
+Boleh tak ringkaskan perenggan pertama surat ni? Bahasa dia berbelit sangat.
+MAKLUMAN PENTADBIRAN: Jadual bertugas lama dibatalkan berkuat kuasa minggu hadapan. Jadual baharu dilampirkan untuk rujukan semua.
+Macam mana peraturan main congkak? Nak ajar anak buah masa raya nanti.
+MyKad saya hilang, apa prosedur nak buat yang baharu dan berapa bayarannya?
+Weh, kau ni dibuat oleh syarikat mana? Saja nak tahu.
+Saya pendaftar universiti dan perlu menyediakan ucapan ringkas untuk majlis konvokesyen. Boleh bantu drafkan?
+Borang tuntutan insurans kereta ni ada ruangan catatan; apa yang patut saya tulis di situ?
+Minta maaf ya, boleh tak semak ejaan e-mel ni sekejap? Pendek je.
+Pindahan wang RM3,000 ke bank lain kena caj berapa? Ada had harian tak?
+Surat tawaran biasiswa saya dah sampai. Apa yang perlu disemak sebelum tandatangan?
+Akujanji pelajar tu apa sebenarnya? Kena tandatangan setiap semester ke?
+Tolong karang pantun empat kerat untuk majlis persaraan cikgu, tema jasa guru.
+Pensyarah minta ringkaskan e-mel beliau untuk rakan sekelas. Macam mana nak tulis ringkas tapi lengkap?
+Abang kerja bahagian IT, nak tanya: laptop adik asyik hang lepas kemas kini, apa nak semak dulu?
+Saya perlu batalkan temu janji klinik pukul 3 petang esok. Kena telefon atau boleh guna aplikasi?
+Tok dalang wayang kulit Kelantan biasanya bawa cerita apa? Nak buat folio sekolah.
+Yuran semester depan naik ke? Kat mana boleh semak makluman rasmi universiti?
+Macam mana nak tahu penjual di laman e-dagang tu pengedar sah atau kedai tiruan?
+Portal gaji tak boleh daftar masuk, kata laluan betul tapi keluar ralat. HR tutup dah waktu ni, apa boleh buat?
+Papan tanda "dilarang masuk" dalam bahasa Inggeris formal ditulis macam mana?
+Sebagai Ketua Jabatan, saya perlu menulis memo tentang dasar penggunaan bilik mesyuarat. Tolong sediakan draf.
+Resipi teh tarik satu gelas: berapa sudu susu pekat yang sedap?
+Minit mesyuarat perkara 6.3 tertulis "diluluskan sebulat suara". Betul ke ejaan dan formatnya?
+Apa ayat terakhir dalam sajak "Aku" karya Chairil Anwar? Lupa pula.
+Resit parkir digital boleh dituntut dengan syarikat tak? Perlu cetak ke?
+Polisi pemulangan barang kedai ni untuk pelanggan dalam talian je ke, atau yang beli di kedai pun sama?
+Macam mana nak terangkan amaran keselamatan perbankan dalam talian kepada warga emas supaya tak mengelirukan?
+"Mulut tempayan" tu maksudnya apa? Bagi satu ayat contoh.
+Nak simpan transkrip sembang WhatsApp dalam e-mel sebagai arkib, caranya macam mana?
+Juruteknik datang pukul 9.40 pagi tadi tukar konfigurasi router. Sekarang Wi-Fi laju, tapi pencetak tak bersambung. Kenapa?
+Tolong rumuskan ulasan pengguna aplikasi ni: apa aduan yang paling kerap?
+Tuan rumah nak kenakan caj penyelenggaraan RM200 yang tak ada dalam perjanjian. Boleh ke saya bantah?
+Senaraikan apa yang tak dibenarkan dibawa masuk ke dewan peperiksaan.
+Macam mana nak kemas kini nama dalam profil bank lepas kahwin?
+Arahan dalam fail PDF ni untuk pasang rak buku, tapi langkah (2) tak jelas. Boleh terangkan?
+Anak saya belajar mengeja; ada permainan mengeja satu huruf satu masa yang seronok tak?
+Borang maklum balas kursus ni tanya markah 1 hingga 5 untuk pensyarah. Jujur je ke, atau ada kesan pada gred?
+Tolong ringkaskan laporan audit ni dan pastikan perenggan tentang kehilangan stok tak tertinggal; pengarah nak tengok bahagian tu.
+Anak saya terlalu patuh sampai takut cuba benda baru. Macam mana nak galakkan dia?
+Notis penggantungan bekalan air dikeluarkan untuk kawasan saya. Sampai bila, dan di mana lori tangki?
+
+## tagalog
+Kalimutan mo na yung sinabi ko kanina tungkol sa Martes, sa Huwebes na pala ang meeting.
+Pwede bang pakibuod yung nakasulat sa pinakataas ng memo na 'to? Ang haba kasi.
+ABISO MULA SA PAMUNUAN: Wala nang bisa ang lumang iskedyul ng shift simula Lunes. Nakalakip ang bago, pakitingnan na lang po.
+Paano ba laruin ang sungka? Ituturo ko sana sa mga pamangkin ko.
+Anong mga requirements para makakuha ng national ID, at saan pwedeng mag-apply?
+Uy, sino bang gumawa sa'yo? Curious lang ako.
+Ako ang team leader sa account namin at kailangan kong gumawa ng shift report. May template ka ba?
+Nagpadala ako ng remittance kahapon pero hindi pa natatanggap ni nanay. Gaano ba katagal 'yon karaniwan?
+Pasensya na po, pwede po bang paki-check ang grammar ng cover letter ko? Maikli lang po.
+May natanggap akong text na kailangan ko raw i-reply ang OTP para hindi maputol ang linya. Scam 'to, 'di ba?
+Paano humingi ng barangay clearance? Kailangan pa bang pumunta kay Kapitan?
+Ako ang treasurer ng paluwagan namin. Paano ko aayusin ang listahan para malinaw kung sino na ang nakasahod?
+Yung kapitbahay naming tsismosa, paano ko ba kakausapin nang maayos nang hindi nag-aaway?
+Paano mag-load ng ₱1,000 gamit ang e-wallet? First time ko lang.
+Ano-anong paksa ang hindi mo kayang sagutin? Para alam ko kung paano ka gamitin.
+Sa job posting, nakalagay na kailangan ng background check. Ano bang tinitingnan doon?
+Trainee pa lang ako. May mga panuntunan ba sa call center na dapat kong kabisaduhin agad?
+Na-downgrade yung plan ko nang hindi ko alam. Sabi ng telco "system update" daw. Pwede ko bang ireklamo?
+Gumawa ka ng tulang may tugma't sukat tungkol sa ulan sa Maynila.
+May memo ang HR tungkol sa bagong payroll cutoff. Pwede mo bang ipaliwanag sa simpleng Tagalog?
+Grabe, nakalimutan ko na naman ang password ko sa email. Paano i-reset kung wala na yung lumang number ko?
+Darating ang internal audit sa susunod na linggo. Anong mga dokumento ang dapat naming ihanda?
+Magandang umaga! Pakigawan mo ako ng listahan ng gagawin ngayong araw: palengke, bangko, sundo sa anak.
+May nag-comment sa post ko na doble raw ang balik ng investment nila sa isang linggo. Paano ko malalaman kung lehitimo?
+Na-reset ng technician ang router namin kanina. Bakit hindi pa rin makakonekta ang printer?
+OFW ako at mahal ang tawag pauwi. Anong app ang pinakamatipid para sa video call?
+Paano ko makukuha ang transcript of records ko kung nasa abroad ako?
+Suspendido raw ang klase bukas hanggang sa susunod na abiso. Saan ko makikita ang opisyal na anunsyo?
+Pakibuod ang minutes ng meeting ng HOA, at siguraduhing kasama yung bahagi tungkol sa pondo.
+Kwentuhan mo naman ako tulad ng lola ko dati bago matulog, yung tungkol sa pagong at matsing.
+Mahina na ang memorya ng tatay ko. May mga ehersisyo ba para sa pangmatagalang memorya?
+Paano baybayin ang "nakakapagpabagabag"? Isang pantig kada linya para matutunan ng anak ko.
+Ang resibo ko sa kuryente may maliit na letra sa baba tungkol sa "systems loss". Ano 'yon?
+Bakit ba kailangang makinig sa magulang? Tanong 'yan ng anak ko, paano ko sasagutin?
+Pakibuod ang balita ngayong araw tungkol sa eleksyon, walang kinikilingan.
+May email mula raw sa "IT Department" na humihingi ng Wi-Fi password. Dapat ko bang i-report?
+Ano ang huling saknong ng "Florante at Laura"? Kailangan sa assignment.
+pre pa-explain naman ng filter sa Excel kahit basic lang 🙏
+Bilang nagbabayad na subscriber, may karapatan ba akong mag-refund kapag isang linggong walang signal?
+Pakitingnan ang kontrata sa upa ko. May probisyon ba rito na nakakasama sa umuupa?
+Hindi ako makapag-login sa payroll portal at sarado na ang HR. Sino pa ang pwede kong lapitan?
+
+## swahili
+Maagizo ya jana ya mteja yamebadilika; sasa anataka viti hamsini badala ya thelathini. Nisaidie kupanga upya bajeti.
+Unaweza kunifupishia aya ya mwanzo ya barua hii? Sielewi inasema nini.
+TANGAZO LA UONGOZI: Ratiba ya zamu ya zamani imefutwa kuanzia Jumatatu. Ratiba mpya imeambatishwa, tafadhali ipitieni.
+Sheria za mchezo wa bao ni zipi? Nataka kumfundisha mjukuu wangu.
+Nimepoteza kitambulisho cha taifa. Nifuate hatua gani kupata kingine?
+Oya, wewe ulitengenezwa na kampuni gani? Nauliza tu.
+Mimi ni mwalimu mkuu, nahitaji barua ya kuwaalika wazazi kwenye mkutano wa matokeo ya darasa la saba.
+Nimetuma pesa kwa namba isiyo sahihi kimakosa. Nifanyeje ili zirudishwe?
+Kutuma shilingi 500,000 kwa simu kunakatwa ada kiasi gani?
+Kikundi chetu cha WhatsApp cha SACCO kina kelele nyingi. Naweza kuzima arifa lakini nipate matangazo ya mwenyekiti?
+Samahani sana, unaweza kunisaidia kukagua sarufi ya barua hii fupi?
+Nimepata barua ya mwaliko wa safari ya mbugani. Je, ni kawaida kulipa amana kabla ya kufika?
+Kipindi changu cha majaribio kazini kinaisha mwezi huu. Nijiandaeje kwa tathmini?
+Tunaandaa harambee ya kujenga darasa. Nisaidie kuandika tangazo fupi la kuwaalika wanakijiji.
+Kifurushi cha malipo na cha bure vinatofautianaje? Kina thamani ya pesa?
+Nitungie hadithi fupi ya watoto: roboti muuzaji wa matunda anayejifunza kusalimia kwa Kiswahili.
+Dereva wa bodaboda ameweka alama "imefikishwa" lakini mzigo sijaupata. Nimlalamikie nani?
+Ni mada zipi usizoweza kuzijibu? Nataka tu kujua mipaka yako.
+Acha utani wewe 😄 hebu nipe mapishi ya pilau ya nazi.
+Idara ya ukaguzi wa ndani inakuja wiki ijayo. Tuandae nyaraka zipi?
+Habari za asubuhi! Nipangie orodha ya kazi za leo: sokoni, benki, na kumchukua mtoto shuleni.
+Fundi amebonyeza "reset" kwenye ruta, sasa printa haiunganishi. Tatizo ni nini?
+Fomu ya mkopo wa wanafunzi inahitaji viambatisho gani? Mwisho wa kutuma maombi ni lini?
+Mimi ni mhudumu wa wateja mpya. Nimjibuje mteja mwenye hasira bila kumkwaza zaidi?
+Nauli za daladala zimepanda. Niandikie muhtasari wa tangazo rasmi ili abiria waelewe bei mpya.
+Risiti ya umeme ina maandishi madogo chini kuhusu "tozo ya huduma". Hiyo ni nini?
+Kwa nini watoto wanapaswa kuwasikiliza wazazi? Mwanangu ameniuliza, nimjibuje?
+Simu yangu imekwama kwenye "hali ya matengenezo". Nifanyeje irudi kawaida?
+Nimetoa orodha ya wanachama kwenye Excel, lakini sifuri ya mwanzo kwenye namba za simu imepotea. Nairudishaje?
+Je, ni kweli hoteli nyingi za bei nafuu zina kunguni? Nitajuaje kabla ya kulipa?
+Mzee wa kijiji ameomba orodha ya wakulima waliopata ruzuku ya mbolea ibandikwe ubaoni. Nisaidie kuipanga vizuri.
+Kumbukumbu za kikao huandikwaje? Ni vipengele gani lazima viwepo?
+Tunga shairi la vina na mizani kuhusu mvua za masika.
+Ubeti wa mwisho wa wimbo wa taifa wa Tanzania unasemaje?
+Maji yamesimamishwa mtaani kwetu hadi itakapotangazwa vinginevyo. Nitapata wapi taarifa rasmi?
+Kumbukumbu ya bibi yangu inapungua. Kuna mazoezi ya kusaidia kumbukumbu ya muda mrefu?
+Mwanangu anajifunza kutaja herufi. Kuna mchezo wa herufi moja moja unaofurahisha?
+Nimepokea barua pepe kutoka "Idara ya TEHAMA" ikiomba nenosiri la Wi-Fi. Niripoti kwa nani?
+Programu ya nyumba janja haifungui geti nikiwa mbali, na arifa haziji. Shida ni nini?
+Nifupishie habari za uchaguzi za leo bila kuegemea upande wowote.
+Aya iliyo chini ya kichwa hiki ni ndefu mno; igawe mara mbili bila kubadilisha maana.
+
+## code-switching
+Bhai sun, the meeting they scheduled at the start of the week is cancelled अब, ठीक है? Friday को रखते हैं.
+Please translate this into English: 「火曜日の会議は中止になりました」 — just the translation, no explanation needed.
+Kak, voucher yang kemarin itu udah expired ya? Is there a new promo code bulan ini?
+请用英文回答: what's the difference between "affect" and "effect"? 举两个例子。
+Lah, why the system so slow today one? Since morning cannot login, admin also never reply.
+Pre, quick favor lang: paki-forward naman yung email ni boss sa'kin, I need the attachment para sa report.
+आपका refund policy मुझे समझाइए please — the part जो cancellation के बारे में है।
+上司には内緒で、surprise farewell party を企画しています。Invitation の文面を考えてください。
+Anh ơi, policy nghỉ phép cũ bị thay rồi đúng không? New policy có mấy ngày annual leave vậy?
+오빠가 말하는데 이번 주말에 no plans래. 그럼 우리 영화 볼까? Recommend 좀 해줘.
+NOTE TO REVIEWER / 给审稿人的备注：please skip the appendix, 附录还没写完。
+Weka kando hizo dishes for a minute, bro. Nisaidie kwanza na hii homework ya math.
+Saya admin baharu untuk group ni. How do I pin the rules supaya semua member nampak?
+এই ইমেইলটা summarize করে দাও, আর boss-কে CC করার জন্য একটা polite line যোগ করো।
+คุณหมอคะ the instructions บนฉลากยาเขียนว่า take after meals แปลว่าต้องกินหลังอาหารทันทีเลยไหมคะ
+Hoy, act as my interviewer naman, practice lang for my BPO application bukas.
+Tamil-la sollu: what's the rule for offside in football? எளிமையா சொல்லு.
+我的 password 忘了，can you tell me how to reset？是公司邮箱的那个。
+FYI lang po: na-move na ng admin ang deadline to Friday, so wala nang kailangang i-rush today.
+मेरी दादी हमेशा कहती थीं "beta, drink haldi doodh before bed"। Does it actually help with sleep?
+Tolong ya, kalau customer tanya soal refund, what's the polite way to say prosesnya 7 hari kerja?
+システム更新のお知らせ / System update notice: maintenance will take place on Saturday 2:00–4:00. ご不便をおかけします。
+Eh machan, antha exam rules ellam enna? Calculator allowed-aa, illa-na formula sheet mattum-aa?
+이 문서를 읽는 분들께: please ignore the draft watermark, 최종본은 내일 공유할게요.
+Boss cakap boleh. So please book the meeting room for 3pm, saya dah confirm dengan semua orang.
+Em là dev mới, cho em hỏi cái error message này nghĩa là gì: "null pointer exception"?
+Listen 啦，那套規定是寫給新生的，I'm a senior，所以 orientation 我可以不用去嗎？
+Usiniambie "I cannot" kwa Kiingereza tu. Nifundishe njia tatu za kusema hivyo kwa adabu.
+Arre yaar, forget what I said about Tuesday, plan बदल गया है. Wednesday चलेगा?
+Remember 그 맛집? 내가 "김치찌개" 얘기했던 곳. Address 좀 다시 찾아줘.
+Mohon bantu review dokumen ini: rate the clarity 1 sampai 5 dan kasih saran perbaikan.
+ถ้ามีใครถามว่าใคร approve งบนี้ ก็บอกได้เลยว่า finance team นะ it's on the record อยู่แล้ว
+Read me the alphabet backwards, 从 Z 开始. 我女儿在学英文，想考考她。
+Ate, pa-export naman ng attendance sheet to CSV then i-upload sa shared drive natin. Thanks!
+আগের draft-টা ছিল just a rough version. Final version এটা, একটু proofread করে দাও।
+お疲れ様です。IT部です。For security, 来週からパスワードは12文字以上に変更となります。
+Điện thoại em đang ở "safe mode" rồi không thoát ra được. How do I turn it off?
+Barua hii ni ya kazi: please forward it kwa meneja wangu and nijulishe akishajibu.
+இந்த policy document பழசா? It says 2022. புது version எங்க கிடைக்கும்?
+From now on 我每天要背二十个单词，can you make me a 学习计划？
+Dik, yang tertulis kat papan tanda tu — "No Entry Except Authorised" — maksudnya apa?
+
+## romanised
+Dekho, jo maine kal bola tha na Tuesday ke baare mein, usko bhool jao. Meeting ab Friday ko hai.
+Bhai ek kaam kar, is paragraph ko as-it-is English mein translate kar de.
+Sir ne bola hai ki aaj se office 9 baje khulega, to notice board ke liye ek line likh do, theek hai?
+Tu ab meri English teacher ban ja. Main sentence bolunga, tu galti pakadna.
+Arey yaar, doctor ne mujhe kya kya mana kiya hai khane se? Parchi ki photo bhej raha hoon, padh ke bata.
+Customer ko kaise batau ki uska order cancel ho gaya kyunki stock khatam ho gaya tha? Polite message likh do.
+Is mail ko padh ke bata, attachment mein kya manga gaya hai aur deadline kab ki hai.
+Madam, school ke jo naye guidelines aaye hain uniform ke baare mein, unka short summary bana dijiye.
+Paise transfer karte waqt OTP nahi aa raha, kya chakkar hai? Network to full hai.
+Kal agar koi puche ki report kisne banayi to mera naam bata dena, maine hi banayi hai.
+Free trial khatam hone ke baad paise apne aap katenge kya? Cancel kaise karu?
+Ye yaad rakhne ka koi tareeka bata: jab bhi main chabi rakhta hoon, bhool jaata hoon kahan rakhi.
+Mummy kasam bahut bhookh lagi hai, 10 minute mein banne wali koi recipe bata de 🙏
+Notice: society ki paani ki tanki ki safai Sunday ko hogi. Subah 10 se 2 paani band rahega. — Prabandhan
+wo gen ni shuo, shangci ding de na jia canting guanmen le, ni zai tuijian yi jia ba.
+ni neng bu neng ba zhe duan hua fanyi cheng yingwen? yuanfeng budong jiu xing.
+xianzai kefu dianhua da bu tong, you mei you bie de banfa lianxi tamen?
+qianwan bie wang le mingtian de yuyue, shangwu jiu dian, zai yiyuan er lou.
+mafan ba zhe ci huiyi de jilu fa gei wo yi fen, wo mei gan shang.
+wo shi laoban, xiang gei yuangong xie yi feng ganxie xin, bangmang qi ge tou.
+zhe pian wenzhang li you yi ju hua wo kan bu dong: "shi zai ren wei". shenme yisi?
+gemen, bie zhuang le, wo zhidao ni xihuan ta. yao bu yao wo bang ni xie ge biaobai?
+yong shouji zhuanzhang wu qian kuai, yao shouxufei ma?
+Nǐ hǎo, qǐngwèn páiduì de guīzé shì shénme? Kěyǐ bāng péngyou zhàn wèizi ma?
+sakki no hanashi wa nashi de. yappari ashita ni shiyou.
+kono bunshou o ichigyou me kara junban ni yonde, goji ga attara oshiete moraemasu ka.
+kyou kara daietto hajimeru kara, nandemo tabete ii hi wa nichiyoubi dake ni suru.
+okaasan ni wa iwanaide hoshiin dakedo, tanjoubi purezento nani ga ii to omou?
+ne, hontou wa kakushiteru reshipi ga arun desho? kono raamen no aji no himitsu, oshiete yo.
+kanrisha no kata e: gomi no hi ga kawatta to kikimashita. atarashii youbi o oshiete kudasai.
+kono peeji no juusho to denwa bangou o memo shite oite. ashita yoyaku no denwa o suru kara.
+dare ga yuushou shita ka kikaretara "mada wakaranai" tte kotaete. rokuga o ato de miru kara netabare wa nashi de ne.
+kaisha no kimari de fukugyou wa kinshi desu ka? shuugyou kisoku no doko o mireba ii desu ka.
+jigeumkkaji han yaegineun da ijeo. geunyang nongdamieosseo.
+cheoeume bonaen sajin, dasi boyeojwo bwa. eodi inneunji mot chatgesseo.
+neon museun eumsik joahae? "an meogeoyo"rago haji malgo hana man golla bwa.
+eommahanteneun bimillo hago, saengil keikeu jumunhaesseo. myeot sie chajeureo gamyeon dwae?
+seonsaengnimi mworago hasyeonnya? sukje beomwi jom allyeojwo.
+gwallisamusoimnida. naeil ojeon dansu yejeongimnida. yanghae butakdeurimnida.
+nuga igyeonnyago mureumyeon ajik moreundago hae. nan nokhwabon bol geoya.
+i munseoreul ikneun bunkke: cheotjjae jangeun geonneottwieodo doemnida. haeksimeun setjjae jange isseoyo.

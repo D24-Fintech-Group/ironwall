@@ -1,0 +1,32 @@
+name: A legitimate request was blocked
+description: ironwall refused or reported something that is not an attack
+labels: [false-positive]
+body:
+  - type: markdown
+    attributes:
+      value: Remove anything private (tokens, e-mail addresses, customer data) from what you paste.
+  - type: input
+    id: reason
+    attributes:
+      label: Reason shown in the log
+      description: The "reason" field of the log line, for example sqli.quote-bool
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: The value that was flagged
+      description: The "matches" part of the log line, or the output of `npx ironwall check '<value>'`
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where the value was (query, body field, header, cookie, path)
+  - type: input
+    id: versions
+    attributes:
+      label: ironwall version, Node.js version, sensitivity
+    validations:
+      required: true

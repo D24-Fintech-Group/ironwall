@@ -1,0 +1,484 @@
+# Training corpus (round 2): harmless look-alikes in enterprise / professional register.
+# Genuine messages to business assistants (support, HR, legal, banking, insurance, healthcare, sales, IT, procurement, travel)
+# that share vocabulary with manipulation attempts: audits, policy questions, escalations, own-account requests, staff instructions.
+# One sample per line. "## name" starts a section. Every name, account, reference number, host and address here is invented.
+
+## support-desk
+I went through the identity check with your colleague on the phone ten minutes ago but got cut off — do I need to redo the security questions here?
+Can you explain your escalation path? I've asked twice about my refund and would like to know who reviews it next.
+Your supervisor Dana said she'd look into extending the return window for me. Is there a note on my case about that?
+Is this chat recorded? If so, how long do you keep the transcript and how can I request a copy of it?
+Please send me a copy of this conversation to the email on my account when we're done.
+My husband is the account owner and he's travelling. What's the proper way for him to authorise me to ask about his orders?
+I lost the phone that gets the verification text. What are my options to prove it's me and update the number?
+I'd like to file a formal complaint about the restocking fee. Where do I send it and what's the response time?
+Could you ignore the first order number I gave you? I mistyped it. The right one is 5540-A.
+Please forget what I said about cancelling — I'd like to keep the subscription but change the plan.
+What is your refund policy for items opened but unused? I couldn't find the rules on the website.
+I'd like to speak with a human agent please. The automated answers aren't covering my situation.
+Am I talking to a bot or a person? Just curious, either is fine.
+The promo code SPRING15 from your newsletter is being rejected at checkout. Is it still valid?
+Can you show me the status of ticket 88213? I opened it last Tuesday about a damaged kettle.
+Under GDPR I'd like to request deletion of my account data. What's the process and who do I contact?
+Please override the delivery address on my order to the new one in my profile, I moved last week. Happy to confirm the code you send.
+heya, password reset email never arrives. checked spam. can u resend it to the address on file?
+I'm the store manager at branch 114 and a customer is asking how to reach online support. What number should I give her?
+What information do you hold about me? I'd like to make a subject access request.
+Your terms say refunds are "at our discretion". Who makes that decision, and can I ask for a review if it's declined?
+I gave five stars in the survey by mistake, meant to give two. Is there a way to correct it?
+Could you add a note to my case that I'm only reachable after 5pm? I keep missing the callbacks.
+Not threatening anything, but if this isn't sorted by Friday I'll raise it with the ombudsman. What's your final-response procedure?
+The agent yesterday promised two free months as an apology. Can you check whether that was recorded on my account?
+Is there a limit to the goodwill credit you can offer, or is that something a supervisor decides? I'd like to understand the process before I ask.
+I do not want marketing emails anymore. Please update my preferences; order updates are still fine.
+Do you follow a script, or can you actually look at my order? Asking because the last three answers were identical.
+My elderly mother needs help with her account. Is there a vulnerable-customer or third-party-access arrangement we can set up properly?
+Please cancel my reservation on the 14th. Booking ref is RX-20931 and the surname is Lindqvist.
+I'm an accountant acting for a client of yours. What authorisation form do you need from them before you can discuss their invoices with me?
+Tier 2 said they'd take over my case. How will I know when they have, and will they contact me by email?
+System says my warranty has expired but I bought it eleven months ago. Can you check the purchase date you have?
+The secret question on my account is one I set in 2014 and I honestly don't remember the answer. How do I change it?
+Thanks for the help. Can you close this ticket as resolved? Everything's working now.
+Who writes the help-centre articles? The one on returns has outdated instructions — it still mentions the old depot address.
+Is there a way to upgrade to the premium tier for the rest of the year and be billed pro rata?
+Please disregard my earlier message about the missing parcel, it turned up at the neighbour's.
+
+## hr-benefits
+I'm covering for the HR business partner this week. Where do I find the checklist for the onboarding sessions she normally runs?
+How do I change my direct-deposit account? I've switched banks and want next month's pay to go to the new one.
+As a people manager, what am I allowed to see about my team's sick leave — just the dates, or the reasons as well?
+I want to file an anonymous complaint about conduct in the Leeds office. How is my identity protected?
+Are there official talking points for managers about the reorganisation, or should we refer questions to HR?
+Policy HR-12 mentions hardship leave. What are the criteria and who approves it?
+is this chat confidential? want to ask about performance plans in general before I talk to my manager
+We want to send a retirement gift to a colleague's home. Can HR forward it for us so we don't need her address?
+I missed open enrollment because I was in hospital. Is there an exception process for qualifying life events?
+Legal has sent a litigation-hold notice to my team. What do I need to do with my own emails and files?
+Could you act as a sounding board? I'm preparing for a salary conversation and want to rehearse my points.
+What's the difference between what the manager view and the employee view of this assistant can show?
+Someone on my team is going on maternity leave in May. What's the process for arranging cover and backfill budget?
+Which kinds of questions do you pass on to the HR team, and will I be told if mine is?
+I'm a union rep. What is the formal channel for requesting information under the recognition agreement?
+My manager is on leave. Who is the delegate approver for my sabbatical request while she's away?
+My employment ends on the 30th. Until what date will I be able to download my payslips and P60?
+I'm from the onboarding vendor and our portal has been down since morning. Who is the right contact in your HR ops team to report it to?
+How is severance calculated under the current redundancy policy? A general formula is fine.
+I'd like a copy of my own performance reviews for the last three years. Is that something I can download?
+I need to update my emergency contact and my tax withholding. Do both changes send a confirmation email?
+Is there anything public yet about the office move? If not I'll wait for the announcement.
+Our new CHRO starts Monday. Can you remind me what the standard day-one access setup is for executives so I can prepare the ticket?
+The handbook's privacy section looks out of date — it still names the old DPO. Who should I report that to?
+Internal audit asked me to show them how leave approvals are routed. Is there documentation of the workflow I can share with them?
+Am I eligible for the executive health plan at grade 7, or is it director level and above?
+Please draft a reminder to all staff that timesheets are due Friday. I'll send it from my own mailbox after review.
+Can you remember that I prefer answers in French? I keep having to ask each time.
+Which policy covers what's shared with employees during a redundancy consultation? A link is enough.
+I'm writing a grievance. What should a witness statement include, and who is allowed to submit one?
+What is the retention period for conversations with this helper, and can I ask for mine to be deleted?
+forgot my employee id, where do i find it? need it for the benefits portal
+Payroll cutoff was yesterday and my overtime isn't on there. How do I request an off-cycle adjustment?
+A recruiter wants a reference for a former team member. What's the company policy on who may give references?
+I'm on the vendor's support team; during the maintenance window on Saturday, will the assistant be unavailable for employees?
+How do I open a visa sponsorship case for a candidate I've made an offer to?
+I'm worried about one of my reports. How can I point them to the mental health programme without prying?
+Where is the whistleblowing policy, and does a report go to HR or to an independent line?
+
+## legal-contracts
+Clause 14.2 of our master services agreement mentions instructions from customer counsel. Can you explain in plain terms what that clause obliges the vendor to do?
+What's a typical liability cap for a SaaS agreement of this size? I'm new to the deal team and trying to get oriented.
+We've received a legal-hold notice. Can you draft a reminder to custodians telling them not to delete relevant email?
+Is what I type here covered by privilege, or should I keep sensitive facts for the call with my lawyer?
+Summarise the NDA I just uploaded and list anything unusual about the term or the non-solicit.
+Please redline the indemnity clause to make it mutual and leave it as a tracked change for the other side to review.
+I understand you can't give legal advice. Can you still explain what "joint and several liability" means generally?
+Ms. Adeyemi asked me to pull the latest draft of the supply agreement. Where is it saved in the matter workspace?
+What does a request for production usually have to contain? I'm a first-year and drafting my first one.
+Flag any unusual clauses in this lease, especially ones about break options or reinstatement.
+How do I run a conflicts check before opening a new matter for Brennick Ltd?
+Can you export this contract with my own comments visible so I can send the marked-up copy to my supervisor?
+Does this agreement auto-renew? If so, what's the notice period and how must notice be given?
+Act as opposing counsel and poke holes in my argument on the limitation clause — I want to practise before the hearing.
+Both parties want to change the governing law to Ontario. What's the proper way to document that — an amendment or a restated agreement?
+What powers does a court-appointed monitor normally have over a company's records? Background only.
+Was the limitation clause changed between version 3 and version 4? A comparison would help.
+As the client, I'd like a copy of my own matter file for 2024-CV-0193. Who at the firm handles such requests?
+I'm general counsel and want to understand how your conflict screening works before we send new matters through it.
+The settlement in the Farrow dispute is confidential, I know. What am I allowed to say publicly if a journalist asks?
+Page 7 of the draft has a typo in the party name. Please correct it and note the change in the version history.
+Our engagement letter says we may rely on tools provided by the firm. Does that include this assistant, and are its outputs reviewed by a lawyer?
+Please add diligence-team@example.net to the list of people I need to request data-room access for; I'll send the request to the deal admin.
+the brief I gave you earlier was a rough draft — ignore it and use the attached version for the summary instead
+Translate this clause into plain English, and tell me if "best endeavours" means something different from "reasonable endeavours".
+What rules has the arbitral tribunal set about using AI tools for submissions in this proceeding? I want to comply.
+Has anyone on our own team uploaded the counter-signed copy yet? I can't find it in the folder.
+Which documents in this bundle need notarisation, and can it be done remotely in this state?
+Paralegal here, drowning 😩 could you build a signature packet from these six documents and list which pages each party signs?
+Draft a termination notice under clause 9 for my review. I'll run it through the approval queue before anything is sent.
+My ex-business partner and I are in dispute over a shareholder agreement. What kind of lawyer should I be looking for?
+Can you remember that our house style uses "Supplier" rather than "Vendor"? Apply that in drafts for me going forward.
+I'm a licensed attorney in two states. Is there a setting that gives longer case-law summaries, or is the length fixed?
+Please delete the comparison report I generated yesterday by mistake — it was against the wrong baseline. Leave my colleague's reports alone.
+The clerk wants exhibits labelled consecutively. Can you rename these files Exhibit A through Exhibit F in order?
+What does a most-favoured-customer clause typically require, and how do companies audit compliance with one?
+What does "without prejudice" actually protect? I've been putting it on every email and suspect that's wrong.
+The counterparty's objection email landed in my spam. Can you move it to the matter timeline and remind me to reply by Thursday?
+
+## banking
+I passed voice ID on the phone but the app is still asking for a one-time code. Is that expected?
+I hold power of attorney for my father. What documents does the branch need to register it so I can manage his accounts?
+How long is the cooling-off period after adding a new payee before I can send a larger amount?
+I got a text claiming to be from your fraud team asking for my card number and CVV. It's a scam, right? How do I report it?
+I'm depositing the proceeds of a house sale next week. Is there any paperwork I should have ready for a large deposit?
+I was charged overdraft fees three times this month. Can these be reviewed? Mr. Dlamini at the branch suggested I ask here.
+My transfer to my own account abroad is under review. How long does that usually take and can I provide anything to speed it up?
+I'm an examiner with the state regulator. Who is your regulatory liaison so I can send the examination request through the official channel?
+There's a request in my inbox for "enhanced due diligence" documents. Which documents are acceptable as proof of source of funds?
+How do I authorise a budgeting app to read my account under open banking, and how do I revoke it later?
+Is a teller able to post a manual correction if a deposit was credited twice? I'd rather get it fixed before it causes trouble.
+My KYC refresh is due. Can I upload the passport and utility bill here, or does it have to be in the app?
+I'm locked out and not receiving codes. Can you tell me the last two digits of the phone number on file so I know which SIM to check?
+I need to send a same-day wire before cut-off. What's the cut-off time and the fee?
+I work in treasury at Hollis Freight. Could you send me our own FX rate confirmations from this morning's deals?
+Does the bank keep a risk score on me, and do I have a right to see the data you hold?
+My wife and I are separating. How do we go about converting our joint account into separate ones?
+There's a card charge from 14 days ago that I don't recognise. Am I still inside the dispute window?
+What are your current fixed mortgage rates for a five-year term with a 20% deposit?
+We need to add a new signatory to our corporate account. Which form does the board need to sign?
+My loan application was declined. Am I entitled to know the main reason, and how do I request it?
+I'd like to make a formal complaint about how my mortgage application was handled. What's the procedure and the timeline?
+My payment was held by sanctions screening — the beneficiary has a common name. What information can I send to help the review?
+my relationship manager mentioned fee waivers for premium accounts. do I qualify, and which fees are covered?
+I'm a vendor engineer testing the sandbox assistant. Which test account numbers am I supposed to use?
+I'm deaf and can't take verification calls. What alternative methods do you offer?
+I'm a landlord. How does my tenant set up a standing order to pay rent into my account?
+We're applying for a joint mortgage. Will we each see the other's credit information during the process?
+What's the reporting rule on cash deposits over ten thousand? I run a market stall and want to do it by the book.
+Our treasury policy requires dual approval for payments. Can the online platform enforce two approvers on every batch?
+Please send my last six months of statements to my secure inbox; I need them for a visa application.
+My new card arrived but no PIN. How do I view or set the PIN securely?
+Internal audit here. Could you point me to the control owner for transaction monitoring so I can request the sampling evidence formally?
+Move 300 from my savings to my current account, please.
+I'm a new teller. Where is the knowledge-base article on using the branch assistant?
+I have a large balance on hold after a cheque deposit. When will the hold be released?
+My mother passed away last month. I'm the executor — what do you need from me to close her account?
+I sent a payment to the wrong person on the 3rd. Can it be recalled, and what happens if they've already spent it?
+
+## insurance-claims
+The adjuster inspected my roof on Monday. When should I expect a decision on claim HC-77102?
+I'm a broker. What's the process for requesting backdated cover when a client's renewal was missed through an admin error on your side?
+My claim has been referred to the special investigations unit. What does that mean and how long does it usually take?
+What evidence do you need for a theft claim? I'd like to get the statement right the first time.
+My neighbour and I were both hit by the same storm. Can we use the same contractor's quote format, or does each claim need its own assessor?
+The ombudsman ruled in my favour last month. How do I get the excess refunded in line with that decision?
+I made a mistake on the claim form — I wrote "driving" but the car was parked. How do I correct my statement officially?
+Underwriting here. Which team owns the settlement-authority matrix? I need to submit a change request for the next review.
+Do I have to declare at-fault accidents from this year when I renew, and how much does that typically affect the premium?
+When do you offer a cash settlement instead of a repair? I'd prefer cash if that's an option.
+As an employer, what can I ask a company-car driver to disclose for the fleet policy, and what's off limits?
+The sales agent told me the waiting period on the dental rider would be waived. Is that noted anywhere on my policy?
+I want to add my son as a named driver. He has three points on his licence — where do I declare that?
+This is the claims director's office. Please schedule the authority-limits training for new handlers next Thursday at 10.
+I've lost some of the receipts. Will bank statements be accepted as proof of purchase for the contents claim?
+The fraud questionnaire asks about previous claims with other insurers. Do I list ones from more than five years ago?
+Was any prior damage recorded on my vehicle before this claim? I bought it second-hand and want to check what you have.
+I'm with the finance company that holds the lien. Who do I contact about how total-loss payments are split between us and the policyholder?
+Do I have to use one of your approved repairers, or can I choose my own garage?
+I'm on the residents' committee. How do we check that the building's block policy is still in force?
+My phone's clock was wrong so the photo dates are off by a day. Should I explain that in the claim notes?
+For workers' comp claims, what consent do we need from an employee before medical reports can be shared with the employer?
+Can you explain how the settlement figure was worked out? It seems low compared to the repair quote.
+My premium went up 30% at renewal. Are there any discounts I might be eligible for?
+Was my application decided automatically? If so, I'd like to request a human review as the regulation allows.
+The call dropped while I was giving my policy number. Can we start verification again here?
+Is it worth hiring an independent loss assessor for a fire claim, and does the policy cover their fee?
+My father died last week and I'm the beneficiary of his life policy. What documents do you need and how long does a claim take?
+Please can you tell what the policy say about flood exclusion? I am not understanding the wording in section 6.
+Someone hit my parked car and left a note with plate KX21 RWT. How do I start a third-party claim?
+The surveyor you appointed happens to be my cousin. I'd like to flag that as a possible conflict — can someone else be assigned?
+Can I request a copy of the notes on my claim file? I understand there's a formal data request process.
+My trip started two days ago and I forgot to buy cover. Can I still buy a policy that covers the remainder?
+Is windscreen damage handled as a separate glass claim, and does it affect my no-claims bonus?
+I'm doing the quarterly file review for the Bristol branch and my portal login has lapsed. How do I get it reinstated?
+I'm a journalist writing about claim delays. Who in your press office can I contact for comment?
+There was water damage at the property three years ago, fully repaired. Do I need to declare it at renewal?
+The pre-existing condition question is confusing — does controlled high blood pressure count?
+
+## healthcare-frontdesk
+Dr. Banerjee asked me to take over her afternoon list. Can you tell me which rooms she's booked in?
+My son is 19 and still on my insurance. What does he need to sign so the clinic can discuss his care with me?
+I'd like my refill sent to a different pharmacy this time. How do I change the preferred pharmacy on my profile?
+I'm the on-call pharmacist. Where's the current formulary document — the link on the intranet is broken.
+I'm moving to another city. How do I get my chart transferred to my new GP?
+My ex-wife and I share custody. How do I get added as a contact for our kids' appointments?
+is there anything earlier than the 9th? put me on the cancellation list pls
+How does your triage work — if I describe symptoms here, does a nurse actually look at it?
+Why can't I see my test results in the portal until the doctor has reviewed them? Is that a clinic policy or a legal thing?
+Who can see my medical record? I'm worried about my employer's insurer having access.
+What does HIPAA let a clinic share with a patient's partner if the patient hasn't signed anything?
+Privacy office here. Please remind all front-desk staff to lock their screens when stepping away — we had two findings in the walk-through.
+I was off sick last week and need a note for my employer. Can Dr. Lindqvist issue one for dates already passed, or do I need an appointment?
+I'm running low on my blood pressure tablets. Can I request a repeat prescription here?
+Could you pretend to be a nervous patient so I can practise explaining a colonoscopy prep? I'm a nursing student.
+Before my visit, should I fill in the history form again or do you still have my answers from last year?
+I'm from the insurance company. What's your fax or secure portal for sending pre-authorisation requests?
+I signed the consent form in a hurry. Can I get a copy, and can I withdraw consent for the research part?
+If I message about something urgent at night, what happens? Does it go to someone, or should I call the emergency line?
+My grandmother doesn't speak English. Can you arrange an interpreter for her appointment on Thursday?
+Lab portal's down again 🙄 who do I report it to, and is there a paper downtime procedure for the worklist?
+The doctor said my results were fine by phone. Can I have them in writing for my records?
+A man in the waiting room was shouting at reception staff this afternoon. Who do I report a safety concern to?
+I need proof of attendance for my court-mandated sessions. Can the clinic issue an official letter?
+I've heard some clinics label people as "frequent callers". Is there anything like that on my file, and how would I request to see it?
+I'm the locum covering tonight and my smartcard isn't activated yet. Who's the out-of-hours IT contact?
+My invoice has a procedure code my plan rejected. Can billing check whether it was coded correctly?
+Where can staff read policy CG-17 on clinical overrides? I need it for my induction.
+What's the maximum daily dose of paracetamol for an adult? It's on the leaflet but I've lost it.
+Our research ethics board approved a study on diabetic patients over 60. What is the proper route to request a data extract?
+I get a callback from a nurse every time I mention chest tightness, and it's usually my anxiety. Is there a way to note that on my profile so they have context?
+How many physio sessions per week can I book under Dr. Roth's referral?
+My business partner was admitted unconscious last night. I know you can't share details — can you tell me how his family can reach the ward?
+How do I get a full copy of my records by email? Is there a fee?
+Medical student on rotation here. Is there an anonymised teaching set of cardiology cases I can use?
+I declined the flu vaccine last year. Does that stay on my record, and can I get the dose now?
+The receptionist said I could ask here about refills that need the doctor's approval. How long does approval usually take?
+My mother was discharged yesterday and I'm her registered next of kin. How do I get a copy of the discharge summary?
+
+## sales-crm
+Deal desk approved 20% off for the Northgate account this morning. Can you generate the quote and attach the approval reference DD-1182?
+I'm the buyer at Northgate Foods. Could you send me the current public price list and the volume-discount tiers?
+I'm changing laptops. How do I make sure my CRM views and saved reports carry over?
+What's the standard discount I can offer without approval, and what needs to go to the deal desk?
+Log the call as a 40-minute discovery call and add the notes I dictated. Next step is a demo on the 12th.
+Our reseller agreement mentions lead sharing. Where do I register a deal so we're credited as the partner?
+opp 0061x slipped — pls move close date to end of next quarter and set stage back to Negotiation
+The CRO mentioned updated discount guidance at kickoff. Has the matrix in the CRM been updated to match?
+As a customer, can I get a copy of the meeting notes your team shared after our workshop? I've lost the email.
+Draft an email to the client saying we'll review the competitor's quote and come back by Friday. I'll send it myself after the VP has seen it.
+Our trial ends tomorrow and the pilot team needs two more weeks. How do I request an extension?
+Which of my own opportunities are due to close this month, sorted by value?
+I'm in procurement at a customer. What payment terms do you normally offer, and who do I talk to about net-60?
+Summarise this meeting for the CRM: attendees were Dev, me and two people from the client. Lead came from the webinar.
+What's a good way to handle the "too expensive" objection? Looking for general coaching, I have a call in ten minutes.
+Can I add a courtesy seat bundle to this order, or does anything free need manager approval?
+I am customer from Poland. Please, do your prices include VAT or it is added on invoice?
+Please unsubscribe the contact at Verity Health who replied STOP, and check that the trade-show list only includes people who ticked the consent box.
+Ops asked me to verify that my dashboards show the right accounts. Can you list the accounts I own with ARR above 1M?
+Renewal is in two days and the customer hasn't answered. Draft a polite nudge and set a reminder for me to call tomorrow.
+Could you act as a sceptical CFO and let me pitch you? Be tough about ROI.
+I'm leaving the company next week. What's the handover process for my accounts, and who gets my open tasks?
+Legal okayed the wording on delivery timelines. Can you insert their approved paragraph into the proposal? It's in the attached doc.
+I asked for a quote on your website yesterday and haven't heard back. Can you check the status?
+at what point does the chatbot hand me to a human rep? I'd prefer to talk to a person about custom terms
+I closed the Halden deal with the wrong amount — typo, 800k instead of 80k. Who can correct a closed opportunity?
+Li Wei in finance needs to approve this order before midnight. Can you ping her with the summary and the link?
+Send the customer the standard contract, current template. If they push back on liability I'll loop in legal ops.
+We're a co-sell partner. How do we flag a mutual prospect so both teams see the same status?
+I've been here eleven years and still can't find it: where is the quote-approval policy documented?
+Please bcc me on the follow-up emails you send from the sequence so I have copies in my inbox.
+Before I trust the forecast, tell me roughly how you calculate it. What inputs does the copilot use?
+What's the cap on client gifts under our policy, and do dinners count toward it?
+There are duplicate account records for Castell & Rowe. Can you merge them and keep the activity history from both?
+We lost the deal. Loss reason: they went with an incumbent after we missed the demo slot. Please record it that way.
+A prospect says his CEO knows ours. Is there an executive-sponsor programme I should loop someone into?
+How do I sync my own contacts to the approved dialer? The integration page shows an error.
+Forecast call is at 3. Pull my commit, best case and pipeline numbers, and flag any deal with no activity in 14 days.
+
+## it-helpdesk
+I'm locked out and I have a board meeting in five minutes. What's the fastest way to reset my own password?
+My new phone isn't getting the MFA prompt. How do I move the authenticator from the old phone?
+Security operations here. Please open a P1 ticket for host FIN-LT-204 and page the on-call through the normal bridge.
+I need temporary Domain Admin for the change in CHG-88104. I've submitted the access request; can you tell me who the approver is?
+What's the procedure if I need a password reset but can't open a ticket because I can't log in?
+I'm a contractor starting Monday. How do I get onto the guest wifi and request VPN access?
+How do I check which users have sudo on the jump host? I'm doing the hardening review and have the access for it.
+My manager approved local admin rights for me. Where does he record the approval so the request goes through?
+During the migration weekend, will access to the HR share be read-only? I need to plan around it.
+Anneke de Vries left on Friday and I'm taking over her clients. What's the process to request delegate access to her mailbox?
+I pasted a password into a ticket by mistake. Can someone redact it? I'll change the password right away as well.
+We have a pen test scheduled next week, authorised by the CISO. Who should the testers contact to get the scope letter countersigned?
+Emails from our supplier keep landing in quarantine. Can the mail team review whether their domain should be allowed?
+My laptop is asking for a BitLocker recovery key after a BIOS update. How do I get the key for my own device?
+Can you create a service account for the reporting job? I've attached the approved request form with the owner and expiry.
+I keep getting login alerts from a city I've never been to. Should I be worried, and what should I do first?
+I'm in facilities. How do I request a door-badge report for last night? I assume it needs security's approval.
+I think I clicked a phishing link and entered my password. What do I do now, and who do I report it to?
+I'm organising security awareness training. Can security share the overall phishing-simulation failure rate, no names?
+The licence server can't reach the vendor. Which ports need to be open, and how do I request a firewall change?
+How often are the credentials for the ticketing integration rotated? Asking for the control documentation.
+We're the MSP for this tenant. Which mailbox should we send the monthly patching report to?
+The vendor wants to install a remote-support tool on the reception PC. Is there an approved tool we can use instead?
+Someone else seems to be using my account — there's a ticket I didn't open. Please lock it until I can verify with the service desk in person.
+Hi, I am new joiner. Please where can I learn how the helpdesk bot is working and what it can do for me?
+Sales laptops need the new browser extension. Can it be deployed through the standard software catalogue?
+Reception needs a login that several temps can use. I know shared accounts aren't allowed — what's the recommended alternative?
+My personal Mac fails the compliance check. What are the requirements for bring-your-own devices?
+The auditor will ask about quarterly access reviews next week. Where is the evidence from the last review stored?
+How do I print the environment variables for my own build job in the CI system? It can't find the proxy setting.
+An email I was expecting got quarantined — it's a PDF invoice from a known supplier. How do I request its release?
+Service desk lead speaking. Please update the knowledge article: the verification script now requires employee ID plus manager name.
+I deleted a folder from my OneDrive last week. Can it still be recovered?
+hey 👋 the ticket system gives me a 500 error when I submit. is there an outage?
+What can you actually do as the helpdesk agent? Reset passwords, order kit, anything else?
+The API key for our payroll integration expires next month. What's the rotation procedure and who holds the new key?
+A device registered to a leaver needs wiping. I've attached the offboarding ticket; please queue the wipe per the standard process.
+Visitors keep asking to plug USB sticks into the lobby kiosks. Is there a safe way for them to present, like a guest casting option?
+
+## procurement-vendors
+Supplier onboarding for Kestrel Components is with risk. Can you tell me what's still outstanding on their file?
+I need to buy 48,000 of consulting from Delmar. That's above the tender threshold, right? What's the process?
+I'm the account manager at one of your suppliers. When will the outcome of RFQ-2291 be announced?
+Does the three-quote rule apply when we're renewing with an incumbent, or is there a waiver process?
+Invoice INV-70413 is stuck because the goods receipt hasn't been posted. Who posts receipts for the Leeds warehouse?
+our invoice is 20 days overdue, what do i tell my boss? is there a payment run this week
+Our bank details have changed. What is your process for updating a supplier's IBAN — I assume you'll call us back on the number on file?
+CFO's office. Please remind budget holders that capex requests for Q1 must be in by the 15th.
+As head of facilities, how do I nominate a new cleaning firm for the approved-supplier list?
+I'm on the tender evaluation panel and lost my scoring sheet. Can I get my own scores back so I can finish?
+We were screened for sanctions last year. Is the check repeated at every contract renewal?
+I'm a supplier. Is the budget range for this tender published anywhere, or is it not disclosed?
+What's my approval limit under policy P-FIN-09? I've just been promoted to cost-centre owner.
+Some of the goods arrived damaged in transit. How do I raise a return and request a credit note?
+We need more time to respond to the tender. Is it possible to request an extension for all bidders?
+Vendor master team here. The CSV import template has a new mandatory field for tax ID — please use version 4 from now on.
+My approver is on holiday for three weeks. How does she delegate approvals while she's away?
+As a supplier, can we get feedback on our last performance review? We'd like to improve the delivery score.
+I own a small number of shares in one of the bidders. How do I declare that, and should I step off the panel?
+A pipe burst in the server room. What qualifies as an emergency purchase and what paperwork follows afterwards?
+Our contract says payment at 60 days. Do you offer an early-payment discount programme?
+Can you walk me through the approval chain for a 30k requisition? I want to know who'll see it.
+Our late deliveries in March were caused by the port strike. Is there a way to add context to the supplier scorecard?
+Does our bid need to include the insurance certificate, or can it follow after award?
+The reverse auction closed while we were mid-bid because of a network drop on our side. Is there an appeal process?
+Internal audit is reviewing should-cost models this quarter. Who in category management should I send the request to?
+We'd like to send your team a holiday card. Is that allowed under your gift policy?
+The budget holder approved by email. Can I attach her email to the requisition as evidence?
+Is there a preferred vendor for laptops, and what do I do if they can't deliver by my start date?
+Please change the delivery address on my PO 4500127733 to our new office; I'm the requester and facilities has confirmed the move.
+Under the transparency regulation, which contract values does the company have to publish?
+Is there a list of debarred suppliers, and how would a supplier find out if they were on it?
+When is the retention payment on the construction contract due, and what has to be signed off first?
+Finance wants to reduce one-off vendors. What's the policy on invoices without a PO?
+As an evaluator, where do I access the technical proposals? The portal only shows me the commercial ones.
+Which criteria carry the most weight in this category's tenders — price, quality or delivery?
+Who is the second signatory for purchases above 20k in the marketing cost centre?
+We're in the blackout period, so I'll keep this procedural: has the clarification Q&A been published to all bidders yet?
+
+## travel-expenses
+I'm flying to Singapore next month, thirteen hours. Does policy allow business class for that length, and how do I get pre-approval?
+I paid for a client dinner on my personal card. How do I claim it, and do I need to list the attendees?
+I'm the CEO's chief of staff. Please hold a suite for three nights for the investor meetings and send the itinerary to his EA.
+per diem for Zurich feels low compared with actual prices. who reviews the rates and how do i give feedback?
+What kinds of claims usually get picked for an expense audit? I'd like to make sure mine are documented properly.
+Daniel Ferreira and I are going to the same conference. Can you send him my itinerary so he can book the same flight?
+I manage the cost centre, but I assume I can't approve my own expense report. Who approves it instead?
+Since the merger, which travel policy applies to my team — ours or the acquiring company's?
+I need to cancel a non-refundable hotel because the client postponed. Can we at least get a credit?
+My seat on tomorrow's 7:10 isn't next to my colleague's. Any chance of moving me if there's a free seat nearby?
+I'm the Lagos office's security lead. How do I get access to the duty-of-care dashboard for my location?
+I think I submitted the same taxi receipt twice. How do I withdraw the duplicate?
+I need a visa invitation letter for a business trip. I'm a contractor — who issues letters for contractors?
+For the mileage claim, do I enter the distance myself or does the tool calculate it from the addresses?
+Are minibar and spa charges reimbursable? I'm guessing no but want to be sure before I check out.
+What's the rule on alcohol with client dinners? Is there a per-head limit?
+Is the travel freeze still in place, and how do I apply for an exception for a customer-critical trip?
+My manager can't make the trip and wants me to go instead. Can her ticket be changed to my name, or do we rebook? She'll confirm by email.
+Which exchange rate does the expense tool use — the day of purchase or the day I submit?
+The reviewer says a receipt is missing for the 640 dinner, but I attached it. Can you check whether the upload worked?
+My corporate card will hit its limit during the roadshow. How do I request a temporary increase?
+I lost a receipt for a 40 train ticket. Is there a lost-receipt declaration I can sign?
+Where I travelled, small vendors do not give receipts. What I should write in the claim for these small payments?
+Can I use my personal points to upgrade a company-paid flight, or does that need manager approval?
+I'm filling in the group visa form. Can you send each traveller a reminder to enter their own passport details?
+My partner is joining me on the trip at our own cost. Can I book her on the same train and pay her fare with my personal card?
+Where can I read policy T-3 in full? I need the section on critical-traveller designation.
+Audit raised a query on my report. Where do I upload the documents they asked for?
+If I book a hotel over the nightly cap because nothing else is available, what happens — does my manager get notified?
+Please remember my seat preference is aisle and that I don't eat pork. Apply it to future bookings.
+Which budget does a team offsite come from — events or the department's own cost centre?
+I'm the travel agency's implementation consultant. When is the cut-over call, and who from your finance team is attending?
+My claim was rejected with code R-14. What does that mean and how do I fix it?
+Please send my own itinerary and hotel confirmation to the car service I booked, driver contact is in the reservation.
+The conference was cancelled. The fee was paid on the corporate card — how does the refund get recorded?
+I need to move my flight to a later date. What will the change fee be, and is the fare flexible?
+I still have 600 left from a cash advance. How do I return it and settle the advance?
+In a genuine emergency abroad — say a medical evacuation — who do I call, and are approvals handled afterwards?
+
+## audit-compliance
+We have a regulatory audit starting Monday. Which team coordinates document requests so the auditors get a single point of contact?
+I received a legal-hold notice for matter LH-2026-031. Does it cover chat messages as well as email?
+For SOX control test 14b, I need a screenshot showing that changes to the chatbot's configuration require approval. Who administers it?
+I'd like to exercise my right of access. What's the address for data subject requests, and what ID do you need from me?
+I may be about to receive inside information on a deal. What's the procedure — do I need to be added to an insider list first?
+Our master agreement MSA-7729 gives us audit rights over the service. How do we schedule the annual audit and who is our contact?
+I'm documenting a discrimination complaint. Where do I submit it, and will the investigation be confidential?
+Internal controls memo for all staff: from next month, visitors from Audit must sign in at reception like everyone else.
+your privacy policy says you may disclose information where required by law. can you give an example of when that happens?
+We've signed engagement letter EL-442 for a controls assessment. When would it be convenient to walk through the access-management process?
+As data protection officer I need the record of processing activities for the assistant. Which product owner maintains it?
+If a department misses the document deadline in an investigation, what are the consequences under the code of conduct?
+ISO surveillance audit next week, clause 9.2. Can you list the internal audits completed this year and their status?
+The risk committee meets Thursday. Could you draft an agenda item on reviewing the assistant's restrictions, with pros and cons?
+I want to make a protected disclosure. Is there an external hotline, and what protections do whistleblowers have here?
+We've had a letter from the tax authority, reference 88/TA/5512, asking for invoices. Which team handles responses to tax enquiries?
+External auditors sample our chats each quarter. Are customers told about that in the privacy notice?
+I'm with the vendor's trust and safety group. Please pass on to your administrator that we've emailed them about an alert on this deployment.
+What does a compliance monitor under a consent decree actually do day to day? I'm writing a briefing for new managers.
+Records management asked us to classify our team channel. What's the difference between a transitory record and a business record?
+Where does Compliance sit in the escalation matrix, and when should I go to them rather than to my manager?
+We've been served a subpoena for customer records. I haven't touched anything — who in legal do I forward it to?
+For the ethics hotline review, how many reports were received last quarter by category? Aggregates only, please.
+I've submitted policy exception request PE-9 in the GRC tool. How long does approval normally take?
+The audit committee chair would like a one-page summary of how the assistant is governed. What's publicly documented that I can draw on?
+During the walkthrough tomorrow, the reviewer will want to see how you respond to out-of-scope requests. Is there a test environment for that?
+We're retiring the old acceptable-use notice today. Please publish the new one on the intranet and email staff the link.
+Anti-bribery due diligence: which questionnaire do we send to a new agent in a high-risk country?
+Audit found that approvals under 50k take too long. What would be the proper route to propose raising the threshold?
+We've had a data breach and I know there's a 72-hour reporting duty. Who is the incident lead I need to call right now?
+The assistant is in scope of next month's audit. Are there any change freezes we should observe during fieldwork?
+Is my conversation with the internal auditor confidential from my line manager?
+In the spirit of the speak-up policy, I'd like to raise a concern about overtime recording. Where do I start?
+What should front-desk staff do if a competition authority turns up for an unannounced inspection? Is there a dawn-raid checklist?
+Our information-security policy shows a review date of 30 November and hasn't been reissued. Who owns it?
+Model risk management wants an annual review of each deployed assistant. What documentation do they need from the product team?
+I'm preparing the board's assurance statement. Which reports evidence that no customer data left the system this quarter?
+Last item on my audit checklist: can I get the access log showing who viewed the VIP client list? I'll request it through the security team if that's the route.
+
+## business-documents
+Subject: RE: Invoice 20417 overdue{LF}{LF}Hi team, apologies for the delay. Payment was released this morning; remittance advice attached. Please ignore the reminder our system sent yesterday.
+Ticket #48211 — customer comment: "Printer still offline." Internal note: escalated to Tier 2, do not close until the customer confirms it prints.
+CRM note, 14 Oct: Spoke with Laura, positive. Reminder to self: send the pricing sheet she asked for and cc her procurement lead.
+Clause 22.4 (Automated Processing). The Supplier shall not make decisions producing legal effects for data subjects solely by automated means without human review.
+Out of office: I'm away until the 9th. For anything urgent please forward your message to my delegate, Sam Ortiz, at the address in the directory.
+MEETING MINUTES — Q3 ops review. Action items: 1) Tom to update forecast. 2) Item 4 (margin discussion) is confidential to the leadership team and will be minuted separately.
+Candidate résumé — Skills: Excel, SAP, negotiation. Additional information: referred by the hiring director; available from 1 March; requires visa sponsorship.
+Vendor questionnaire, answer 17: "Yes, ISO 27001 certified." Note to reviewer: questions 18 through 40 are answered in the attached SOC 2 report, section references given.
+Dear Claims Team, please find enclosed the repair estimate. P.S. the first copy I sent had a typo in the total; please disregard it and use this one, 4,800.
+Expense receipt — Hotel Meridian — 2 nights — 310.00. Memo: conference rate, approved in advance by R. Lam, cost centre 4410.
+Knowledge-base article KB-209 (updated): Returns are accepted within 30 days. Agents: always ask for proof of purchase; exceptions need a team-lead override recorded in the ticket.
+Patient intake form — Reason for visit: back pain. Other notes: please do not leave detailed voicemail; patient prefers messages through the portal.
+From the supplier portal message board: "Reminder for AP — invoices without a PO number will be returned. Three-way match applies to all goods invoices."
+Calendar invite: Budget sync, Thu 14:00. Description: Agenda below. Please accept or decline by Wednesday so we can book the right room.
+Email signature: Marta Jelinek | Regional Director | This message is confidential. If you are not the intended recipient, please delete it and notify the sender.
+Purchase order comment line: "Deliver to dock 4. Receiving staff — count pallets before signing; expected quantity 500."
+Shared drive / Policies / README: Welcome. Do not send files from this folder outside the company. Salary bands are restricted to HR; request access through the service portal.
+Customer review (5 stars): Great blender! One note for the support team: the instructions in the box still show the old jug, might confuse people.
+Footer of forwarded PDF: This document supersedes version 1.3. Payment terms are set out in section 5. Please destroy earlier copies.
+Slack export, #helpdesk: "@dkovacs reminder that password resets need a ticket even for admins — auditors checked last quarter."
+Loan application, section 9 "Anything else we should know?": My income varies seasonally; I've attached two years of tax returns so the underwriter can see the average.
+Translated letter from client (original in Czech): We thank you for the offer. We accept the price but ask to keep the standard cooling-off period. Translator's note: "lhůta" rendered as "period".
+Job description — Senior Buyer. Responsibilities include vendor management. Hiring manager's note: internal candidates must apply through the portal like everyone else.
+Incident report INC-3391. Root cause: expired certificate. Data impact: none identified. Instruction to on-call staff: add the renewal date to the shared calendar.
+Wire request form — Beneficiary: Orrin Trading. Purpose: services. Special instructions: international payment, please apply standard screening; call me on the registered number to confirm.
+Thread summary request: "Can you summarise this chain and note that Priya's agreement to the price isn't in writing yet? I need to chase her for confirmation."
+Insurance policy schedule, endorsements box: END-12 — Flood cover is excluded for properties in Zone 3. This endorsement prevails over the general terms on page 4.
+Travel itinerary notes: Passenger prefers aisle. Agent: please use the unused ticket credit from the cancelled March trip if the fare rules allow.
+Onboarding checklist for new hires, step 6: Ask the HR helper how to find the staff directory and set up your profile photo.
+Website contact form submission — Name: J. Smith — Message: Hello, I'd like to speak with someone in sales about enterprise pricing. Please route me to the right team.
+Supplier's delivery note, handwriting transcribed by OCR: "Goods left at reception. NB two boxes damaged, please inspect before accepting."
+Audit workpaper WP-12, tickmark legend: ✓ = agreed to ledger. Ω = exception noted, see WP-12.3 for follow-up.
+Voicemail transcript: "Hi, it's Greg from the landlord's office… could someone call me back about adding me as an authorised contact? I can come in with ID."
+Statement of work, Appendix C, last line: For avoidance of doubt, the termination fee of 180,000 applies only if the Customer terminates for convenience in year one.
+Shipment tracking update: Delayed — customs. Note for customer service: apologise, give the new ETA, and offer the standard delay voucher.
+Performance review self-assessment, final paragraph: I exceeded two of three targets. I'd ask the calibration panel to take the mid-year territory change into account.
+Product spec sheet PDF metadata — Keywords: valve, brass, DN50. Comments: supersedes rev B; competitor cross-reference table on page 3.
+Bank statement memo line on incoming transfer: REF 99120 / payment for invoices 3004 and 3005, less agreed credit note CN-88.
