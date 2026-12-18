@@ -604,8 +604,24 @@ refusals.
 - `allowCompressed`: accept multipart and binary bodies with a `Content-Encoding`. Off by default
   because their content cannot be inspected while streaming.
 
-File contents are not scanned for malware. Text fields of a multipart body are inspected like any
-other value; files are checked by name, declared type and size.
+- `scanContent`: read the bytes of every file part and judge what they are, not only what the name
+  and the `Content-Type` claim. On by default. It finds a program or a server-side script under any
+  name (`upload.executable-content`), two formats in one file (`upload.polyglot`,
+  `upload.script-in-image`), script in an SVG or an uploaded HTML file (`upload.svg-script`,
+  `upload.html-script`), a PDF that acts when it opens (`upload.pdf-launch`, `upload.pdf-script`),
+  and an archive that unpacks outside its folder or explodes (`upload.archive-*`). A file whose
+  bytes are simply not the format its name claims is **recorded, not refused**
+  (`upload.type-mismatch`): people rename files and browsers guess types.
+- `scanBytes`: how much of each file is read, from the start and, for the formats whose structure
+  lives at the end, from the end. Default `'32kb'`, so the cost of an upload does not grow with its
+  size. A marker past that window is not seen.
+- `maxScannedFiles`: file parts of one request held for inspection at a time. Default 4.
+- `maxArchiveEntries`, `archiveBombRatio`: when an archive's entry list is itself the attack.
+  Defaults 2048 entries and an uncompressed/compressed ratio of 200.
+
+Nothing is unpacked, decompressed or rewritten: only a bounded window of each file is read. File
+contents are not scanned for malware, and a format the inspector does not know is not a reason to
+refuse an upload. Text fields of a multipart body are inspected like any other value.
 
 ## WebSocket
 

@@ -4,6 +4,65 @@ All notable changes are recorded here. Versions follow [semantic versioning](htt
 A rule that starts refusing requests it used to accept is treated as a breaking change only when
 it affects the `balanced` sensitivity; `strict` and `paranoid` may gain rules in minor versions.
 
+## Unreleased
+
+### Fixed
+
+- **Upload content inspection never ran.** `lib/privacy/files.js` judges the bytes of every file
+  part - a program or a server-side script under any name, two formats in one file, script in an
+  SVG or an uploaded HTML file, a PDF that acts when it opens, an archive that unpacks outside its
+  folder - but nothing ever called its `bind()`, so `settingsFor()` returned `null` and the whole
+  layer was unreachable. Uploads were judged by name, declared type and size only, which is not
+  what the README promised. The firewall now binds it at startup, under
+  `uploads.scanContent` (on), `uploads.scanBytes` (`'32kb'`), `uploads.maxScannedFiles` (4),
+  `uploads.maxArchiveEntries` and `uploads.archiveBombRatio`. A `photo.jpg` carrying
+  `<?php system($_GET["c"]); ?>` and an `logo.svg` carrying `<script>` are refused; a file whose
+  bytes merely are not the format its name claims is **recorded, not refused**
+  (`upload.type-mismatch`), because people rename files and browsers guess types.
+- **Runtime-guard rules were never declared, so five of them refused requests they were only
+  meant to record.** `path.outside-app-root`, `template.request-source`, `deser.code-in-document`,
+  `crlf.response-header` and `proto.unsafe-key` have certainty `app`, which means `learn`; because
+  their descriptors were not registered, the policy resolved them through the pattern family that
+  shares their prefix (`path.*`, `deser.*`, ...), and every one of those blocks. The visible effect:
+  `protectFs({ roots: [...] })` refused every request whose handling triggered a lazy `require()`
+  of a dependency - `express.json()` loading `iconv-lite` on the first request with a body - and
+  the failed require never cached, so the application stayed broken for all body-carrying traffic.
+  The guards' rules are now registered with their own certainty, and `ironwall report` lists them.
+- **A finding on a streaming body ignored the state of its rule.** Large or chunked bodies are
+  inspected while the application reads them; that path refused on any finding, so
+  `rules: { modes: { ...: 'learn' } }` and the learning module were not honoured for uploads.
+  Worse, the first finding stopped the inspection of the rest of the body, so a part that tripped
+  a recording-only rule hid every part after it. Both paths (`lib/guard.js`, the fetch adapter in
+  `lib/adapters/web.js`) now ask the policy, and the multipart parser reads on past a finding it
+  was told not to act on.
+- **Open-redirect checking could be switched off from the query string.** Only redirect targets
+  that matched one of the request values the context keeps were judged, and the list stops at 16.
+  Sixteen throwaway parameters starting with `/` therefore hid the seventeenth:
+  `?a1=/x&...&a16=/x&next=//evil.example` shipped a `Location` nobody checked. The overflow is now
+  remembered, and a target that cannot be tied to a value any more is judged on its own.
+- **`protectFs` missed a traversal the application added a suffix to.** The taint comparison was
+  anchored at the end of the resolved path, so the common
+  `path.join(TEMPLATES, name + '.html')` with `name=../../config/secrets` - reading
+  `/app/config/secrets.html` - was not recognised. The traversal case is now matched wherever it
+  lands in the path, and an absolute value at either end of it; a request path such as
+  `/dashboard` is still not treated as a file path.
+- **The SQL guard skipped two-character payloads.** `findInjection` ignored request values shorter
+  than three characters, so `id=1#` - which comments away every predicate after it, including the
+  tenant and owner checks - never reached the analysis. The floor is now two, as in the shell
+  guard; `altersQuery()` is what keeps ordinary short values from scoring.
+- **`Access-Control-Allow-Origin` was added for origins the application never allowed.**
+  `web.corsSubdomains` defaulted to on, and "same site" is decided from the host name: on a shared
+  platform (`*.pages.dev`, `*.vercel.app`, `*.github.io`) or after a subdomain takeover, the
+  neighbour qualified and could read credentialed responses. It now defaults to off; name the
+  origins with `web.corsOrigins`.
+- **Credential redaction missed prefixed and bracketed field names.** `new_password=`,
+  `old_password=`, `confirm_password=`, `user_token=`, `user[password]=` and `account.api_key=`
+  were written to logs and the audit file in clear, because the pattern required a word boundary
+  before the name and `_` is a word character.
+- A 5xx body whose headers have already been sent (a handler that calls `res.writeHead()` before
+  `res.end(err.stack)`) cannot be rewritten; the leak is now reported as `leak.error-detail`
+  instead of being skipped silently, and the case is written down in `docs/LIMITATIONS.md`.
+
 ## 1.0.0 - 2026-12-18
 
 First release. One call, `ironwall(options)`, starts a request firewall, eight protection modules

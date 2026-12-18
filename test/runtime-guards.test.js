@@ -183,6 +183,11 @@ test('path analysis: which request values steer a file path', () => {
   assert.equal(esc('/srv/app/uploads/b.png', ['a/../b.png']), false, 'dot-dot that stays inside is not an escape');
   assert.equal(esc('/srv/app/views/dashboard.html', ['/dashboard']), false, 'a request path is not a file path');
   assert.equal(esc('/srv/app/config.json', ['../x']), false, 'an unrelated file');
+  // The application nearly always adds something of its own to the name it was given.
+  assert.equal(esc('/srv/app/config/secrets.html', ['../../config/secrets']), true, 'an extension appended by the application');
+  assert.equal(esc('/srv/app/etc/passwd.json', ['../../../etc/passwd']), true, 'a suffix after the traversal');
+  assert.equal(esc('/var/data/etc/passwd', ['/etc/passwd']), true, 'an absolute value joined onto a base folder');
+  assert.equal(esc('/etc/passwd.bak', ['/etc/passwd']), true, 'an absolute value with a suffix');
 });
 
 test('path traversal is stopped at the file system', async () => {

@@ -439,6 +439,14 @@ test('open redirects built from request input', async () => {
       assert.equal(r.headers.location, undefined, evasive);
     }
     assert.equal((await request(app.port, { path: '/fixed' })).status, 302, 'redirects the application chose itself are not judged');
+    // The request keeps a bounded number of redirect-shaped values. Padding the query with more
+    // of them than it keeps must not switch the check off.
+    const padding = Array.from({ length: 24 }, (_, i) => 'pad' + i + '=' + encodeURIComponent('/filler/' + i)).join('&');
+    const padded = await request(app.port, { path: '/go?' + padding + '&to=' + encodeURIComponent('//evil.example/x') });
+    assert.equal(padded.status, 403, 'the target is still judged past the candidate cap');
+    assert.equal(padded.headers.location, undefined);
+    // ... and an ordinary redirect of a padded request is still allowed
+    assert.equal((await request(app.port, { path: '/go?' + padding + '&to=' + encodeURIComponent('/account') })).status, 302);
   } finally { await app.stop(); }
   app = await start(Object.assign({ openRedirect: 'strict', allowedRedirectHosts: ['partner.example'] }, QUIET), handler);
   try {

@@ -169,8 +169,13 @@ This is the weakest part of the package, and the part most likely to be trusted 
 - Text bodies larger than `limits.body` (1 MB by default) are refused, not inspected.
 - Uploads and bodies of unknown length are inspected while they stream. If a violation is found
   late, the part before it has already reached your application; the request is then cut off.
-- Binary bodies (images, archives, protobuf, MessagePack) are not decoded. File contents are not
-  scanned for malware.
+- Binary bodies (images, archives, protobuf, MessagePack) are not decoded. Uploaded files are
+  judged from a window of their bytes (`uploads.scanBytes`, 32 KB by default) against the formats
+  in `lib/privacy/files.js`: a payload past that window, or in a format the inspector does not
+  know, is not seen. File contents are not scanned for malware.
+- The error-detail guard replaces a leaking 5xx body only while the headers can still change. A
+  handler that calls `res.writeHead()` before `res.end(err.stack)` has already sent them, so the
+  body is reported (`leak.error-detail`) and not rewritten.
 - A body that another middleware started reading before ironwall ran cannot be inspected. Register
   ironwall first. If it runs after a body parser it inspects the parsed `req.body` instead.
 - Text in character sets other than UTF-8, ASCII and Latin-1 is refused rather than read.
