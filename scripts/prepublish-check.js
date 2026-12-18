@@ -4,7 +4,7 @@
 /**
  * Runs before `npm publish` (never on install). Refuses to publish a package that is not ready:
  * a placeholder repository address, runtime dependencies, install scripts, a changelog without
- * this version, or a missing licence.
+ * this version, a missing licence, or source that reads as generated rather than written.
  */
 
 const fs = require('fs');
@@ -38,6 +38,34 @@ if (!changelog.includes('## ' + pkg.version) && !changelog.includes('## [' + pkg
 }
 const version = require(path.join(ROOT, 'index.js')).version;
 if (version !== pkg.version) problems.push('index.js reports version ' + version + ' but package.json says ' + pkg.version);
+
+// Nothing shipped may read as minified or encoded. A single long line or a base64 blob is how a
+// supply-chain scanner tells generated code from written code, and a reader cannot audit either.
+// A long line is normal in a rule file: some patterns are long. A file whose *average* line is
+// long is not written code, and 4 kB on one line is nobody's regex.
+const MAX_LINE = 4000;
+const MAX_MEAN_LINE = 200;
+const BLOB = /[A-Za-z0-9+/]{200,}={0,2}/;
+function sources(dir, out) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) sources(full, out);
+    else if (entry.name.endsWith('.js') || entry.name.endsWith('.mjs')) out.push(full);
+  }
+  return out;
+}
+for (const file of sources(path.join(ROOT, 'lib'), [path.join(ROOT, 'index.js'), path.join(ROOT, 'index.mjs')])) {
+  const text = fs.readFileSync(file, 'utf8');
+  const rel = path.relative(ROOT, file);
+  const lines = text.split('\n');
+  let longest = 0;
+  for (const line of lines) if (line.length > longest) longest = line.length;
+  const mean = text.length / lines.length;
+  if (longest > MAX_LINE) problems.push(rel + ' has a line of ' + longest + ' characters; shipped source is read by people and by scanners');
+  if (mean > MAX_MEAN_LINE) problems.push(rel + ' averages ' + mean.toFixed(0) + ' characters a line and reads as generated, not written');
+  const blob = BLOB.exec(text);
+  if (blob !== null) problems.push(rel + ' carries an encoded blob (' + blob[0].length + ' characters); ship data as readable JSON instead');
+}
 
 if (problems.length > 0) {
   console.error('Not ready to publish:');

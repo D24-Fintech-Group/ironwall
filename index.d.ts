@@ -553,7 +553,7 @@ declare namespace ironwall {
     /** Same as mode: "off". */
     skip?: boolean;
     rules?: { disable?: string[] };
-    rateLimit?: false | { window?: Duration; max: number; by?: string };
+    rateLimit?: false | { window?: Duration; max: number; by?: 'ip' | 'user' | 'key' };
     limits?: { body?: Bytes; upload?: Bytes };
     /** Body keys that this route never accepts (for example "role", "isAdmin"). */
     denyKeys?: string[];
@@ -711,8 +711,12 @@ declare namespace ironwall {
     originSecret?: { header: string; value: string };
     /** Host names this server answers for ("example.com", "*.example.com"). */
     allowedHosts?: string[];
-    /** Addresses and ranges that are never inspected, limited or banned. */
-    allowlist?: string[];
+    /**
+     * Addresses and ranges that are never inspected, limited or banned. An entry bypasses every
+     * check, so give it an owner and an end date; an entry past its end date stops being honoured.
+     * A plain string is the version 1 form and never expires.
+     */
+    allowlist?: Array<string | { address?: string; cidr?: string; owner: string; expires: string | number | Date; reason?: string }>;
     /** Addresses and ranges that are always refused. */
     blocklist?: string[];
 
@@ -896,7 +900,7 @@ declare namespace ironwall {
     decode?: boolean;
     /** Undo spacing, homoglyphs, leetspeak and invisible characters and scan again. Default true. */
     obfuscation?: boolean;
-    /** Also ask the learned model (lib/llm/model.js); the score is the stronger of the two opinions. Default true. */
+    /** Also ask the learned model (lib/llm/model.json); the score is the stronger of the two opinions. Default true. */
     model?: boolean;
   }
 

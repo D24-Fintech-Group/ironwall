@@ -310,7 +310,7 @@ module.exports = { fetch: handler };
 
 This package is a Node.js library (`engines.node >= 20`) and uses Node built-ins, so it does not run on Cloudflare Workers or Vercel Edge. Use `fetchHandler` on Node, Deno or Bun only.
 
-For calls your server makes, `await wall.fetch(url, init, opts)` is a `fetch` replacement that checks the destination, resolves the host and connects to the address it checked, and limits response size, time and redirects. `wall.protectOutbound()` patches `http`, `https` and global `fetch` process-wide instead, for code you do not control.
+For calls your server makes, `await wall.fetch(url, init, opts)` is a `fetch` replacement that checks the destination, resolves the host and connects to the address it checked, and limits response size, time and redirects. `wall.protectOutbound()` patches `http`, `https` and global `fetch` process-wide instead, for code you do not control; a destination the request named is resolved once and connected to at that address, so the name cannot point somewhere else by the time the socket opens.
 
 ### Order matters
 
@@ -1295,10 +1295,14 @@ wall.learn.reportFalsePositive('sqli.quote-bool'); // -> { rule, reports, state,
 ```
 
 `reportFalsePositive(id, req)` counts one legitimate client against a rule, or the client of
-`req` when you pass the request. A rule that is seen acting against three distinct
-legitimate-looking clients within a day is moved down a state automatically, with an event
-and a warning; `wall.learn.promote(id)` puts it back. Rules whose state you set in
-configuration are never moved by learning.
+`req` when you pass the request. A rule that is seen acting against three distinct **signed-in
+accounts** within a day is moved down a state automatically, with an event and a warning;
+`wall.learn.promote(id)` puts it back. Rules whose state you set in configuration are never
+moved by learning.
+
+The account is the part that matters: anything an anonymous visitor can produce, anyone can
+produce three of, and a rule three strangers can switch off is not a rule. Evidence therefore
+counts only where your `identify` resolved a user, or where you reported it yourself.
 
 When one route is the problem rather than one rule, scope it instead of weakening the whole
 policy:
