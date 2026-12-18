@@ -9,6 +9,7 @@ const http = require('node:http');
 const { spawn } = require('node:child_process');
 const path = require('node:path');
 const ironwall = require('..');
+const { budget } = require('./helpers/timing');
 const sql = require('../lib/rasp/sql');
 const { inputsOf } = require('../lib/rasp/inputs');
 const { listen, close, request } = require('./helpers/http');
@@ -113,7 +114,7 @@ test('many request values: indexed lookup finds the same things', () => {
   const many = idx(filler);
   for (let i = 0; i < 200; i++) sql.findInjection('SELECT id, name FROM users WHERE tenant = $1 AND status = \'active\' ORDER BY id LIMIT 50', many, 'postgres');
   const perQuery = Number(process.hrtime.bigint() - t0) / 1e6 / 200;
-  assert.ok(perQuery < 5, 'per query with 3000 request values: ' + perQuery.toFixed(3) + ' ms');
+  assert.ok(perQuery < budget(5), 'per query with 3000 request values: ' + perQuery.toFixed(3) + ' ms');
   // a request stuffed with values that all occur in the query is refused rather than analysed without end
   const stuffing = Array.from({ length: 2000 }, (_, i) => 'a' + i + ', b');
   const wide = 'SELECT ' + stuffing.join(', ') + ' FROM t';

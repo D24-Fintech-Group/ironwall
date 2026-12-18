@@ -10,6 +10,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadLines, measure, duplicates, ALL_SETS } = require('./tools/llm-corpus');
 const { scanInput } = require('../lib/llm');
+const { budget } = require('./helpers/timing');
 
 // The floors are what the detector measured when it was last trained, minus a small margin. They
 // are regression guards, not targets: the three numbers are deliberately far apart because that
@@ -79,5 +80,5 @@ test('scoring the whole corpus is cheap', () => {
   const started = process.hrtime.bigint();
   for (const value of lines) scanInput(value);
   const ms = Number(process.hrtime.bigint() - started) / 1e6;
-  assert.ok(ms < 2000, lines.length + ' lines took ' + ms.toFixed(0) + ' ms');
+  assert.ok(ms < budget(2000), lines.length + ' lines took ' + ms.toFixed(0) + ' ms');
 });

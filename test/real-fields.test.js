@@ -9,6 +9,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
+const { budget } = require('./helpers/timing');
 const list = require('../lib/core/list');
 const mod = require('../lib/modules/real');
 if (!list.includes(mod)) list.push(mod);
@@ -350,7 +351,7 @@ test('field treatment costs nothing it does not need: hostile input stays linear
     assert.equal(typeof fp.redactUrl('/x?' + name + '=1'), 'string');
     assert.equal(typeof fp.redactValue(name + '=secret'), 'string');
   }
-  assert.ok(Number(process.hrtime.bigint() - t0) / 1e6 < 200, 'seven 64 KiB names in well under 200 ms');
+  assert.ok(Number(process.hrtime.bigint() - t0) / 1e6 < budget(200), 'seven 64 KiB names in well under 200 ms');
   for (const odd of [undefined, 0, {}, [], Symbol.iterator]) assert.equal(fp.password(ctx, odd, false) === null || fp.password(ctx, odd, false).id === 'input.password-shape', true);
   wall.close();
 });

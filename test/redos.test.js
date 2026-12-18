@@ -10,11 +10,14 @@ const { normalize } = require('../lib/normalize');
 const { LOC } = require('../lib/loc');
 const { parseBoundary } = require('../lib/multipart');
 const { adversarialInputs } = require('./helpers/adversarial');
+const { budget } = require('./helpers/timing');
 
 const SIZE = 20000;
 // Generous limits: the point is to catch super-linear behaviour (seconds), not to benchmark.
-const RULE_LIMIT_MS = 250;
-const ENGINE_LIMIT_MS = 1500;
+// Every one of them is scaled to the machine (test/helpers/timing.js), because a build that
+// goes red on a slower runner teaches a team to stop reading this file.
+const RULE_LIMIT_MS = budget(250);
+const ENGINE_LIMIT_MS = budget(1500);
 
 const engine = new Engine({ level: 3 });
 
@@ -92,7 +95,7 @@ test('a Content-Type that cannot be a boundary is refused without being explored
   // The grammar this replaces was a repeated group of optional-whitespace parts, which a regex
   // engine explores exponentially: 163 characters took eleven seconds.
   const ms = time(() => parseBoundary('MULTIPART/FORM-DATA;F\t' + '=\t;R\t'.repeat(40) + '"'));
-  assert.ok(ms < 50, ms.toFixed(0) + ' ms on a 223-character Content-Type');
+  assert.ok(ms < budget(50), ms.toFixed(0) + ' ms on a 223-character Content-Type');
   assert.equal(parseBoundary('multipart/form-data; boundary=abc').boundary, 'abc');
   assert.equal(parseBoundary('multipart/form-data; boundary="a-b"; charset=utf-8').boundary, 'a-b');
   assert.ok(parseBoundary('multipart/form-data; boundary=a; boundary=b').error);
@@ -103,7 +106,7 @@ test('normalisation is linear in the input length', () => {
   const small = time(() => normalize(build(2000), false));
   const large = time(() => normalize(build(20000), false));
   // Ten times the input may take a good deal more than ten times as long on a busy machine, but not a hundred times.
-  assert.ok(large < Math.max(50, small * 100), 'small ' + small.toFixed(2) + ' ms, large ' + large.toFixed(2) + ' ms');
+  assert.ok(large < Math.max(budget(50), small * 100), 'small ' + small.toFixed(2) + ' ms, large ' + large.toFixed(2) + ' ms');
 });
 
 test('patterns outside the rule set are linear too', () => {
@@ -120,10 +123,11 @@ test('patterns outside the rule set are linear too', () => {
   units.push('url(', '<https://', '-eyJ', 'eyJ-', '-----BEGIN PRIVATE KEY-----', '![', '\u2028', '\u2028location:', 'location:\u2028');
   const slow = [];
   const run = (name, limit, fn) => {
+    const allowed = budget(limit);
     for (const u of units) {
       const input = u.repeat(Math.ceil(65536 / u.length)).slice(0, 65536);
       const ms = time(() => fn(input));
-      if (ms > limit) slow.push(name + ' ' + ms.toFixed(0) + ' ms on repeated ' + JSON.stringify(u));
+      if (ms > allowed) slow.push(name + ' ' + ms.toFixed(0) + ' ms on repeated ' + JSON.stringify(u) + ' (budget ' + allowed.toFixed(0) + ' ms)');
     }
   };
   run('leak guard', 200, (s) => LEAK_RE.test(s));

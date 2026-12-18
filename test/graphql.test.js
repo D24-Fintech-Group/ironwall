@@ -6,6 +6,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { analyze, analyzeOperation } = require('../lib/graphql');
+const { budget } = require('./helpers/timing');
 
 const LIMITS = {
   maxDepth: 12, maxAliases: 30, maxFields: 2000, maxDirectives: 50, maxBatch: 10,
@@ -204,12 +205,12 @@ test('a hostile document is analysed in a few milliseconds', () => {
   const ms = Number(process.hrtime.bigint() - t0) / 1e6;
   assert.equal(r.ok, true, JSON.stringify(r));
   assert.ok(r.fields > 3000, 'the whole document was walked, not skipped: ' + r.fields);
-  assert.ok(ms < 50, 'analysed in ' + ms.toFixed(2) + 'ms');
+  assert.ok(ms < budget(50), 'analysed in ' + ms.toFixed(2) + 'ms');
   // repeated: no quadratic surprise from fragment expansion
   const t1 = process.hrtime.bigint();
   for (let i = 0; i < 20; i++) analyze(doc, wide);
   const each = Number(process.hrtime.bigint() - t1) / 1e6 / 20;
-  assert.ok(each < 50, 'analysed in ' + each.toFixed(2) + 'ms each');
+  assert.ok(each < budget(50), 'analysed in ' + each.toFixed(2) + 'ms each');
   // the same document, now against the shipped limits
   assert.equal(analyze(doc, LIMITS).ok, false);
 });
