@@ -249,11 +249,16 @@ test('domains: one setting for every check that has to know the site', async () 
     const get = (host) => raw(app.port, 'GET / HTTP/1.1\r\nHost: ' + host + '\r\nX-Forwarded-For: 203.0.113.9\r\nUser-Agent: t\r\nConnection: close\r\n\r\n', 400).then((s) => Number(s.slice(9, 12)));
     assert.equal(await get('shop.example'), 200);
     assert.equal(await get('www.shop.example'), 200, 'the origin written out in full is the same name');
-    assert.equal(await get('api.shop.example'), 200, 'a subdomain of a name the team gave is theirs');
+    assert.equal(await get('www.other.example'), 421, 'www. of a name that was not given is not ours');
+    // Every other subdomain is named or refused: a dangling one pointed at somebody else's
+    // bucket must not reach this application's links and cache keys.
+    assert.equal(await get('api.shop.example'), 421, 'a subdomain nobody listed is refused');
     assert.equal(await get('evil.example'), 421, 'any other Host is refused');
 
     const cfg = app.wall.guard.cfg;
     assert.deepEqual(cfg.domains, ['shop.example', 'www.shop.example']);
+    assert.equal(cfg.allowedHosts('api.shop.example'), false);
+    assert.throws(() => require('../lib/config').resolveConfig({ domains: 'https://' }), /is not a host name/, 'a name that normalises to nothing is a mistake, not an empty list');
     assert.equal(cfg.openRedirect, 'strict', 'a redirect built from a request value may now be judged');
     assert.equal(cfg.allowedRedirectHosts('shop.example'), true);
     assert.equal(cfg.allowedRedirectHosts('evil.example'), false);

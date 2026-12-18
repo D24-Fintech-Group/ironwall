@@ -238,9 +238,10 @@ This is the weakest part of the package, and the part most likely to be trusted 
   lets one dodge a ban and put another address in one; `trustProxy: false` is the answer where
   nothing in front of the server sets the header.
 - An unnamed CDN in front of that proxy is the remaining gap: the address closest to the server
-  is the CDN's edge, so its visitors share one rate limit and can be banned together. Cloudflare
-  is recognised by its published ranges and skipped; every other CDN has to be named in
-  `trustProxy`. The log says so once.
+  is the CDN's edge, which is not one visitor. Cloudflare's published ranges are recognised and
+  the edge is marked infrastructure, so nobody behind it is rate-limited or banned per address
+  until the CDN is named in `trustProxy`; an unrecognised CDN's edge is counted as one client and
+  its visitors share that one budget. The log says so once, either way.
 
 ## Modes
 

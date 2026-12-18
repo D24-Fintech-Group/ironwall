@@ -20,6 +20,8 @@ const { resolveConfig } = require('../lib/config');
 const { start } = require('./helpers/app');
 const { request } = require('./helpers/http');
 
+const { parseIp } = require('../lib/ip');
+
 const req = (peer, headers) => ({ socket: { remoteAddress: peer }, headers: headers || {}, url: '/', method: 'GET' });
 const resolve = (options, r) => protocol.resolveClient(r, resolveConfig(options));
 const ATTACK = '/?q=' + encodeURIComponent("1' UNION SELECT password FROM users--");
@@ -59,23 +61,30 @@ test('the proxy in front of this server is read without being configured', () =>
   assert.deepEqual([c.ip.s, c.viaProxy], ['203.0.113.9', true], 'the other nginx recipe writes one address');
 
   // A client that writes its own X-Forwarded-For only adds entries to the left of the one the
-  // proxy appends, so forging the header moves nobody: neither the forger nor the address named.
+  // proxy appends, and only the last entry is believed, so forging the header moves nobody:
+  // neither the forger nor the address named.
   c = resolve({}, req('127.0.0.1', { 'x-forwarded-for': '9.9.9.9, 203.0.113.9' }));
   assert.equal(c.ip.s, '203.0.113.9', 'the entry the proxy appended decides');
   c = resolve({}, req('127.0.0.1', { 'x-forwarded-for': 'not-an-address, 203.0.113.9' }));
   assert.equal(c.ip.s, '203.0.113.9');
 
-  // Hops of our own are skipped, and so is Cloudflare's edge in the middle of a chain: the
-  // visitor is the entry before it, not the CDN address every visitor shares.
-  c = resolve({}, req('10.0.0.5', { 'x-forwarded-for': '203.0.113.9, 10.0.0.9' }));
-  assert.equal(c.ip.s, '203.0.113.9');
-  c = resolve({}, req('10.0.0.5', { 'x-forwarded-for': '203.0.113.9, 173.245.48.9' }));
-  assert.equal(c.ip.s, '203.0.113.9', 'Cloudflare in front of a local proxy');
+  // Nothing is stepped over on the way, whatever the appended address looks like. A walk that
+  // skipped "addresses that look like one of ours" would hand the decision to every client whose
+  // own address is one of those: carrier-grade NAT, a private network, or a call from inside
+  // Cloudflare. Each of these is the forger's real address, appended by the proxy, and each wins.
+  for (const own of ['100.80.1.2', '10.1.2.3', '172.70.1.5', 'fd00::9']) {
+    c = resolve({}, req('127.0.0.1', { 'x-forwarded-for': '203.0.113.7, ' + own } ));
+    assert.equal(c.ip.s, parseIp(own).s, 'a visitor on ' + own + ' cannot name another address');
+  }
 
-  // A chain through a CDN nobody named: the nearest address is used and `hops` says it was not
-  // the only candidate, which is what the startup warning is built on.
+  // A chain through a CDN nobody named: the address nearest to us is the one counted, and `hops`
+  // says it was not the only candidate, which is what the startup warning is built on.
   c = resolve({}, req('10.0.0.5', { 'x-forwarded-for': '203.0.113.9, 198.51.100.4' }));
   assert.deepEqual([c.ip.s, c.hops], ['198.51.100.4', 2]);
+  // Cloudflare's edge is such a CDN: its address is never one visitor, so it is infrastructure
+  // rather than a client to limit and ban. trustProxy: 'cloudflare' reads its header instead.
+  c = resolve({}, req('10.0.0.5', { 'x-forwarded-for': '203.0.113.9, 173.245.48.9' }));
+  assert.deepEqual([c.ip.s, c.infra], ['173.245.48.9', true], 'Cloudflare in front of a local proxy');
 
   // Nothing to read: the peer stays the client, as before.
   c = resolve({}, req('127.0.0.1', {}));
@@ -87,6 +96,41 @@ test('the proxy in front of this server is read without being configured', () =>
   // passes a client's X-Forwarded-Host straight through, so it is still stripped.
   assert.equal(resolve({}, req('127.0.0.1', { 'x-forwarded-for': '203.0.113.9' })).hostTrusted, false);
   assert.equal(resolve({ trustProxy: 'loopback' }, req('127.0.0.1', {})).hostTrusted, true);
+});
+
+test('a forwarding header too long to read whole is read from the end', () => {
+  // Padding the header used to switch client identification off: over 2 KB it was dropped, the
+  // peer became the client, and a private peer is exempt from every per-address defence. The
+  // entry that decides is the one the proxy appended, which is at the end, so that is what is
+  // read - the padding only pushes the client's own forgeries out of sight.
+  const padded = ('203.0.113.9, ').repeat(300) + '198.51.100.2';
+  assert.ok(padded.length > 3000, 'the header is longer than the bound');
+  let c = resolve({}, req('127.0.0.1', { 'x-forwarded-for': padded }));
+  assert.deepEqual([c.ip.s, c.viaProxy], ['198.51.100.2', true]);
+  c = resolve({ trustProxy: 'loopback' }, req('127.0.0.1', { 'x-forwarded-for': padded }));
+  assert.deepEqual([c.ip.s, c.viaProxy], ['198.51.100.2', true], 'the same for a proxy that was named');
+  // A part-entry at the left-hand edge of the window ends the walk and decides nothing.
+  c = resolve({}, req('127.0.0.1', { 'x-forwarded-for': 'x'.repeat(4000) + ', 198.51.100.3' }));
+  assert.equal(c.ip.s, '198.51.100.3');
+
+  const wall = ironwall({ log: false });
+  try {
+    const ctx = wall.guard._context(req('127.0.0.1', { 'x-forwarded-for': padded }), null);
+    assert.equal(ctx.limited, true, 'and the visitor is still rate-limited and bannable');
+  } finally { wall.close(); }
+});
+
+test('a forged entry never borrows an allowlisted address', async () => {
+  // The allowlist bypasses every check, so the address it is matched against has to be one the
+  // client cannot choose. A visitor whose own address is carrier-grade NAT (a mobile network)
+  // sends the allowlisted address in front of it and the proxy appends theirs after it.
+  const app = await start({ allowlist: ['203.0.113.7'], rateLimit: false });
+  try {
+    assert.equal((await request(app.port, { path: ATTACK, headers: { 'x-forwarded-for': '100.80.1.2' } })).status, 403, 'the attack from that visitor is refused');
+    assert.equal((await request(app.port, { path: ATTACK, headers: { 'x-forwarded-for': '203.0.113.7, 100.80.1.2' } })).status, 403, 'and naming the allowlisted address changes nothing');
+    assert.equal((await request(app.port, { path: ATTACK, headers: { 'x-forwarded-for': '203.0.113.7, 172.70.1.5' } })).status, 403, 'the same from inside Cloudflare');
+    assert.equal((await request(app.port, { path: ATTACK, headers: { 'x-forwarded-for': '203.0.113.7' } })).status, 200, 'the allowlisted visitor itself is still let through');
+  } finally { await app.stop(); }
 });
 
 test('which addresses are counted as clients', () => {

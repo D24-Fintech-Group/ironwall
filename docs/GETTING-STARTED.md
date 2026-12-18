@@ -47,7 +47,8 @@ redirect built from a request value may only point at your own names.
 
 - A comma-separated string, an array, or whole origins pasted in (`https://app.example.com/`);
   the scheme, port and path are dropped.
-- Subdomains of a name you give are yours as well, so `example.com` covers `www.example.com`.
+- `www.` of a name you give is yours as well, so `example.com` covers `www.example.com`. Every
+  other subdomain is named or refused; `*.example.com` covers them all when you mean that.
 - Off-site redirect targets you use on purpose - a payment page, a sign-in provider - go in
   `allowedRedirectHosts: ['checkout.stripe.com']`.
 - Health checks that dial an address rather than a name keep working.

@@ -693,9 +693,10 @@ declare namespace ironwall {
 
     /**
      * The host names this application answers to: "example.com, www.example.com", or a list. The one
-     * setting every check that has to know the site reads. It sets the Host allowlist (each name and its
-     * subdomains), the trusted origins for forms and sockets, the hosts a redirect built from a request
-     * value may point at (openRedirect becomes "strict"), and the origins a CORS answer may name.
+     * setting every check that has to know the site reads. It sets the Host allowlist (each name and
+     * "www." of it; write "*.example.com" for every subdomain), the trusted origins for forms and
+     * sockets, the hosts a redirect built from a request value may point at (openRedirect becomes
+     * "strict"), and the origins a CORS answer may name.
      */
     domains?: string | string[];
     /**

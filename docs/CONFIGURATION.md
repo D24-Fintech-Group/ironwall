@@ -147,7 +147,7 @@ ironwall({
 | `clientIpHeader` | `'cf-connecting-ip'` with `trustProxy: 'cloudflare'`, otherwise `'x-forwarded-for'` | The header that carries the client address. Read only on connections from a trusted proxy. For `X-Forwarded-For`, the right-most address that is not itself a trusted proxy is used. |
 | `requireProxy` | `false` | Refuse requests that did not arrive through a trusted proxy (`origin.not-via-proxy`). Needs `trustProxy` set to ranges. Connections from the machine itself (loopback) stay allowed, so that local health checks keep working. |
 | `originSecret` | none | `{ header, value }`: a header only your proxy adds. Requests without the exact value are refused (`origin.secret-mismatch`). The value must be at least 16 characters; it is compared in constant time, and the header is removed before your application sees the request. |
-| `allowedHosts` | the `domains` list and its subdomains, otherwise any | Host names this server answers for: `['example.com', '*.example.com']`. Other `Host` values are refused (421, `protocol.host-not-allowed`), and so is an `X-Forwarded-Host` naming a name that is not on the list, which stops host-header poisoning of password-reset links and caches. A request from your own network that did not come through a proxy and names an address or `localhost` in its `Host` is a health check and is let through. Setting this replaces what `domains` derives. |
+| `allowedHosts` | the `domains` list and `www.` of each, otherwise any | Host names this server answers for: `['example.com', '*.example.com']`. Other `Host` values are refused (421, `protocol.host-not-allowed`), and so is an `X-Forwarded-Host` naming a name that is not on the list, which stops host-header poisoning of password-reset links and caches. A request from your own network that did not come through a proxy and names an address or `localhost` in its `Host` is a health check and is let through. Setting this replaces what `domains` derives. |
 | `allowlist` | `[]` | Addresses and ranges that are never inspected, limited or banned (monitoring, your office). |
 | `blocklist` | `[]` | Addresses and ranges that are always refused. |
 
@@ -164,22 +164,27 @@ Getting this wrong has consequences in both directions. Trusting too much lets a
 own address and escape limits and bans. Trusting too little makes every user look like the proxy.
 The default believes exactly the two peers that cannot be an internet client pretending to be a
 proxy: Cloudflare's published ranges, and an address on your own network. A CDN or load balancer
-on public addresses other than Cloudflare's is the case the defaults cannot help with: until its
-ranges are named in `trustProxy`, its visitors share one rate limit, and ironwall logs that once.
+is the case the defaults cannot help with: until its ranges are named in `trustProxy` its edge is
+what the forwarded header ends with, which is not one visitor, so it is treated as infrastructure
+and left out of the per-address limits entirely. ironwall logs that once.
 `wall.info(req)` shows the address ironwall resolved.
 
 Behind a local proxy the client is the entry `X-Forwarded-For` ends with, because that is the one
-the proxy appended: entries a client wrote itself sit to the left of it and are skipped, as are
-further hops of your own and Cloudflare's edge in the middle of a chain. Forging the header
-therefore neither dodges a ban nor puts another address in one. Two cases are worth knowing:
+the proxy appended; everything a client wrote itself sits to the left of it and decides nothing.
+Exactly one entry is believed and none is stepped over, so forging the header neither dodges a
+ban, nor puts another address in one, nor borrows an allowlisted one - including for a visitor
+whose own address is carrier-grade NAT, a private range, or inside a CDN. Two cases are worth
+knowing:
 
 - A proxy that passes the client's `X-Forwarded-For` through without appending to it hands the
   client its own address. nginx's `$proxy_add_x_forwarded_for` and `$remote_addr` recipes, Caddy,
   Traefik and the Kubernetes ingress all append or replace; a bare `proxy_pass` with no
   `proxy_set_header` does not. Use `trustProxy: false` if nothing in front of the server sets it.
 - A CDN in front of that proxy adds a hop ironwall cannot name, and the address closest to the
-  server is then the CDN's edge rather than the visitor. ironwall says so once in the log; name
-  the CDN's ranges in `trustProxy`.
+  server is then the CDN's edge rather than the visitor. Cloudflare's ranges are recognised and
+  the edge is marked infrastructure - not limited, not banned, not counted as a client - and
+  ironwall says so once in the log. Name the CDN's ranges in `trustProxy` to get per-visitor
+  limits back.
 
 ## The names this application answers to
 
@@ -194,7 +199,7 @@ which site this is reads it, so it is given once. A whole origin may be pasted i
 
 | What it sets | Effect | Overridden by |
 | --- | --- | --- |
-| `allowedHosts` | each name and its subdomains; any other `Host` or `X-Forwarded-Host` is refused with 421 | `allowedHosts` |
+| `allowedHosts` | each name and `www.` of it; any other `Host` or `X-Forwarded-Host` is refused with 421. Write `*.example.com` yourself for every subdomain: an unlisted one may be a dangling record pointing at somebody else's service | `allowedHosts` |
 | `csrf.trustedOrigins` | a form post or `fetch` from another of your own names is same-site, not cross-site | adds to `csrf.trustedOrigins` |
 | `websocket.origins` | a socket opened from another of your own names is accepted | `websocket.origins` |
 | `openRedirect` | becomes `'strict'`: a redirect built from a request value may point at your names and at `allowedRedirectHosts`, nowhere else | `openRedirect` |

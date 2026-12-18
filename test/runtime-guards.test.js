@@ -68,6 +68,35 @@ test('the runtime guards come with the firewall: nothing to install by hand', as
   } finally { await close(server); wall.close(); fs.rmSync(base, { recursive: true, force: true }); }
 });
 
+test('a password that reaches a shell is refused without being written to the log', async () => {
+  // The guards compare every request value against the sink, credential fields included: a
+  // password in a command line is the incident worth catching. What they report is the text
+  // that matched, which here is the password itself, and the package promises one is never
+  // logged (lib/real/fields.js, README).
+  const events = [];
+  const wall = ironwall(Object.assign({ log: (e) => events.push(e) }, OFF));
+  const server = http.createServer((req, res) => {
+    let body = '';
+    req.on('data', (c) => { body += c; });
+    req.on('end', () => {
+      let data = {};
+      try { data = JSON.parse(body || '{}'); } catch (_) { /* not json */ }
+      try { res.end(String(cp.execSync('echo ' + data.password))); } catch (e) { if (!res.writableEnded) { res.statusCode = 500; res.end('application error'); } }
+    });
+  });
+  wall.attach(server);
+  const port = await listen(server);
+  try {
+    const secret = 'hunter2-correct-horse; id';
+    const r = await request(port, { path: '/signin', body: JSON.stringify({ username: 'alice', password: secret }), headers: { 'content-type': 'application/json' } });
+    assert.equal(r.status, 403, 'the command the password changed is refused');
+    const blocked = events.filter((e) => e.action === 'block');
+    assert.deepEqual(blocked.map((e) => e.reason), ['cmdi.command']);
+    assert.equal(JSON.stringify(events).includes('hunter2'), false, 'and nothing logged carries the password: ' + JSON.stringify(blocked.map((e) => e.detail)));
+    assert.match(blocked[0].detail, /\[redacted\]/, 'the detail still says what happened');
+  } finally { await close(server); wall.close(); }
+});
+
 test('a host list does not make Origin and Referer the server\'s own word', async () => {
   // With `domains` (or `allowedHosts`) set, the Host header is checked against a list, so a
   // destination that merely repeats it is not a destination the request chose. Origin and

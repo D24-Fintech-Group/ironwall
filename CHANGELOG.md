@@ -6,6 +6,49 @@ it affects the `balanced` sensitivity; `strict` and `paranoid` may gain rules in
 
 ## Unreleased
 
+### Security
+
+Found by the review of the 1.3.0 changes, all four in code that 1.3.0 shipped. Each is driven
+through the code by a test that fails without the fix.
+
+- **A visitor whose own address was carrier-grade NAT, private or inside Cloudflare could choose
+  the address ironwall counted.** The walk over `X-Forwarded-For` skipped entries that looked
+  like a hop of our own, which is also what a mobile client's address looks like: the proxy
+  appended `100.80.1.2`, the walk stepped over it, and the entry the client had written in front
+  of it won. That address is the one bans, strikes, the blocklist and **the allowlist** are
+  matched against, so naming an allowlisted address skipped every check in the package. Exactly
+  one entry is believed now - the last one, which is the one the proxy appended - and nothing is
+  stepped over. A CDN's edge at the end of the chain is marked infrastructure rather than
+  counted as a client.
+- **Padding the header switched the per-address defences off.** Over 2 KB the chain was dropped
+  whole, the peer became the client, and a private peer is exempt: no rate limit, no probe
+  limit, no strikes, no bans, for that request, by choice of the client. The bound is now on the
+  work and not on the decision - the last 2 KB are read, which is where the proxy's entry is.
+  This one also applied to a proxy named in `trustProxy`.
+- **A password that reached a shell, a file path or an outbound call was written to the log.**
+  The runtime guards compare every request value against the sink, credential fields included -
+  which is the point, a password in a command line is an incident - but they report the text
+  that matched, and this package promises a password is never logged. Credential values are now
+  taken out of the detail (`[redacted]`), which still names the rule, the route and the client.
+- **An unnamed local proxy let a client stamp the audit chain.** `obs.correlationId()` took
+  `X-Request-Id` and `traceparent` from any peer ironwall trusted for the client address, which
+  since 1.3.0 includes a reverse proxy nobody named - and such a proxy passes the client's own
+  header through. It now takes them only from a proxy named in `trustProxy`, or Cloudflare.
+
+### Changed
+
+- `domains` expands to each name and `www.` of it, not to every subdomain. An unlisted subdomain
+  can be a dangling record pointing at somebody else's service, and that name would otherwise
+  reach the application's links and cache keys; `*.example.com` says "all of them" when a team
+  means it.
+- A `domains` entry that normalises to nothing (`https://`, `//example.com`, `:8080`) is refused
+  instead of dropped, because dropping it left the setting empty and five checks off.
+- An `Origin` or `Referer` that names this site is no longer evidence that the request chose an
+  outbound destination: with `domains` set, an ordinary same-site form post was enough to put
+  the application's calls to its own API under the forgery guard, and to refuse them wherever
+  the site's own name resolves to an internal address.
+- `web.corsOrigins` takes the `http://` form of each domain only outside production.
+
 ### Fixed
 
 - **The test suite's timing budgets were written for one machine, so every CI run failed.** Ten

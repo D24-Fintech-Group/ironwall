@@ -385,8 +385,10 @@ const wall = ironwall({
   forging it neither dodges a ban nor puts anybody else in one. Rate limits, strikes and bans
   all work per visitor, and `X-Forwarded-Proto` from that peer is believed too, so HSTS and
   `Secure` cookies are applied.
-- A CDN other than Cloudflare still has to be named. Until it is, the address closest to this
-  server is the CDN's edge, and its visitors share one rate limit; the log says so once.
+- A CDN still has to be named. Until it is, the address closest to this server is the CDN's edge
+  rather than a visitor, so ironwall treats it as infrastructure: it is not counted, limited or
+  banned as one client, and the log says so once. Name its ranges and every visitor behind it is
+  told apart again.
 - `requireProxy` turns the list into a lock. With `attach(server)`, a banned address that
   connects directly is dropped before it can send a request.
 - The Cloudflare ranges are built in as published in December 2026. Pass your own list if they change.
@@ -1042,7 +1044,7 @@ Defaults below are the resolved values of a firewall created with no options.
 | --- | --- | --- | --- |
 | `mode` | `block` / `monitor` / `off` | `'block'` | Whether findings refuse requests. |
 | `sensitivity` | `balanced` / `strict` / `paranoid` | `'strict'` | How much evidence a refusal needs. |
-| `domains` | host names, comma-separated or an array | none | The names this application answers to. Sets the Host allowlist (subdomains included), the trusted origins for forms and sockets, and the hosts a redirect built from a request value may point at. |
+| `domains` | host names, comma-separated or an array | none | The names this application answers to. Sets the Host allowlist (each name and its `www.`; write `*.example.com` for every subdomain), the trusted origins for forms and sockets, and the hosts a redirect built from a request value may point at. |
 | `preset` | preset name | none | Starting point merged under your options. |
 | `trustProxy` | `'auto'`, `true`, `false`, or `'cloudflare'` / `'loopback'` / `'private'` / CIDR strings | `'auto'` | Whose forwarded-for header is believed. `'auto'` believes `CF-Connecting-IP` from Cloudflare's published ranges, and `X-Forwarded-For` from a peer on your own network (a reverse proxy); nobody else's. `true` believes every client, which lets anyone forge their address. |
 | `clientIpHeader` | string | `'x-forwarded-for'` (`'cf-connecting-ip'` when `trustProxy` is `'cloudflare'`) | The header read for the client address behind a trusted proxy. |
