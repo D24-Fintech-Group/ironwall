@@ -3,6 +3,12 @@
 Everything below was measured on 18 December 2026 with version 1.0.0. The commands that
 reproduce each number are at the end. Where something was not tested, it says so.
 
+Since 1.3.0 a firewall installs the runtime guards (shell, file, outbound) when it is created.
+The benchmarks here pass `runtime: false` so that they keep measuring the request filter alone
+and stay comparable with the figures below; what the guards cost where they do run is in
+[What the runtime guards add](#what-the-runtime-guards-add). Detection figures are unaffected:
+the rules, the sensitivity and the scoring did not change.
+
 Every figure on this page comes from one machine and one runtime: macOS 27.3 on an Apple M5 Pro
 with 18 cores, Node.js v26.15.0 linked against OpenSSL 4.1.1. Nothing here was re-measured on
 another operating system, another processor or another Node.js version for this release, so read
@@ -189,6 +195,16 @@ SQL query, a shell command line, an outbound URL - and the analysis for that ope
 asserted by `heldout.test.js`. It measures the analysis, not a running application; the guards'
 behaviour inside a real request is covered by `runtime-guards.test.js` and `sql-guard.test.js`.
 
+Since 1.3.0 they are installed with the firewall rather than by four calls, so what they cost is
+part of a default installation. Measured on the machine above, with eight request values to
+compare against: **1.1 µs per `fs` call made while a request is being handled** (10,000
+`fs.existsSync` calls inside one request: 3.3 ms without the guard, 14.2 ms with it), and **0.5
+to 1 µs per request** for carrying the context the guards read (51.2 µs against 51.7 µs per
+request over 4,000 keep-alive requests, which is inside the run-to-run spread). Outside a
+request the wrappers return before doing anything: 20,000 `fs.existsSync` calls took 7.0 ms
+unguarded and 6.9 ms guarded. A command, a file path or an outbound call that is not touched by a
+request value costs the comparison and nothing else.
+
 ### How far these numbers carry
 
 - All corpora, the prompt-injection ones included, were written by the author of the rules. A
@@ -289,7 +305,8 @@ The p99 of this phase is the phase itself: 40,000 attacks are fired as fast as t
 push them, from as many different addresses, so the server is queueing. Phase 4 has the percentiles
 worth quoting, and they come from the other run.
 
-The runtime guards are not in this measurement at all: it is the request filter on its own.
+The runtime guards are not in this measurement at all (`runtime: false` in `bench/attack.js`):
+it is the request filter on its own.
 
 What is left - 961 misses out of 39,705 - sits in six families:
 

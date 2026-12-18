@@ -12,7 +12,7 @@ node examples/http-server.js
 | `express.js` | Express with body parsers, per-route settings, events | `npm install express` |
 | `behind-cloudflare.js` | origin lock: only the CDN may talk to the server | nothing |
 | `raw-sql.js` | the query guard on string-built SQL, with the SQLite driver built into Node.js | Node.js 22.5 or later |
-| `runtime-guards.js` | shell, file and outbound guards | nothing |
+| `runtime-guards.js` | the shell, file and outbound guards that come with the firewall | nothing |
 | `monitor-first.js` | trying ironwall on live traffic without refusing anything | nothing |
 | `websocket.js` | `ws` server: handshake, messages, limits | `npm install ws` |
 | `fastify.js` | Fastify plugin | `npm install fastify` |
