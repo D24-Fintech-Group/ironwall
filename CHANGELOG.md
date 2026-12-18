@@ -4,7 +4,7 @@ All notable changes are recorded here. Versions follow [semantic versioning](htt
 A rule that starts refusing requests it used to accept is treated as a breaking change only when
 it affects the `balanced` sensitivity; `strict` and `paranoid` may gain rules in minor versions.
 
-## Unreleased
+## 1.3.0 - 2026-12-18
 
 Protection that was waiting for a line of configuration now runs without it. Three defaults
 changed and one option is new; everything here is about what a firewall created with no options
