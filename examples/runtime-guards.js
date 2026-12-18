@@ -1,7 +1,7 @@
 'use strict';
 
-// The runtime guards watch what the code is about to do with request input.
-// Install them once, at start-up, before the modules that use child_process or fs are loaded.
+// The runtime guards watch what the code is about to do with request input. They come with the
+// firewall, so create it at start-up, before the modules that use child_process or fs are loaded.
 //
 //   node examples/runtime-guards.js
 //   curl "http://localhost:3000/ping?host=example.com"                     -> runs
@@ -14,10 +14,11 @@
 
 const ironwall = require('ironwall');
 
+// Creating the firewall wraps child_process, fs, http, https and global fetch: there is nothing
+// to install. wall.protectShell({ allow: ['git'] }), wall.protectFs({ roots: [...] }) and
+// wall.protectOutbound({ mode: 'all' }) pass options to the same guards, and `runtime: false`
+// (or `runtime: { fs: false }`) leaves a sink alone.
 const wall = ironwall({ rules: { disable: ['cmdi', 'trav', 'lfi', 'ssrf'] }, scanner: false });
-wall.protectShell();
-wall.protectFs();
-wall.protectOutbound();
 
 const http = require('node:http');
 const fs = require('node:fs');

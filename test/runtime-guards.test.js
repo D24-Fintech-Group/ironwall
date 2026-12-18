@@ -37,6 +37,80 @@ async function serve(options, handler) {
   return { wall, port, events, reasons: () => events.filter((e) => e.action === 'block' || e.action === 'monitor').map((e) => e.reason), async stop() { await close(server); wall.close(); } };
 }
 
+test('the runtime guards come with the firewall: nothing to install by hand', async () => {
+  // Not one protect* call here. Creating the firewall wraps the shell, the file system and
+  // outbound requests, because a request value reaching one of those is the same attack
+  // whether or not the team remembered the extra line.
+  const events = [];
+  const wall = ironwall(Object.assign({ log: (e) => events.push(e) }, OFF));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'ironwall-auto-'));
+  fs.writeFileSync(path.join(base, 'note.txt'), 'mine');
+  const server = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://x');
+    try {
+      if (url.pathname === '/read') res.end(fs.readFileSync(path.join(base, url.searchParams.get('name')), 'utf8'));
+      else if (url.pathname === '/run') res.end(String(cp.execSync('echo ' + url.searchParams.get('msg'))));
+      else if (url.pathname === '/fetch') {
+        http.get('http://' + url.searchParams.get('host') + '/', (r) => { r.resume(); res.end('fetched'); }).on('error', (e) => { res.statusCode = 502; res.end(e.message); });
+      } else res.end('ok');
+    } catch (e) { if (!res.writableEnded) { res.statusCode = 500; res.end('application error'); } }
+  });
+  wall.attach(server);
+  const port = await listen(server);
+  try {
+    assert.equal((await request(port, { path: '/read?name=note.txt' })).status, 200, 'an ordinary file name still works');
+    assert.equal((await request(port, { path: '/read?name=' + enc('../../etc/passwd') })).status, 403, 'a path that leaves the folder');
+    assert.equal((await request(port, { path: '/run?msg=hello' })).status, 200);
+    assert.equal((await request(port, { path: '/run?msg=' + enc('hi; id') })).status, 403, 'a value that changes the command');
+    assert.equal((await request(port, { path: '/fetch?host=' + enc('169.254.169.254') })).status, 403, 'a destination the request named, inside the network');
+    assert.deepEqual([...new Set(events.filter((e) => e.action === 'block').map((e) => e.reason))].sort(), ['cmdi.command', 'path.traversal', 'ssrf.private-address']);
+    assert.equal(wall.guard.raspActive, true);
+  } finally { await close(server); wall.close(); fs.rmSync(base, { recursive: true, force: true }); }
+});
+
+test('a host list does not make Origin and Referer the server\'s own word', async () => {
+  // With `domains` (or `allowedHosts`) set, the Host header is checked against a list, so a
+  // destination that merely repeats it is not a destination the request chose. Origin and
+  // Referer are checked against no list at all: a stranger names what they like in them, and an
+  // application that follows one is making a request the client asked for.
+  const events = [];
+  const wall = ironwall(Object.assign({ log: (e) => events.push(e), domains: 'shop.example' }, OFF));
+  const server = http.createServer((req, res) => {
+    const host = new URL(String(req.headers.referer)).host;
+    try {
+      http.get('http://' + host + '/', (r) => { r.resume(); res.end('fetched'); }).on('error', () => { res.statusCode = 502; res.end('upstream'); });
+    } catch (e) { if (!res.writableEnded) { res.statusCode = 500; res.end('application error'); } }
+  });
+  wall.attach(server);
+  const port = await listen(server);
+  // A visitor on the public internet, as seen through the proxy this server sits behind.
+  const visitor = { 'x-forwarded-for': '93.184.216.34', host: 'shop.example' };
+  try {
+    const r = await request(port, { path: '/follow', headers: Object.assign({ referer: 'http://127.0.0.1:1/x' }, visitor) });
+    assert.equal(r.status, 403, 'the destination the Referer named is inside the network');
+    assert.deepEqual(wall.guard.cfg.domains, ['shop.example']);
+    assert.ok(events.some((e) => e.reason === 'ssrf.private-address'), 'reported: ' + events.map((e) => e.reason).join(', '));
+  } finally { await close(server); wall.close(); }
+});
+
+test('runtime: false leaves the sinks alone, and a named guard keeps its settings', async () => {
+  const events = [];
+  const wall = ironwall(Object.assign({ log: (e) => events.push(e), runtime: false }, OFF));
+  const server = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://x');
+    try { res.end(String(cp.execSync('echo ' + url.searchParams.get('msg')))); } catch (e) { res.statusCode = 500; res.end('application error'); }
+  });
+  wall.attach(server);
+  const port = await listen(server);
+  try {
+    // The wrappers are global and another test in this file installed them, so what is proved
+    // here is that this firewall never switched its own context on: with none, they do nothing.
+    assert.equal(wall.guard.raspActive, false);
+    assert.equal((await request(port, { path: '/run?msg=' + enc('hi; id') })).status, 200);
+    assert.equal(events.filter((e) => e.action === 'block').length, 0);
+  } finally { await close(server); wall.close(); }
+});
+
 test('shell analysis: quoting decides whether a request value is text or syntax', () => {
   const hit = (cmd, values) => shell.findCommandInjection(cmd, idx(values)) !== null;
   assert.equal(hit('ping -c 1 example.com', ['example.com']), false);

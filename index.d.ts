@@ -692,8 +692,16 @@ declare namespace ironwall {
     reporting?: boolean | Record<string, unknown>;
 
     /**
-     * Which peers are reverse proxies whose forwarding headers are believed. Default "auto": requests from
-     * Cloudflare's published ranges are recognised and their CF-Connecting-IP is the client; nobody else's
+     * The host names this application answers to: "example.com, www.example.com", or a list. The one
+     * setting every check that has to know the site reads. It sets the Host allowlist (each name and its
+     * subdomains), the trusted origins for forms and sockets, the hosts a redirect built from a request
+     * value may point at (openRedirect becomes "strict"), and the origins a CORS answer may name.
+     */
+    domains?: string | string[];
+    /**
+     * Which peers are reverse proxies whose forwarding headers are believed. Default "auto": Cloudflare's
+     * published ranges, whose CF-Connecting-IP is the client, and a peer on your own network (loopback, a
+     * private range, a container network), which is a reverse proxy rather than a visitor; nobody else's
      * header is believed. false: nobody at all. true: any peer (only when the server cannot be reached
      * directly). "cloudflare", "loopback", "private", addresses or CIDR ranges: exactly those.
      */
@@ -709,7 +717,7 @@ declare namespace ironwall {
     requireProxy?: boolean;
     /** A secret header that only your proxy adds. Requests without it are refused. */
     originSecret?: { header: string; value: string };
-    /** Host names this server answers for ("example.com", "*.example.com"). */
+    /** Host names this server answers for ("example.com", "*.example.com"). Replaces what `domains` derives. */
     allowedHosts?: string[];
     /**
      * Addresses and ranges that are never inspected, limited or banned. An entry bypasses every
@@ -830,6 +838,20 @@ declare namespace ironwall {
     failOpen?: boolean;
     /** Keep an uncaught IronwallError from ending the process. Default true. */
     rejectionHook?: boolean;
+    /**
+     * The runtime guards installed when the firewall is created: child_process, fs, and http/https/fetch.
+     * Default true. Each entry takes the options of its protect* call, or false to leave that sink alone.
+     * The database guard is not among them: it needs the client object (wall.protectDb(client)).
+     */
+    runtime?: boolean | {
+      shell?: boolean | { mode?: 'block' | 'monitor'; allow?: string[] };
+      fs?: boolean | { mode?: 'block' | 'monitor'; allow?: string[]; roots?: string[] | false };
+      outbound?: boolean | {
+        mode?: 'tainted' | 'all';
+        allowHosts?: string[];
+        egress?: { allow: string[]; mode?: 'block' | 'monitor' };
+      };
+    };
   }
 
   interface Match {

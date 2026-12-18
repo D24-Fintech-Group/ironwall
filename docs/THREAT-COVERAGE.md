@@ -52,9 +52,9 @@ updating it; `npx ironwall doctor` and `npm audit` tell you when.
 | Attack | Protection | Level |
 | --- | --- | --- |
 | HTTP request smuggling | Refuses requests with both `Content-Length` and `Transfer-Encoding`, non-chunked transfer encodings, malformed lengths, duplicated framing headers, bodies on methods that have none | Reduced. Node.js's parser is strict; the remaining risk is a front proxy that disagrees with it. Use HTTP/2 between proxy and origin where you can. |
-| Host header attacks (password-reset poisoning, cache poisoning) | `allowedHosts` checks `Host` (`protocol.host-not-allowed`, 421) and the first entry of `X-Forwarded-Host`, which is what an application behind a proxy builds its links from (`protocol.forwarded-host-not-allowed`, 421) | Blocked when `allowedHosts` is set |
+| Host header attacks (password-reset poisoning, cache poisoning) | `domains` (or `allowedHosts`) checks `Host` (`protocol.host-not-allowed`, 421) and the first entry of `X-Forwarded-Host`, which is what an application behind a proxy builds its links from (`protocol.forwarded-host-not-allowed`, 421) | Blocked when `domains` is set |
 | Forwarded-host poisoning without `allowedHosts` | `X-Forwarded-Host`, `X-Original-Host`, `X-Host` and `X-Forwarded-Server` are removed when no proxy is declared and the peer is the client (`forwardedHost`, default `'strip'`; `'block'` refuses with `protocol.forwarded-host`) | Blocked for an undeclared proxy. Behind a declared proxy the header is the proxy's to set, so name the hosts you serve. |
-| Forged client address | forwarding headers are believed only from `trustProxy` peers, and removed otherwise | Blocked |
+| Forged client address | forwarding headers are believed from `trustProxy` peers, from Cloudflare's published ranges and from a peer on your own network, where the entry the proxy appended decides; removed otherwise | Blocked, unless a proxy in front passes the client's own header through without appending |
 | Direct-to-origin access that bypasses the CDN | `requireProxy`, `originSecret` | Blocked at the application layer. The connection itself still reaches the machine; close the port at the network level too. |
 | Framework-internal headers (the Next.js middleware bypass, CVE-2025-29927) | refused | Blocked |
 | Method override | `X-HTTP-Method-Override` and its relatives are removed (`methodOverride`, default `'strip'`) or refused (`protocol.method-override`) | Blocked |
@@ -76,7 +76,7 @@ updating it; `npx ironwall doctor` and `npm audit` tell you when.
 | Credentials that cannot be valid (`changeme`, `YOUR_API_KEY`, `<api-key>`, `sk_live_xxxxxxxx`, an unfilled `${API_KEY}`, a redacted key) | refused with 401 and 3 strikes before the application looks them up: a client whose key is wrong gets a 401 anyway, a client whose key cannot be a key never had one (`auth.placeholder-key`) | Blocked for the shapes listed in `tokens.placeholderKey` |
 | Credential stuffing through many addresses | failed sign-ins per account name | Reduced. It can be turned against a user to lock their account for the window; see LIMITATIONS. |
 | Vulnerability scanners | trap paths, tool user agents, script extensions, 404 and 403 floods, bans | Blocked for the known tools; a custom scanner is slowed by limits and bans |
-| Content scraping, AI crawlers | rate limits; `aiCrawlers: 'block'` for the declared ones | Reduced |
+| Content scraping, AI crawlers | rate limits; declared crawlers are capped at 30 a minute each (`aiCrawlers`, default `'limit'`), `'block'` refuses them | Reduced |
 | Attacks written or driven by an AI system | the same rules, limits and bans: a payload is a payload whoever wrote it. Faster iteration against the filter is answered by strikes and bans, and by the runtime guards, which do not depend on the wording of the payload | Reduced |
 | Distributed attacks from thousands of addresses | per-account limits, per-route limits | Reduced. Each address starts with a clean record. |
 | Abuse of expensive routes | per-route limits, `wall.budget()` | Blocked when configured |

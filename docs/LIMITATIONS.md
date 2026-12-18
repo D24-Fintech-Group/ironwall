@@ -71,10 +71,11 @@ benchmark and the rules were written by the same person (see "What was not verif
 - The request is found through Node.js's async context. Code that leaves that context (a job
   queue, a worker thread, a callback registered before the request existed) runs without the
   guards. `wall.runInContext(req, fn)` restores it for frameworks that lose it.
-- Install the guards at start-up, before other modules are loaded. A module that copied
-  `child_process.exec` or `fs.readFile` into a variable of its own before `protectShell()` or
-  `protectFs()` ran keeps calling the unguarded original. Each worker thread and child process
-  needs its own installation.
+- The guards are installed when the firewall is created, so create it at the top of the server
+  file, before other modules are loaded. A module that copied `child_process.exec` or
+  `fs.readFile` into a variable of its own before that keeps calling the unguarded original.
+  Each worker thread and child process needs its own firewall, and `runtime: false` leaves the
+  sinks alone for a process that must not be patched at all.
 - **Database guard.** Tested end to end with the SQLite driver built into Node.js, and with
   stand-ins that have the method shapes of `pg` and `mysql2`. It was not run against real
   PostgreSQL, MySQL or SQL Server drivers or servers. `wall.protectDb()` without arguments looks for
@@ -230,10 +231,16 @@ This is the weakest part of the package, and the part most likely to be trusted 
 - Private and loopback addresses are not rate-limited or banned by default, because they are
   normally proxies. An intranet application whose users have private addresses needs
   `privateAddresses: 'limit'` to get per-address limits at all.
-- A reverse proxy has to be named in `trustProxy` before its visitors can be told apart. Only
-  Cloudflare is recognised by itself. Behind an unnamed proxy on a private address, rate limits and
-  bans per address are off (the log says so once). Behind an unnamed CDN on public addresses, all
-  visitors share one rate limit and can be banned together.
+- Visitors behind a reverse proxy are told apart without configuration when that proxy is on your
+  own network: its `X-Forwarded-For` is believed, and the entry it appended is the visitor. That
+  rests on the proxy appending or replacing the header. A proxy configured to pass the client's
+  own `X-Forwarded-For` through untouched hands every client the address it asked for, which
+  lets one dodge a ban and put another address in one; `trustProxy: false` is the answer where
+  nothing in front of the server sets the header.
+- An unnamed CDN in front of that proxy is the remaining gap: the address closest to the server
+  is the CDN's edge, so its visitors share one rate limit and can be banned together. Cloudflare
+  is recognised by its published ranges and skipped; every other CDN has to be named in
+  `trustProxy`. The log says so once.
 
 ## Modes
 

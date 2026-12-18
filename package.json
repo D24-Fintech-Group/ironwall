@@ -1,6 +1,6 @@
 {
   "name": "ironwall",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "One middleware that protects a Node.js server: injection, XSS, SSRF, traversal, smuggling, brute force, scanners, bots, API and GraphQL abuse, data extraction, AI-driven attacks and prompt injection. Everything on by default, nothing that needs knowledge of your app can block a real user. Zero dependencies.",
   "keywords": [
     "security",

@@ -32,9 +32,9 @@ CDN and origin (Cloudflare calls it Authenticated Origin Pulls) proves that a co
 
 ```js
 ironwall({
+  domains: 'example.com, www.example.com',
   trustProxy: 'cloudflare',
   requireProxy: true,
-  allowedHosts: ['example.com', '*.example.com'],
   originSecret: { header: 'x-origin-auth', value: process.env.ORIGIN_SECRET }
 });
 ```
@@ -46,8 +46,10 @@ Modify Request Header) is something only your account sends.
 
 Also:
 
-- Do not serve anything on the bare address: `allowedHosts` answers unknown host names with 421.
-- If a proxy runs on the same machine, bind Node.js to `127.0.0.1` and use `trustProxy: 'loopback'`.
+- Do not serve anything on the bare address: `domains` answers unknown host names with 421.
+- A proxy on the same machine needs no setting - a peer on your own network is read as a proxy
+  and the address it forwards is the visitor's. Bind Node.js to `127.0.0.1` so nothing else can
+  reach it, and name the proxy in `trustProxy: 'loopback'` if you want it stated in the config.
 - Use the CDN's strict TLS mode so that the CDN verifies your origin certificate.
 
 ## 2. Put shared limits where all traffic passes
