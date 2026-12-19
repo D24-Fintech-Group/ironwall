@@ -51,6 +51,26 @@ through the code by a test that fails without the fix.
 
 ### Fixed
 
+- **Settings the README documents were rejected by the type definitions, so a TypeScript project
+  could not write what the documentation told it to.** `tsc --strict` against the published
+  `index.d.ts` failed on eight of the README's own examples. `Options` was missing `preset`,
+  `policyFile`, `exceptions`, `projects`, `project`, `configVersion`, `environment`,
+  `dangerouslyDisable` and `secret` - the whole configuration-layer section of the options table.
+  `RouteOptions` was missing `tier`, `public`, `audience` and
+  `dangerouslyAllowUnverifiedAutomation`. Neither `rules` accepted `modes`, documented in two
+  places as the way to move a rule without switching it off. `FsOptions` was missing `roots`,
+  which is the option the runtime-guards section passes. `IronwallError` inherited `Error`'s
+  constructor, so `new IronwallError('sqli.query', 'Blocked')` read the message as
+  `ErrorOptions`; its real signature is `(reason, message)`. Every one of these was accepted by
+  the runtime already - this was the definitions disagreeing with the code, not a change in
+  behaviour. `test/types/usage.cts` now compiles each documented form, and fails without the fix.
+- `wall.rules()` returns `RuleInfo[]`, a named and exported type, rather than an anonymous shape.
+  The exported `Rule` is the shape you *write* a rule in for `rules.extra`, so annotating the
+  result with it - the obvious guess - did not compile.
+- The README's conversation example called `peek('conv-1')`, which always reports zero: the
+  counter is stored under the key ironwall builds, `c:` followed by the identifier the client
+  sent, or `ip:` followed by its address key. The example now uses `c:conv-1`, and the paragraph
+  says that `conversations()` is `null` unless `llm.conversation` is on.
 - **The test suite's timing budgets were written for one machine, so every CI run failed.** Ten
   assertions compared a wall-clock measurement with a fixed number of milliseconds tuned on the
   machine in `docs/TEST-RESULTS.md`; the tightest of them, "a megabyte of output is scanned in

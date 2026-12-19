@@ -552,7 +552,23 @@ declare namespace ironwall {
     sensitivity?: Sensitivity;
     /** Same as mode: "off". */
     skip?: boolean;
-    rules?: { disable?: string[] };
+    /** What a mistake on this route costs. Decides the risk thresholds that apply. Default `defaultTier`. */
+    tier?: RouteTier;
+    /**
+     * Declares that the route is meant to answer without a credential. It does not change
+     * enforcement; it answers the question the learning module would otherwise raise in
+     * `ironwall decisions`.
+     */
+    public?: boolean;
+    /** Who the route is for. A "people" route refuses a program that is not a named allowance. */
+    audience?: 'people' | 'programs';
+    /**
+     * Lets unverified automation reach this route. Not available on a critical route: name the
+     * client in `allow.bots` instead.
+     */
+    dangerouslyAllowUnverifiedAutomation?: boolean;
+    /** `disable` takes rule ids or families; `modes` moves a rule or family to another state on this route only. */
+    rules?: { disable?: string[]; modes?: Record<string, RuleState> };
     rateLimit?: false | { window?: Duration; max: number; by?: 'ip' | 'user' | 'key' };
     limits?: { body?: Bytes; upload?: Bytes };
     /** Body keys that this route never accepts (for example "role", "isAdmin"). */
@@ -650,10 +666,43 @@ declare namespace ironwall {
   }
 
   interface Options {
+    /** A starting point merged **under** your options: your value always wins, objects merge key by key. */
+    preset?: Preset;
     /** Default "block". */
     mode?: Mode;
     /** Default "strict". */
     sensitivity?: Sensitivity;
+
+    // ---- the layers a configuration is assembled from ----
+    /**
+     * An organisation policy layered under this project's options. Must agree with
+     * `IRONWALL_POLICY` when both are set.
+     */
+    policyFile?: string | null;
+    /** Settings a policy calls unsafe that this project keeps anyway, each until its date. */
+    exceptions?: Array<{ path: string; reason: string; owner: string; expires: string | number | Date }>;
+    /** Options per deployment, chosen by `project` or `IRONWALL_PROJECT`. */
+    projects?: Record<string, Options>;
+    /** Which entry of `projects` applies. */
+    project?: string;
+    /** The configuration format this was written against. 1 is anything written before it existed. */
+    configVersion?: 1 | 2;
+    /**
+     * Names the deployment in reports, as a short lower-case name. Defaults to `NODE_ENV`, or
+     * "development". "production" turns on the production guard even when `NODE_ENV` does not.
+     */
+    environment?: string;
+    /**
+     * The only way past the production guard, and for at most 24 hours: `until` may not be more
+     * than a day ahead.
+     */
+    dangerouslyDisable?: { reason: string; owner: string; until: string | number | Date };
+    /**
+     * Keys challenge tokens, fingerprint salts and signed links; 32 characters or more. Random per
+     * process by default, so set it when several instances have to agree. Falls back to
+     * `IRONWALL_SECRET`.
+     */
+    secret?: string;
 
     // ---- how much risk a route tolerates, and who is asking ----
     /** Tier of a route that no `routes` entry names. Default "sensitive". */
@@ -743,7 +792,11 @@ declare namespace ironwall {
     emptyUserAgent?: 'allow' | 'block';
     jwt?: boolean;
 
-    rules?: { disable?: string[]; extra?: Rule[] };
+    /**
+     * `disable` takes rule ids or families (`'sqli'`, `'xss.html-tag'`); `modes` moves a rule or
+     * family to `off`, `learn`, `guard` or `block`; `extra` adds rules of your own.
+     */
+    rules?: { disable?: string[]; modes?: Record<string, RuleState>; extra?: Rule[] };
 
     rateLimit?: false | { window?: Duration; max?: number };
     authLimit?: false | {
@@ -1368,6 +1421,12 @@ declare namespace ironwall {
     mode?: 'block' | 'monitor';
     /** Absolute directory prefixes the application may touch. */
     allow?: string[];
+    /**
+     * The folders the application works in. Access outside them is recorded as
+     * `path.outside-app-root`. Defaults to the working directory, the main script's directory, the
+     * temporary directory and the Node installation; `false` switches the check off.
+     */
+    roots?: string[] | false;
   }
 
   interface WebsocketAdapterOptions {
@@ -1559,7 +1618,7 @@ declare namespace ironwall {
     /** A budget measured in money or in tokens, for example model spend per user per day. */
     costBudget(name: string, opts: { limit: number; window?: Duration; by?: 'usd' | 'tokens'; maxKeys?: number }): CostBudget;
     stats(): Stats;
-    rules(): Array<{ id: ReasonId; category: string; score: number; description: string }>;
+    rules(): RuleInfo[];
     info(req: IncomingMessage): RequestInfo | null;
     /** Stop background timers. */
     close(): void;
@@ -1575,6 +1634,20 @@ declare namespace ironwall {
 
   /** The state a rule is in: what a finding of that rule is allowed to do. */
   type RuleState = 'off' | 'learn' | 'guard' | 'block';
+
+  type Preset = 'standard' | 'api' | 'strict' | 'fintech' | 'trading';
+
+  /**
+   * A rule as `wall.rules()` reports it. This is not `Rule`, which is the shape you write a rule
+   * of your own in and pass to `rules.extra`.
+   */
+  interface RuleInfo {
+    id: ReasonId;
+    category: string;
+    /** Score from 1 (weak hint) to 5 (certain). */
+    score: number;
+    description: string;
+  }
 
   /** How much risk a route tolerates before a client is checked or refused. */
   type RouteTier = 'public' | 'authenticated' | 'sensitive' | 'critical';
@@ -1641,6 +1714,7 @@ declare namespace ironwall {
 
   /** Thrown into application code by a runtime guard that stopped an operation. */
   class IronwallError extends Error {
+    constructor(reason?: ReasonId, message?: string);
     code: 'IRONWALL_BLOCKED';
     reason: ReasonId;
     status: 403;

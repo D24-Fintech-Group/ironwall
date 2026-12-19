@@ -776,13 +776,15 @@ with a half-life.
 
 ```js
 const wall = ironwall({ llm: { routes: ['/api/chat'], conversation: { threshold: 12, halfLife: '10m' } } });
-wall.llm.conversations().peek('conv-1');   // after one turn scoring 5: { total: 5, turns: 1, blocked: false }
+wall.llm.conversations().peek('c:conv-1'); // after one turn scoring 5: { total: 5, turns: 1, blocked: false }
 ```
 
 The conversation is identified by the `x-conversation-id` header or the `conversation_id` body field
-by default, and `action: 'monitor'` reports instead of refusing. The counters live in the process:
-they do not survive a restart or cross processes, and a client that changes its identifier restarts
-from zero.
+by default. `peek` takes the key the counter is stored under rather than the bare identifier: `c:`
+followed by what the client sent, or `ip:` followed by its address key when it sends none.
+`conversations()` is `null` unless `llm.conversation` is on, and `action: 'monitor'` reports instead
+of refusing. The counters live in the process: they do not survive a restart or cross processes, and
+a client that changes its identifier restarts from zero.
 
 ### AI crawlers
 

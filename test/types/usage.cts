@@ -220,3 +220,57 @@ const quoted: string = ironwall.safe.shellArg('a b');
 const merged = ironwall.safe.safeMerge({ a: 1 }, JSON.parse('{"b":2}'));
 void state; void open; void seen; void quoted; void merged;
 wall2.close();
+
+// ---- the forms the README documents, which the definitions once rejected ---------------------
+// README "Per-route policy": tier, public, and a rule moved on one route only.
+const documented = ironwall({
+  domains: 'example.com',
+  rules: { modes: { 'web.csp-weak': 'off', 'sqli.*': 'learn' } },
+  routes: [
+    { path: '/pricing', methods: ['GET'], public: true, csrf: false, rateLimit: { window: '1m', max: 600 } },
+    { path: '/api/orders', methods: ['POST', 'PATCH'], tier: 'critical', sensitivity: 'paranoid',
+      limits: { body: '64kb' }, denyKeys: ['role', 'isAdmin'] },
+    { path: /^\/api\/v\d+\/search/, rules: { disable: ['sqli.select-from'], modes: { 'xss.html-tag': 'guard' } } },
+    { path: '/internal', audience: 'programs' },
+    { path: '/api/jobs', audience: 'people', dangerouslyAllowUnverifiedAutomation: true }
+  ],
+  log: false
+});
+
+// README "Runtime guards": roots names the folders the application works in; false switches it off.
+documented.protectFs({ roots: ['/srv/app'] });
+documented.protectFs({ roots: false, mode: 'monitor', allow: ['/srv/data'] });
+
+// README "Every rule, by name": the reported shape, not the authoring shape.
+const listed: ironwall.RuleInfo[] = documented.rules();
+const ruleLine: string = `${listed[0].id} ${listed[0].score} ${listed[0].category} ${listed[0].description}`;
+
+// README "Throwing from your own code": the reason comes first, the message second.
+const thrown = new ironwall.IronwallError('sqli.query', 'Blocked');
+const thrownReason: string = thrown.reason;
+const thrownMessage: string = thrown.message;
+
+// README "Conversations across turns": null unless llm.conversation is on, keyed by "c:" + identifier.
+const chat = ironwall({ llm: { routes: ['/api/chat'], conversation: { threshold: 12, halfLife: '10m' } }, log: false });
+const chatConversations = chat.llm.conversations();
+const turnTotal: number = chatConversations === null ? 0 : chatConversations.peek("c:conv-1").total;
+
+void [ruleLine, thrownReason, thrownMessage, turnTotal];
+documented.close();
+chat.close();
+
+// README "Configuring it": the layers a configuration is assembled from.
+const layered = ironwall({
+  preset: 'fintech',
+  policyFile: '/etc/ironwall/policy.json',
+  configVersion: 2,
+  environment: 'staging',
+  secret: 'a-shared-secret-of-at-least-32-characters',
+  exceptions: [{ path: 'headers.hsts', reason: 'behind the edge', owner: 'platform', expires: '2027-06-30' }],
+  project: 'eu',
+  projects: { eu: { domains: 'example.eu' }, us: { domains: 'example.com' } },
+  log: false
+});
+const presetName: ironwall.Preset = 'trading';
+void presetName;
+layered.close();
