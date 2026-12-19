@@ -4,7 +4,7 @@ All notable changes are recorded here. Versions follow [semantic versioning](htt
 A rule that starts refusing requests it used to accept is treated as a breaking change only when
 it affects the `balanced` sensitivity; `strict` and `paranoid` may gain rules in minor versions.
 
-## Unreleased
+## 1.3.1 - 2026-12-19
 
 ### Security
 
