@@ -99,7 +99,7 @@
   "devDependencies": {
     "@types/node": ">=22",
     "typescript": ">=5.6",
-    "ws": "^8.18.0"
+    "ws": "^8.23.4"
   },
   "publishConfig": {
     "access": "public"
